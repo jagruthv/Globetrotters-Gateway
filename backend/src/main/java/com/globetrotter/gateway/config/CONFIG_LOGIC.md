@@ -58,10 +58,11 @@ This document provides a factual, code-verified audit of configurations and init
 ---
 
 ## 4. Database & Runtime Profiles
-- **Files**: `application.yml`, `application-mysql.yml`
+- **Files**: `application.yml`, `application-mysql.yml`, `NeonEnvironmentPostProcessor.java`, `META-INF/spring.factories`
 - **Implemented Logic**:
-  - Default profile: File-backed H2 database `./data/globetrotter_dev` with auto-reconnect.
-  - MySQL profile: Production-ready configuration for MySQL 8 (`jdbc:mysql://localhost:3306/globetrotter_db`) with `HikariCP` connection pool tuning (max 20, min 5 idle, 3s timeout).
+  - Default runtime datasource: PostgreSQL (`org.postgresql.Driver`, `${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/globetrotter_db}`) with `HikariCP` limits (`maximum-pool-size: 6`, `minimum-idle: 1`) tuned for Neon Serverless PostgreSQL and 512 MB free containers.
+  - `NeonEnvironmentPostProcessor` (`org.springframework.boot.EnvironmentPostProcessor`): Converts `postgres://` / `postgresql://` URIs from `DATABASE_URL` (pooled runtime) or `DATABASE_URL_UNPOOLED` (when `NEON_USE_UNPOOLED=true` for initial DDL and seeding) into `jdbc:postgresql://` URLs with extracted credentials and `channelBinding=` parameter translation, while leaving H2 in-memory test configs (`jdbc:h2:`) untouched.
+  - Hibernate DDL mode is configurable via `${SPRING_JPA_HIBERNATE_DDL_AUTO:update}` (`validate` recommended on pooled `-pooler` runtimes after schema migration).
   - Virtual Threads: Java 21 Project Loom virtual threads enabled (`spring.threads.virtual.enabled: true`).
   - Caching: Caffeine in-memory cache configured with max 200 items, 10-minute write expiration.
   - Gzip compression: JSON payloads > 1024 bytes compressed automatically.

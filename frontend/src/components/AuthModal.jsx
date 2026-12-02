@@ -12,9 +12,11 @@ import {
   KeyRound,
   RotateCcw,
   Sparkles,
-  Ticket
+  Ticket,
+  Cloud
 } from 'lucide-react';
 import { authService } from '../services/api';
+import { neonAuthClient, fetchNeonBearerJwt, verifyNeonAuthSession } from '../lib/neonClient';
 import { logger } from '../utils/telemetryLogger';
 
 export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = null }) {
@@ -48,6 +50,12 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
   const [error, setError] = useState(null);
   const [successMsg, setSuccessMsg] = useState(null);
 
+  // ── Neon Auth Cloud State ──────────────────────────────────────────────────
+  const [neonIsRegister, setNeonIsRegister] = useState(false);
+  const [neonName, setNeonName] = useState('');
+  const [neonEmail, setNeonEmail] = useState('');
+  const [neonPassword, setNeonPassword] = useState('');
+
   const handleFinishAuth = useCallback((userData, message) => {
     logger.success('AUTH', message, { userId: userData?.id, role: userData?.role });
     setLoading(false);
@@ -68,6 +76,59 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
       setPhoneDevCode(null);
     }, 700);
   }, [onAuthSuccess, onClose]);
+
+  const handleNeonCloudSubmit = async (e) => {
+    e.preventDefault();
+    if (!neonAuthClient) {
+      setError('Neon Auth is not configured for this build.');
+      return;
+    }
+    setLoading(true);
+    setError(null);
+    try {
+      const cleanEmail = neonEmail.trim();
+      const authRes = neonIsRegister
+        ? await neonAuthClient.signUp.email({
+            email: cleanEmail,
+            password: neonPassword,
+            name: neonName.trim() || cleanEmail.split('@')[0],
+          })
+        : await neonAuthClient.signIn.email({
+            email: cleanEmail,
+            password: neonPassword,
+          });
+
+      if (authRes?.error) {
+        setLoading(false);
+        setError(authRes.error.message || 'Neon Cloud authentication failed');
+        return;
+      }
+
+      const jwt = await fetchNeonBearerJwt();
+      const verified = jwt ? await verifyNeonAuthSession(jwt).catch(() => null) : null;
+      const neonUser = authRes?.data?.user || verified?.user || {};
+      const userData = {
+        id: neonUser.id || neonUser.sub || cleanEmail,
+        email: neonUser.email || cleanEmail,
+        fullName: neonUser.name || neonName.trim() || cleanEmail.split('@')[0],
+        role: 'ROLE_TOURIST',
+        provider: 'neon_auth',
+        neonVerified: Boolean(verified?.authenticated),
+      };
+
+      localStorage.setItem('globetrotter_user', JSON.stringify(userData));
+      window.dispatchEvent(new Event('auth-change'));
+      handleFinishAuth(
+        userData,
+        verified?.authenticated
+          ? 'Signed in & JWKS-verified via Neon Auth!'
+          : 'Signed in via Neon Cloud Auth!',
+      );
+    } catch (err) {
+      setLoading(false);
+      setError(err?.message || 'Unable to reach Neon Auth service');
+    }
+  };
 
   // Email OTP countdown timer
   useEffect(() => {
@@ -381,8 +442,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
               </div>
             </div>
 
-            {/* 2-TAB SELECTOR: Instant One-Time Password (OTP) vs Password Account */}
-            <div className="grid grid-cols-2 p-1 rounded-xl bg-white/[0.03] border border-white/10 font-sans-clean text-xs">
+            {/* 3-TAB SELECTOR: OTP vs Password vs Neon Cloud Auth */}
+            <div className={`grid ${neonAuthClient ? 'grid-cols-3' : 'grid-cols-2'} p-1 rounded-xl bg-white/[0.03] border border-white/10 font-sans-clean text-xs gap-1`}>
               <button
                 type="button"
                 onClick={() => {
@@ -396,7 +457,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                 }`}
               >
                 <KeyRound className="w-3.5 h-3.5 text-amber-400" />
-                <span>One-Time Password (OTP)</span>
+                <span>OTP Code</span>
               </button>
 
               <button
@@ -412,8 +473,26 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                 }`}
               >
                 <Lock className="w-3.5 h-3.5 text-amber-400" />
-                <span>Password Account</span>
+                <span>Password</span>
               </button>
+
+              {neonAuthClient && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('neon');
+                    setError(null);
+                  }}
+                  className={`py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                    activeTab === 'neon'
+                      ? 'bg-emerald-500/15 text-emerald-200 shadow-sm border border-emerald-500/30'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Cloud className="w-3.5 h-3.5 text-emerald-400" />
+                  <span>Neon Auth</span>
+                </button>
+              )}
             </div>
 
             {/* Alerts */}
@@ -788,6 +867,98 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                         className="text-amber-400 hover:underline font-semibold cursor-pointer"
                       >
                         Create an account
+                      </button>
+                    </span>
+                  )}
+                </div>
+              </form>
+            )}
+
+            {/* ── TAB 3: NEON MANAGED AUTH (BETTER AUTH + JWKS) ─────────────── */}
+            {activeTab === 'neon' && neonAuthClient && (
+              <form onSubmit={handleNeonCloudSubmit} className="flex flex-col gap-3">
+                {neonIsRegister && (
+                  <div className="flex flex-col gap-1">
+                    <label className="text-xs font-medium text-slate-300 font-sans-clean">
+                      Full Name
+                    </label>
+                    <div className="relative">
+                      <User className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        required
+                        value={neonName}
+                        onChange={(e) => setNeonName(e.target.value)}
+                        placeholder="Traveler Name"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-400 font-sans-clean"
+                      />
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs font-medium text-slate-300 font-sans-clean">
+                    Email Address
+                  </label>
+                  <div className="relative">
+                    <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="email"
+                      required
+                      value={neonEmail}
+                      onChange={(e) => setNeonEmail(e.target.value)}
+                      placeholder="explorer@example.com"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-400 font-sans-clean"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-xs font-medium text-slate-300 font-sans-clean">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="password"
+                      required
+                      minLength={8}
+                      value={neonPassword}
+                      onChange={(e) => setNeonPassword(e.target.value)}
+                      placeholder="At least 8 characters"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-400 font-sans-clean"
+                    />
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-md font-sans-clean active:scale-[0.98] mt-1"
+                >
+                  <Cloud className="w-3.5 h-3.5" />
+                  <span>{loading ? 'Connecting to Neon Auth...' : neonIsRegister ? 'Create Neon Cloud Account' : 'Sign In with Neon Auth'}</span>
+                </button>
+
+                <div className="text-center text-xs text-slate-400 font-sans-clean">
+                  {neonIsRegister ? (
+                    <span>Already registered on Neon Auth?{' '}
+                      <button
+                        type="button"
+                        onClick={() => setNeonIsRegister(false)}
+                        className="text-emerald-400 hover:underline font-semibold cursor-pointer"
+                      >
+                        Sign in
+                      </button>
+                    </span>
+                  ) : (
+                    <span>New to Neon Auth?{' '}
+                      <button
+                        type="button"
+                        onClick={() => setNeonIsRegister(true)}
+                        className="text-emerald-400 hover:underline font-semibold cursor-pointer"
+                      >
+                        Create Neon account
                       </button>
                     </span>
                   )}

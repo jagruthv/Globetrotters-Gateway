@@ -25,9 +25,9 @@ graph TD
 | :--- | :--- | :--- |
 | **`frontend/`** | React 19 + Vite single-page web app with sub-second paint, offline route corridor planner, staff scanner, and paperless QR passes. | `src/pages/`, `src/components/`, `src/utils/offlineRouteEngine.js` |
 | **`backend/`** | Spring Boot 3 Java REST API powering authentication, circuit bookings, HMAC QR code signing, and gate turnstile verification. | `src/main/java/`, `pom.xml`, `data/globetrotter_dev.mv.db` |
-| **`data_compiler/`** | Single source of truth data pipeline consolidating all 59 districts of AP & Telangana. | `MASTER_59_DISTRICT_ATLAS.json`, `build_database_seed_json.py` |
-| **`scratch/`** | Official AP Tourism high-resolution photography vault scraped directly from `aptourism.gov.in`. | `scratch/ap_tourism_wallpapers/` (88 official photos) |
-| **Root Workspace** | Capstone presentation and architectural defense documentation. | `Smart_Tourism_Platform_Review1_1.pptx`, Atlas Docs |
+| **`data_compiler/`** | Single source of truth data pipeline consolidating all 59 districts of AP & Telangana. | `MASTER_59_DISTRICT_ATLAS.json`, `consolidate_master_atlas.py` |
+| **`frontend/public/images/`** | Verified 1-to-1 destination and district photography assets served by the PWA. | `candidates/` verified image library |
+| **Root Workspace** | Architectural blueprints, security docs, free-tier hosting config, and atlas reference. | `render.yaml`, Architecture & Vault `.md` docs |
 
 ---
 
@@ -54,3 +54,25 @@ cd backend
 cd frontend
 npm run dev
 ```
+
+---
+
+## 5. Zero-Cost Neon & Render Cloud Stack
+
+Services provisioned in [`neon.ts`](./neon.ts) and verified on branch `production` (`br-proud-brook-biibmy7m`):
+1. **Neon Postgres (`neondb`)**: Initial DDL and 648 places + 8 circuits + `corridor_live_checkins` seeded via unpooled `DATABASE_URL_UNPOOLED`; runtime traffic in Spring Boot ([`NeonEnvironmentPostProcessor.java`](./backend/src/main/java/com/globetrotter/gateway/config/NeonEnvironmentPostProcessor.java), [`entrypoint.sh`](./backend/entrypoint.sh)) and Neon Functions ([`functions/api.ts`](./functions/api.ts)) uses pooled `DATABASE_URL` (`pg.Pool` + `attachDatabasePool` from `@neon/functions`).
+2. **Neon Auth**: Enabled on branch with trusted origins (`http://localhost:5173`, `http://localhost:4173`, `https://globetrotter-gateway.pages.dev`). Browser clients use `@neon/auth` (`BetterAuthReactAdapter`), and `functions/api.ts` verifies Bearer JWTs via `jose` against `NEON_AUTH_JWKS_URL`.
+3. **Neon Functions**: [`hello.ts`](./hello.ts) (`hello`) and Hono API [`functions/api.ts`](./functions/api.ts) (`api`) deployed to Node 24 serverless functions.
+4. **Neon Realtime**: Enabled in `neon.ts` under `preview.realtime`. `functions/api.ts` seals live queries with `@neon/realtime/server` (`createRealtime` + `rawSql`, keeping `NEON_REALTIME_SECRET` strictly server-side) and writes return `pg_current_xact_id()::text` so [`CorridorLivePulseStrip.jsx`](./frontend/src/components/CorridorLivePulseStrip.jsx) confirms updates with `awaitTxId`.
+5. **Neon AI Gateway**: Wired to `NEON_AI_GATEWAY_BASE_URL` and `NEON_AI_GATEWAY_TOKEN` on `/api/ai/models` and `/api/ai/chat` (69 catalog models listed; inference requires prepaid Neon AI Gateway billing credits on the account).
+6. **Edge Proxy & Containers**: [`render.yaml`](./render.yaml) and [`backend/Dockerfile`](./backend/Dockerfile) run the Spring Boot API on Render free tier (`PORT=8085`), and [`frontend/public/_worker.js`](./frontend/public/_worker.js) forwards `/api/*` while permitting `https://*.neon.tech` and `wss://*.neon.tech` in CSP.
+
+### Local Build & Verification
+```bash
+npm run build        # Typechecks neon.ts + functions/*.ts and builds frontend/dist
+```
+
+### Credits & References
+- [Neon Serverless Platform](https://neon.com/docs) (`@neon/config`, `@neon/env`, `@neon/functions`, `@neon/auth`, `@neon/realtime`, `@neon/realtime-react`)
+- [Hono Web Framework](https://hono.dev) & [jose JWS/JWKS](https://github.com/panva/jose) & [node-postgres (`pg`)](https://node-postgres.com)
+- [Spring Boot](https://spring.io/projects/spring-boot) & [Vite](https://vite.dev) / [React](https://react.dev)

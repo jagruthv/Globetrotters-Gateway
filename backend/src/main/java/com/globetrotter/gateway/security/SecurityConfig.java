@@ -113,7 +113,8 @@ public class SecurityConfig {
                 "http://127.0.0.1:[*]",
                 "https://*.globetrotter.com",
                 "https://*.pages.dev",
-                "https://*.vercel.app"
+                "https://*.vercel.app",
+                "https://*.onrender.com"
         ));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
         configuration.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type", "Accept", "X-Requested-With", "X-PoW-Token", "X-Client-Integrity"));

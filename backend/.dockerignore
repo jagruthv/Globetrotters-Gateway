@@ -1,0 +1,12 @@
+target/
+.git/
+.idea/
+.vscode/
+.env
+.env.*
+data/
+*.mv.db
+*.trace.db
+*.log
+Dockerfile
+.dockerignore

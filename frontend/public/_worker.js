@@ -1055,13 +1055,13 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
       }
     }
 
-    // ── 4. Proxy all other /api/* endpoints to AWS EC2 Spring Boot Backend ──
+    // ── 4. Proxy all other /api/* endpoints to Free-Tier Render Spring Boot Backend ──
     if (url.pathname.startsWith('/api/')) {
       if (request.method === 'OPTIONS') {
         return new Response(null, { headers: getCorsHeaders(request) });
       }
       try {
-        const backendBase = env?.BACKEND_URL || 'http://ec2-16-4-37-178.ap-south-1.compute.amazonaws.com';
+        const backendBase = env?.BACKEND_URL || 'https://globetrotter-gateway-api.onrender.com';
         const targetUrl = new URL(url.pathname + url.search, backendBase);
         const proxyRequest = new Request(targetUrl, {
           method: request.method,
@@ -1107,7 +1107,7 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
       secHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
       secHeaders.set('Permissions-Policy', 'geolocation=(self), microphone=(self), camera=(self)');
       secHeaders.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
-      secHeaders.set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://control.msg91.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: http:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cpaas.messagecentral.com https://generativelanguage.googleapis.com https://accounts.google.com https://api.razorpay.com https://lumberjack.razorpay.com https://control.msg91.com https://api.open-meteo.com http://ec2-16-4-37-178.ap-south-1.compute.amazonaws.com http://localhost:*; frame-src 'self' https://accounts.google.com https://api.razorpay.com https://control.msg91.com; frame-ancestors 'none';");
+      secHeaders.set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://control.msg91.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: http:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cpaas.messagecentral.com https://generativelanguage.googleapis.com https://accounts.google.com https://api.razorpay.com https://lumberjack.razorpay.com https://control.msg91.com https://api.open-meteo.com https://*.onrender.com https://*.neon.tech wss://*.neon.tech http://localhost:*; frame-src 'self' https://accounts.google.com https://api.razorpay.com https://control.msg91.com; frame-ancestors 'none';");
 
       // Guarantee that Service Worker and root HTML are NEVER cached stale by intermediate CDNs or browsers
       if (url.pathname === '/sw.js' || url.pathname === '/' || url.pathname === '/index.html') {

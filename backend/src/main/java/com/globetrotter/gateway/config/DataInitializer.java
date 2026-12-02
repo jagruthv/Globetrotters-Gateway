@@ -35,6 +35,13 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     @Transactional
     public void run(String... args) throws Exception {
+        boolean forceReseed = "true".equalsIgnoreCase(System.getenv("APP_RESEED_ATLAS"));
+        if (!forceReseed && circuitRepository.count() >= 8 && userRepository.count() >= 4) {
+            log.info("DataInitializer: circuits ({}) and users ({}) already seeded; skipping cold-start sync.",
+                    circuitRepository.count(), userRepository.count());
+            return;
+        }
+
         log.info("Synchronizing Andhra Pradesh & Telangana 59-district circuits for Globetrotter Gateway...");
 
         // 0. Purge any unauthorized circuits & places to strictly maintain AP & Telangana catalog

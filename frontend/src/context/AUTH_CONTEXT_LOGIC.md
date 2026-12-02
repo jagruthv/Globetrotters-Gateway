@@ -21,6 +21,9 @@ This document provides a factual, code-verified audit of authentication state ma
   - `register(userData)`: Async action updating local state.
   - `logout()`: Clears credentials and resets state to null.
 - **Custom Hook**: `useAuth()` provides safe access, throwing an error if invoked outside an `AuthProvider`.
+- **Neon Managed Auth Integration (`frontend/src/lib/neonClient.js`, `frontend/src/components/AuthModal.jsx`, `frontend/src/components/FloatingIslandNav.jsx`)**:
+  - Adds a third `Neon Auth` tab in `AuthModal` powered by `@neon/auth` (`createAuthClient` + `BetterAuthReactAdapter()` using `VITE_NEON_AUTH_URL`).
+  - Fetches a signed Better Auth JWT (`neonAuthClient.token()`), verifies it against `NEON_AUTH_JWKS_URL` via the Neon Function `/api/auth/session` (`jose` JWKS verification), stores `globetrotter_user` with `provider: 'neon_auth'` in `localStorage` and the session JWT in `sessionStorage`, and clears both cleanly via `signOutNeon()` on sign-out.
 
 ---
 

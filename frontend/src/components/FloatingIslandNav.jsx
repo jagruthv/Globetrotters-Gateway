@@ -12,9 +12,13 @@ import {
   User,
   LogOut,
   Settings,
-  Sparkles
+  Sparkles,
+  Radio
 } from 'lucide-react';
+import { RealtimeProvider } from '@neon/realtime-react';
 import { logger } from '../utils/telemetryLogger';
+import { neonRealtimeClient, signOutNeon } from '../lib/neonClient';
+import CorridorLivePulseStrip from './CorridorLivePulseStrip';
 
 export default function FloatingIslandNav({ 
   activeTab, 
@@ -25,6 +29,8 @@ export default function FloatingIslandNav({
   onOpenSafetyModal
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [liveDrawerOpen, setLiveDrawerOpen] = useState(false);
+  const [livePulseMeta, setLivePulseMeta] = useState({ status: 'connecting', count: 0 });
   const [currentUser, setCurrentUser] = useState(() => {
     try {
       const stored = localStorage.getItem('globetrotter_user');
@@ -53,6 +59,7 @@ export default function FloatingIslandNav({
   const handleSignOut = () => {
     localStorage.removeItem('globetrotter_user');
     localStorage.removeItem('globetrotter_token');
+    signOutNeon();
     setCurrentUser(null);
     window.dispatchEvent(new Event('auth-change'));
   };
@@ -115,8 +122,22 @@ export default function FloatingIslandNav({
           })}
         </div>
 
-        {/* Right Action: Tourist Safety, Settings & Auth Button */}
+        {/* Right Action: Live Pulse, Tourist Safety, Settings & Auth Button */}
         <div className="flex items-center gap-1.5 sm:gap-2 pr-1 shrink-0">
+          {neonRealtimeClient && (
+            <button
+              type="button"
+              onClick={() => setLiveDrawerOpen(true)}
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-300 hover:text-emerald-200 transition-colors cursor-pointer shrink-0 text-xs font-semibold"
+              title="Live Corridor Updates (Neon Realtime)"
+              aria-label="Open Live Corridor Updates"
+            >
+              <Radio className="w-3 h-3 text-emerald-400" />
+              <span className="font-mono text-[10px] tracking-wider font-bold">
+                LIVE{livePulseMeta.count > 0 ? ` (${livePulseMeta.count})` : ''}
+              </span>
+            </button>
+          )}
           {/* Emergency Safety Trigger */}
           <button
             type="button"
@@ -329,6 +350,15 @@ export default function FloatingIslandNav({
         )}
       </AnimatePresence>
 
+      {neonRealtimeClient && (
+        <RealtimeProvider client={neonRealtimeClient}>
+          <CorridorLivePulseStrip
+            isOpen={liveDrawerOpen}
+            onClose={() => setLiveDrawerOpen(false)}
+            onUpdateLiveStatus={setLivePulseMeta}
+          />
+        </RealtimeProvider>
+      )}
     </>
   );
 }

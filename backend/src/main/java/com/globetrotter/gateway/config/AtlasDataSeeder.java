@@ -59,6 +59,13 @@ public class AtlasDataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
+        long existingCount = placeRepository.count();
+        boolean forceReseed = "true".equalsIgnoreCase(System.getenv("APP_RESEED_ATLAS"));
+        if (!forceReseed && existingCount >= 640) {
+            log.info("AtlasDataSeeder: {} places already present in database; skipping cold-start re-upsert (set APP_RESEED_ATLAS=true to force).", existingCount);
+            return;
+        }
+
         log.info("Starting AtlasDataSeeder: Ingesting exhaustive Andhra Pradesh & Telangana ground-truth places...");
 
         ClassPathResource resource = new ClassPathResource("data/atlas_places.json");
@@ -80,20 +87,29 @@ public class AtlasDataSeeder implements CommandLineRunner {
                 if (p.getName() != null) existingByName.put(p.getName().toLowerCase().trim(), p);
             }
 
+            Set<Place> placesToSave = new LinkedHashSet<>();
             if (root.has("andhraPradesh")) {
-                int[] counts = processDistrictArray(root.path("andhraPradesh"), "Andhra Pradesh", canonicalPlaceIds, existingBySlug, existingByName);
+                int[] counts = processDistrictArray(root.path("andhraPradesh"), "Andhra Pradesh", placesToSave, existingBySlug, existingByName);
                 createdCount += counts[0];
                 updatedCount += counts[1];
             }
 
             if (root.has("telangana")) {
-                int[] counts = processDistrictArray(root.path("telangana"), "Telangana", canonicalPlaceIds, existingBySlug, existingByName);
+                int[] counts = processDistrictArray(root.path("telangana"), "Telangana", placesToSave, existingBySlug, existingByName);
                 createdCount += counts[0];
                 updatedCount += counts[1];
             }
 
+            if (!placesToSave.isEmpty()) {
+                for (Place saved : placeRepository.saveAll(placesToSave)) {
+                    canonicalPlaceIds.add(saved.getId());
+                }
+            }
+
             // Purge any orphaned / duplicate places not present in the canonical atlas
-            purgeOrphanedDuplicates(canonicalPlaceIds);
+            if (existingCount > 0) {
+                purgeOrphanedDuplicates(canonicalPlaceIds);
+            }
 
             log.info("AtlasDataSeeder completed successfully: {} new places created, {} existing places updated. Total places in repository: {}",
                     createdCount, updatedCount, placeRepository.count());
@@ -102,7 +118,7 @@ public class AtlasDataSeeder implements CommandLineRunner {
         }
     }
 
-    private int[] processDistrictArray(JsonNode districtsNode, String defaultState, Set<Long> canonicalIds,
+    private int[] processDistrictArray(JsonNode districtsNode, String defaultState, Set<Place> placesToSave,
                                        Map<String, Place> existingBySlug, Map<String, Place> existingByName) {
         int created = 0;
         int updated = 0;
@@ -140,8 +156,9 @@ public class AtlasDataSeeder implements CommandLineRunner {
                     targetPlace = existingByName.get(normName);
                 }
 
+                boolean alreadyQueued = targetPlace != null && placesToSave.contains(targetPlace);
                 if (targetPlace != null) {
-                    updated++;
+                    if (!alreadyQueued) updated++;
                 } else {
                     targetPlace = new Place();
                     created++;
@@ -149,11 +166,12 @@ public class AtlasDataSeeder implements CommandLineRunner {
 
                 // Populate full 15-point ground-truth attributes
                 populatePlaceFields(targetPlace, spot, name, slug, districtName, defaultState);
-                Place saved = placeRepository.save(targetPlace);
-                canonicalIds.add(saved.getId());
+                if (!alreadyQueued) {
+                    placesToSave.add(targetPlace);
+                }
 
-                if (saved.getSlug() != null) existingBySlug.put(saved.getSlug().toLowerCase(), saved);
-                if (saved.getName() != null) existingByName.put(saved.getName().toLowerCase().trim(), saved);
+                if (targetPlace.getSlug() != null) existingBySlug.put(targetPlace.getSlug().toLowerCase(), targetPlace);
+                if (targetPlace.getName() != null) existingByName.put(targetPlace.getName().toLowerCase().trim(), targetPlace);
             }
         }
         return new int[]{created, updated};

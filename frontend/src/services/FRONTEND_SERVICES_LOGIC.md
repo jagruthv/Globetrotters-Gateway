@@ -68,3 +68,11 @@ This document provides a factual, code-verified audit of API client services in 
 ### `chatService`
 - **Methods**: `sendMessage(message, sessionId)`, `getHistory(sessionId)`.
 - **Implemented Logic**: Interacts with `/api/chat` endpoints.
+
+### Neon Cloud Client (`frontend/src/lib/neonClient.js`) & Live Corridor Stream (`CorridorLivePulseStrip.jsx`)
+- **Public Env Configuration (`frontend/.env.local`)**: Reads only public `VITE_NEON_AUTH_URL`, `VITE_NEON_REALTIME_URL`, and `VITE_NEON_FUNCTION_API_URL`. No server secrets (`NEON_REALTIME_SECRET`, `NEON_AI_GATEWAY_TOKEN`, `DATABASE_URL`) enter the client bundle.
+- **Methods**:
+  - `neonAuthClient` (`@neon/auth` + `BetterAuthReactAdapter`), `fetchNeonBearerJwt()`, `verifyNeonAuthSession()`, `signOutNeon()`.
+  - `neonRealtimeClient` (`@neon/realtime/client`), `fetchLiveCorridorSealed(stateFilter)`, `postLiveCorridorCheckin(payload)` with `awaitTxId(txid)` WAL confirmation inside `<RealtimeProvider>` (`@neon/realtime-react`).
+  - `fetchNeonHealth()`, `fetchNeonAiModels()`.
+- **References & Credits**: Built against official Neon SDKs (`@neon/auth`, `@neon/realtime`, `@neon/realtime-react`, `@neon/functions`, `hono`, `jose`, `pg`) and Vercel/Tailwind/Framer Motion frontend tooling.
