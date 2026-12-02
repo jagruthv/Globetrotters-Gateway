@@ -112,14 +112,14 @@ function getCorsHeaders(request) {
   const allowOrigin = isAllowedHost(origin) ? origin : 'https://globetrotter-gateway.pages.dev';
   return {
     'Access-Control-Allow-Origin': allowOrigin,
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+    'Access-Control-Allow-Methods': 'GET, POST, DELETE, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Requested-With',
     'Vary': 'Origin'
   };
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // ── Pre-Flight Edge Armor: Block sensitive dotfiles, path traversal and system probing ──
@@ -933,6 +933,24 @@ Write a plain, 1-minute spoken walk guide in ${targetLangName}.`;
           headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', ...getCorsHeaders(request) }
         });
       }
+      const isPublicCatalogRead = request.method === 'GET' && (
+        url.pathname === '/api/circuits' ||
+        url.pathname === '/api/places' ||
+        url.pathname.startsWith('/api/places/')
+      );
+      const edgeCache = typeof caches !== 'undefined' ? caches.default : null;
+      const cacheKey = isPublicCatalogRead && edgeCache ? new Request(url.href, { method: 'GET' }) : null;
+      if (cacheKey) {
+        const cached = await edgeCache.match(cacheKey);
+        if (cached) {
+          const cachedHeaders = new Headers(cached.headers);
+          for (const [k, v] of Object.entries(getCorsHeaders(request))) {
+            cachedHeaders.set(k, v);
+          }
+          cachedHeaders.set('X-Edge-Cache', 'HIT');
+          return new Response(cached.body, { status: cached.status, headers: cachedHeaders });
+        }
+      }
       try {
         const backendBase = env?.BACKEND_URL || 'https://globetrotter-gateway-api.onrender.com';
         const targetUrl = new URL(url.pathname + url.search, backendBase);
@@ -957,6 +975,21 @@ Write a plain, 1-minute spoken walk guide in ${targetLangName}.`;
         }
         newHeaders.set('X-Content-Type-Options', 'nosniff');
         newHeaders.set('X-Frame-Options', 'DENY');
+        if (cacheKey && backendResp.ok) {
+          const bodyBuf = await backendResp.arrayBuffer();
+          const cacheResp = new Response(bodyBuf, {
+            status: 200,
+            headers: {
+              'Content-Type': backendResp.headers.get('Content-Type') || 'application/json',
+              'Cache-Control': 'public, max-age=120'
+            }
+          });
+          if (ctx?.waitUntil) {
+            ctx.waitUntil(edgeCache.put(cacheKey, cacheResp.clone()));
+          }
+          newHeaders.set('Cache-Control', 'public, max-age=120');
+          return new Response(bodyBuf, { status: 200, headers: newHeaders });
+        }
         return new Response(backendResp.body, {
           status: backendResp.status,
           statusText: backendResp.statusText,
