@@ -833,7 +833,7 @@ export default function AiFluidTripStudio({
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <h4 className="text-base font-semibold text-white font-display">No destinations selected</h4>
+                    <h4 className="text-base font-semibold text-white font-sans-clean">No destinations selected</h4>
                     <p className="text-xs text-slate-400 max-w-sm font-sans-clean">
                       Pick stops from the 59 districts, or choose a starter route below.
                     </p>

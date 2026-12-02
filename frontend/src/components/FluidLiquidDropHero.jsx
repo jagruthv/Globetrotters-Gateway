@@ -220,8 +220,8 @@ export default function FluidLiquidDropHero({
           />
         </AnimatePresence>
 
-        {/* Lightweight Feathered Scrim: Protects Left Text Without Darkening The Photograph */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#080A0F]/85 via-[#080A0F]/30 via-45% to-transparent pointer-events-none" />
+        {/* Lightweight Feathered Scrim: Protects Left & Mobile Text Contrast Without Mudding Photography */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#080A0F]/85 via-[#080A0F]/65 to-[#080A0F]/95 md:bg-gradient-to-r md:from-[#080A0F]/90 md:via-[#080A0F]/35 md:via-50% md:to-transparent pointer-events-none" />
 
         {/* Delicate Bottom Blend */}
         <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-[#080A0F] to-transparent pointer-events-none" />

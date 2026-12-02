@@ -75,17 +75,17 @@ export default function FloatingIslandNav({
   return (
     <>
       {/* Desktop Floating Island Dock */}
-      <nav className="fixed top-5 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl glass-island rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between transition-colors duration-200">
+      <nav className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-5xl glass-island rounded-full px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 transition-colors duration-200">
         
         {/* Brand Emblem */}
         <div 
           onClick={() => setActiveTab('home')}
-          className="flex items-center gap-2 cursor-pointer group pl-1.5 shrink-0"
+          className="flex items-center gap-2 cursor-pointer group pl-0.5 sm:pl-1.5 min-w-0 shrink"
         >
-          <div className="w-8 h-8 rounded-full bg-amber-500/15 border border-amber-400/30 flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
-            <span className="font-display font-bold text-sm text-amber-400 tracking-wider">G</span>
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#E5C158]/15 border border-[#E5C158]/30 flex items-center justify-center transition-transform group-hover:scale-105 shrink-0">
+            <span className="font-display font-bold text-xs sm:text-sm text-[#E5C158] tracking-wider">G</span>
           </div>
-          <span className="font-display font-bold tracking-wider text-xs sm:text-sm text-white group-hover:text-amber-300 transition-colors">
+          <span className="font-display font-bold tracking-wider text-[11px] sm:text-sm text-white group-hover:text-[#E5C158] transition-colors truncate">
             GLOBETROTTER
           </span>
         </div>
@@ -123,13 +123,13 @@ export default function FloatingIslandNav({
         </div>
 
         {/* Right Action */}
-        <div className="flex items-center gap-1.5 pr-1 shrink-0">
+        <div className="flex items-center gap-1.5 pr-0.5 sm:pr-1 shrink-0">
           {neonRealtimeClient && (
             <button
               type="button"
               onClick={() => setLiveDrawerOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 text-xs"
-              title="Live Corridor Updates"
+              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 text-xs"
+              title="Live Updates"
               aria-label="Open Live Updates"
             >
               <Radio className="w-3 h-3 text-[#E5C158]" />
@@ -152,7 +152,7 @@ export default function FloatingIslandNav({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0"
+            className="hidden sm:flex w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0"
             title="Settings"
             aria-label="Open Settings"
           >
@@ -172,7 +172,7 @@ export default function FloatingIslandNav({
               </button>
               <button
                 onClick={handleSignOut}
-                className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0"
+                className="hidden sm:flex w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0"
                 title="Sign Out"
                 aria-label="Sign Out"
               >
@@ -185,7 +185,7 @@ export default function FloatingIslandNav({
                 logger.info('UI', 'Sign In button clicked from navbar dock');
                 window.dispatchEvent(new CustomEvent('open-auth-modal', { detail: { reason: 'Sign in to access your booked passes and account.' } }));
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E5C158] hover:bg-[#edd074] text-[#080A0F] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              className="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#E5C158] hover:bg-[#edd074] text-[#080A0F] text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer shrink-0"
               title="Sign In"
             >
               <span>Sign In</span>
@@ -211,21 +211,21 @@ export default function FloatingIslandNav({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-40 bg-[#06080D]/95 backdrop-blur-3xl lg:hidden pt-28 px-6 pb-12 flex flex-col justify-between"
+            className="fixed inset-0 z-40 bg-[#080A0F]/95 backdrop-blur-3xl lg:hidden pt-24 px-6 pb-24 overflow-y-auto flex flex-col justify-between gap-4"
           >
             <div className="flex flex-col gap-3">
               
               {/* Mobile Auth Bar */}
-              <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center justify-between mb-2">
+              <div className="p-3.5 rounded-2xl bg-[#0E121A] border border-white/10 flex items-center justify-between mb-1">
                 {currentUser ? (
                   <div className="flex items-center justify-between w-full">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 font-bold text-xs">
+                      <div className="w-8 h-8 rounded-full bg-[#E5C158]/15 border border-[#E5C158]/30 flex items-center justify-center text-[#E5C158] font-semibold text-xs">
                         {currentUser.fullName ? currentUser.fullName[0].toUpperCase() : 'U'}
                       </div>
                       <div className="flex flex-col">
                         <span className="text-xs font-semibold text-white">{currentUser.fullName || (currentUser.email ? currentUser.email.split('@')[0] : 'Traveler')}</span>
-                        <span className="text-[10px] text-amber-300/80">{currentUser.email}</span>
+                        <span className="text-[10px] text-[#E5C158]/80">{currentUser.email || 'Guest access'}</span>
                       </div>
                     </div>
                     <button
@@ -238,15 +238,15 @@ export default function FloatingIslandNav({
                 ) : (
                   <div className="flex items-center justify-between w-full">
                     <div className="flex flex-col">
-                      <span className="text-xs font-semibold text-white">Tourist Profile</span>
-                      <span className="text-[10px] text-slate-400">Save passes & bookings</span>
+                      <span className="text-xs font-semibold text-white">Traveler Account</span>
+                      <span className="text-[10px] text-slate-400">Save passes & routes</span>
                     </div>
                     <button
                       onClick={() => {
                         setMobileMenuOpen(false);
                         window.dispatchEvent(new CustomEvent('open-auth-modal', { detail: { reason: 'Sign in to access your booked passes and account.' } }));
                       }}
-                      className="px-4 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer hover:bg-amber-300 transition-colors"
+                      className="px-4 py-1.5 rounded-xl bg-[#E5C158] text-[#080A0F] font-semibold text-xs flex items-center gap-1.5 cursor-pointer hover:bg-[#edd078] transition-colors"
                     >
                       <User className="w-3.5 h-3.5" />
                       <span>Sign In</span>
@@ -263,7 +263,7 @@ export default function FloatingIslandNav({
                     key={item.id}
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
+                    transition={{ delay: idx * 0.04 }}
                     onClick={() => {
                       setActiveTab(item.id);
                       setMobileMenuOpen(false);
@@ -271,7 +271,7 @@ export default function FloatingIslandNav({
                     className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-colors cursor-pointer ${
                       isActive
                         ? 'bg-[#E5C158]/10 border-[#E5C158]/30 text-[#E5C158]'
-                        : 'bg-white/[0.02] border-white/8 text-slate-300'
+                        : 'bg-[#0E121A] border-white/8 text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-3.5">
@@ -288,13 +288,29 @@ export default function FloatingIslandNav({
                   </motion.button>
                 );
               })}
+              {neonRealtimeClient && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setLiveDrawerOpen(true);
+                  }}
+                  className="w-full p-4 rounded-2xl border border-white/8 bg-[#0E121A] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-200 cursor-pointer"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <Radio className="w-5 h-5 text-[#E5C158]" />
+                    <span className="font-medium text-base">Live Updates{livePulseMeta.count > 0 ? ` (${livePulseMeta.count})` : ''}</span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-500" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   if (onOpenAssistant) onOpenAssistant();
                 }}
-                className="w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-200 cursor-pointer"
+                className="w-full p-4 rounded-2xl border border-white/8 bg-[#0E121A] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-200 cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
                   <Sparkles className="w-5 h-5 text-[#E5C158]" />
@@ -308,7 +324,7 @@ export default function FloatingIslandNav({
                   setMobileMenuOpen(false);
                   if (onOpenSafetyModal) onOpenSafetyModal();
                 }}
-                className="w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-200 cursor-pointer"
+                className="w-full p-4 rounded-2xl border border-white/8 bg-[#0E121A] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-200 cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
                   <ShieldCheck className="w-5 h-5 text-rose-400" />
@@ -321,7 +337,7 @@ export default function FloatingIslandNav({
                   setMobileMenuOpen(false);
                   onOpenSettings();
                 }}
-                className="w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-300 cursor-pointer"
+                className="w-full p-4 rounded-2xl border border-white/8 bg-[#0E121A] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-300 cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
                   <Settings className="w-5 h-5 text-slate-400" />
@@ -331,12 +347,12 @@ export default function FloatingIslandNav({
               </button>
             </div>
 
-            <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between text-xs text-slate-400 font-sans-clean">
+            <div className="p-4 rounded-2xl bg-[#0E121A] border border-white/8 flex items-center justify-between text-xs text-slate-400 font-sans-clean">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>59 Districts Verified</span>
+                <ShieldCheck className="w-4 h-4 text-[#E5C158]" />
+                <span>59 Districts · 646 Places</span>
               </div>
-              <span>Live Travel Guide</span>
+              <span>AP & TG</span>
             </div>
           </motion.div>
         )}

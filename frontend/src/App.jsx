@@ -23,7 +23,7 @@ const SettingsModal = lazy(() => import('./components/SettingsModal'));
 
 const LazyFallback = () => (
   <div className="w-full py-20 flex flex-col items-center justify-center gap-3 text-slate-400 font-sans-clean">
-    <div className="w-6 h-6 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
+    <div className="w-6 h-6 border-2 border-[#E5C158] border-t-transparent rounded-full animate-spin" />
     <span className="text-xs">Loading...</span>
   </div>
 );

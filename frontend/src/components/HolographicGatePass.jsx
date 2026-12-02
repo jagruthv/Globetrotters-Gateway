@@ -191,14 +191,14 @@ export default function HolographicGatePass({
             className="relative w-full max-w-lg bg-[#0F141E] border border-white/15 rounded-3xl p-6 sm:p-7 shadow-2xl text-slate-200 font-sans-clean flex flex-col gap-5 max-h-[90vh] overflow-y-auto"
           >
             {/* Receipt Header */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-300">
+                <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158]">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">Pass Receipt Summary</h3>
-                  <p className="text-[11px] text-slate-400">Digital route reservation summary</p>
+                  <h3 className="text-base font-semibold text-white">Pass Receipt</h3>
+                  <p className="text-[11px] text-slate-400">Reservation summary</p>
                 </div>
               </div>
               <button
@@ -284,22 +284,22 @@ export default function HolographicGatePass({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 15 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl bg-[#0B0F17] border border-white/10 rounded-3xl p-6 sm:p-7 shadow-2xl text-white font-sans-clean flex flex-col gap-5 max-h-[85vh] overflow-hidden"
+            className="relative w-full max-w-2xl bg-[#0B0F17] border border-white/10 rounded-2xl p-6 sm:p-7 shadow-2xl text-white font-sans-clean flex flex-col gap-5 max-h-[85vh] overflow-hidden"
           >
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158]">
                   <History className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-white">My Pass Wallet & Booking History</h3>
-                  <p className="text-xs text-slate-400">Verified offline tickets across Andhra Pradesh & Telangana</p>
+                  <h3 className="text-lg font-semibold text-white">Pass History</h3>
+                  <p className="text-xs text-slate-400">Saved offline passes across AP & Telangana</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowHistoryModal(false)}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -307,34 +307,34 @@ export default function HolographicGatePass({
 
             <div className="overflow-y-auto space-y-3 pr-1 scrollbar-none flex-1">
               {allPasses.length === 0 ? (
-                <p className="text-xs text-slate-400 text-center py-8">No booking history available yet.</p>
+                <p className="text-xs text-slate-400 text-center py-8">No passes yet.</p>
               ) : (
                 allPasses.map((pass, idx) => {
                   const isSelected = selectedPassIndex === idx;
                   return (
                     <div
                       key={pass.reference || idx}
-                      className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                      className={`p-4 rounded-xl border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                         isSelected
-                          ? 'bg-amber-400/10 border-amber-400/40 text-white'
-                          : 'bg-white/[0.02] border-white/5 hover:border-white/15'
+                          ? 'bg-[#0E121A] border-[#E5C158]/40 text-white'
+                          : 'bg-[#0E121A] border-white/[0.06] hover:border-white/15'
                       }`}
                     >
                       <div className="flex flex-col gap-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-sm text-white">
-                            {pass.circuitName || pass.destination || 'Corridor Gate Pass'}
+                          <span className="font-semibold text-sm text-white">
+                            {pass.circuitName || pass.destination || 'Gate Pass'}
                           </span>
-                          <span className="px-2 py-0.5 rounded-full bg-white/5 border border-white/10 text-[10px] font-mono text-amber-300">
+                          <span className="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-[10px] font-mono text-[#E5C158]">
                             {pass.reference}
                           </span>
                         </div>
                         <div className="text-xs text-slate-400 flex flex-wrap items-center gap-2 font-mono">
-                          <span>Admit: {pass.touristName}</span>
-                          <span>•</span>
-                          <span>Valid: {pass.validFrom} to {pass.validUntil}</span>
-                          <span>•</span>
-                          <span className="text-emerald-400 font-semibold">{pass.gateFeeTotal}</span>
+                          <span>{pass.touristName}</span>
+                          <span>·</span>
+                          <span>{pass.validFrom} to {pass.validUntil}</span>
+                          <span>·</span>
+                          <span className="text-[#E5C158] font-medium">{pass.gateFeeTotal}</span>
                         </div>
                       </div>
 
@@ -345,20 +345,20 @@ export default function HolographicGatePass({
                             setSelectedPassIndex(idx);
                             setShowHistoryModal(false);
                           }}
-                          className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer font-sans-clean ${
+                          className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer font-sans-clean ${
                             isSelected
-                              ? 'bg-amber-400 text-slate-950 shadow-md'
-                              : 'bg-white/10 text-white hover:bg-white/20'
+                              ? 'bg-[#E5C158] text-[#080A0F]'
+                              : 'bg-white/[0.06] text-white hover:bg-white/10'
                           }`}
                         >
-                          {isSelected ? 'Viewing Pass' : 'View Pass'}
+                          {isSelected ? 'Viewing' : 'View'}
                         </button>
                         <button
                           type="button"
                           onClick={() => {
                             setSelectedReceiptPass(pass);
                           }}
-                          className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
                           title="View Receipt"
                         >
                           <FileText className="w-3.5 h-3.5 text-[#E5C158]" />
@@ -373,10 +373,10 @@ export default function HolographicGatePass({
                               window.print();
                             }, 200);
                           }}
-                          className="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
-                          title="Download PDF"
+                          className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors cursor-pointer"
+                          title="Print PDF"
                         >
-                          <Download className="w-3.5 h-3.5 text-amber-400" />
+                          <Download className="w-3.5 h-3.5 text-[#E5C158]" />
                         </button>
                       </div>
                     </div>
@@ -385,14 +385,14 @@ export default function HolographicGatePass({
               )}
             </div>
 
-            <div className="pt-3 border-t border-white/5 flex items-center justify-between text-xs text-slate-400 font-sans-clean">
-              <span>Total Bookings: {allPasses.length}</span>
+            <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400 font-sans-clean">
+              <span>Total: {allPasses.length}</span>
               <button
                 type="button"
                 onClick={() => setShowHistoryModal(false)}
-                className="px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+                className="px-4 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/10 text-white transition-colors cursor-pointer"
               >
-                Close History
+                Close
               </button>
             </div>
           </motion.div>
@@ -405,17 +405,17 @@ export default function HolographicGatePass({
   if (!activePass) {
     return (
       <section className="relative w-full py-20 px-4 md:px-12 bg-[#080A0F] text-slate-200">
-        <div className="max-w-2xl mx-auto flex flex-col items-center text-center gap-6 p-8 sm:p-12 rounded-[2rem] bg-[#0E121A] border border-white/10 shadow-2xl">
-          <div className="w-16 h-16 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
-            <Ticket className="w-8 h-8" />
+        <div className="max-w-2xl mx-auto flex flex-col items-center text-center gap-6 p-8 sm:p-12 rounded-2xl bg-[#0E121A] border border-white/10">
+          <div className="w-14 h-14 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158]">
+            <Ticket className="w-7 h-7" />
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="text-2xl sm:text-3xl font-bold text-white font-sans-clean">
+            <h3 className="text-2xl sm:text-3xl font-semibold text-white font-sans-clean">
               No Active Pass
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed font-sans-clean">
-              Pick a route package or build a trip plan to generate your QR gate pass.
+              Pick a route or build a trip plan to issue your QR pass.
             </p>
           </div>
 
@@ -423,31 +423,31 @@ export default function HolographicGatePass({
             {allPasses.length > 0 && (
               <button
                 onClick={() => setShowHistoryModal(true)}
-                className="px-6 py-3 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-amber-300 font-bold text-xs flex items-center gap-2 cursor-pointer font-sans-clean active:scale-[0.98] transition-all"
-                title="View your stored passes, past bookings, and tax receipts"
+                className="px-5 py-2.5 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-[#E5C158]/40 text-[#E5C158] font-medium text-xs flex items-center gap-2 cursor-pointer font-sans-clean transition-colors"
+                title="View saved passes and receipts"
               >
-                <History className="w-4 h-4 text-amber-300" />
-                <span>View Stored Passes & Receipts ({allPasses.length})</span>
+                <History className="w-4 h-4" />
+                <span>Saved Passes ({allPasses.length})</span>
               </button>
             )}
 
             {onExplorePackages && (
               <button
                 onClick={onExplorePackages}
-                className="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-2 shadow-md cursor-pointer font-sans-clean active:scale-[0.98] transition-all"
+                className="px-6 py-2.5 rounded-full bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center gap-2 cursor-pointer font-sans-clean transition-colors"
               >
-                <Compass className="w-4 h-4 text-slate-950" />
-                <span>Explore Tour Packages</span>
+                <Compass className="w-4 h-4 text-[#080A0F]" />
+                <span>Browse Routes</span>
               </button>
             )}
 
             {onPlanTrip && (
               <button
                 onClick={onPlanTrip}
-                className="px-6 py-3 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-white font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean active:scale-[0.98]"
+                className="px-6 py-2.5 rounded-full bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-white font-medium text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean"
               >
-                <span>Plan Custom Trip with AI</span>
-                <ArrowRight className="w-3.5 h-3.5 text-amber-400" />
+                <span>Open Planner</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#E5C158]" />
               </button>
             )}
           </div>

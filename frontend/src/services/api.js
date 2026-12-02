@@ -244,6 +244,7 @@ export const authService = {
       email: provider === 'google' || provider === 'email' ? identifier : (existing?.email || null),
       phone: provider === 'phone' ? identifier : (existing?.phone || null),
       role: existing?.role || 'ROLE_TOURIST',
+      isGuest: provider === 'guest' || token.startsWith('gt_jwt_'),
       token,
       linkedAccounts
     };

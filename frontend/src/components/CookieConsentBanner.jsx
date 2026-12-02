@@ -53,13 +53,13 @@ export default function CookieConsentBanner() {
           className="fixed bottom-20 md:bottom-6 left-3 right-3 md:left-auto md:right-6 md:max-w-sm z-50 p-3 sm:p-4 rounded-2xl bg-[#090D16]/95 backdrop-blur-xl border border-white/15 shadow-2xl text-slate-200"
         >
           <div className="flex items-start gap-3 mb-2">
-            <div className="p-1.5 rounded-xl bg-amber-500/10 text-amber-400 shrink-0 mt-0.5">
+            <div className="p-1.5 rounded-xl bg-white/[0.04] text-[#E5C158] shrink-0 mt-0.5">
               <Cookie className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display font-bold text-xs text-white tracking-wide">
-                  Cookie & Privacy Preferences
+                <h3 className="font-sans-clean font-semibold text-xs text-white tracking-tight">
+                  Privacy & Storage
                 </h3>
                 <button
                   onClick={handleDeclineNonEssential}
