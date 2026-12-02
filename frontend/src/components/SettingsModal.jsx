@@ -12,7 +12,8 @@ import {
   Check,
   Shield,
   Bus,
-  ExternalLink
+  ExternalLink,
+  Trash2
 } from 'lucide-react';
 import { authService } from '../services/api';
 
@@ -47,6 +48,27 @@ export default function SettingsModal({
   const [emailError, setEmailError] = useState(null);
   const [emailSuccess, setEmailSuccess] = useState(null);
   const [emailResendTimer, setEmailResendTimer] = useState(30);
+  const [isErasingData, setIsErasingData] = useState(false);
+  const [eraseError, setEraseError] = useState(null);
+  const [eraseDone, setEraseDone] = useState(false);
+
+  const handleEraseData = async () => {
+    setIsErasingData(true);
+    setEraseError(null);
+    try {
+      await authService.deleteAccount();
+      setCurrentUser(null);
+      setEraseDone(true);
+      setTimeout(() => {
+        setEraseDone(false);
+        onClose();
+      }, 900);
+    } catch (err) {
+      setEraseError(err?.message || 'Unable to delete account right now.');
+    } finally {
+      setIsErasingData(false);
+    }
+  };
 
   const isAgent = typeof window !== 'undefined' && localStorage.getItem('globetrotter_is_agent') === 'true';
 
@@ -113,7 +135,7 @@ export default function SettingsModal({
     setPhoneError(null);
     try {
       const res = await authService.sendMobileOtp(phoneInput);
-      setDispatchedPhoneOtp(res.demoOtp);
+      setDispatchedPhoneOtp(res.devCode || null);
       setPhoneOtpStep('otp');
       setPhoneResendTimer(30);
     } catch (err) {
@@ -705,9 +727,38 @@ export default function SettingsModal({
               </div>
             </div>
 
+            {/* SECTION 6: DATA & ERASURE */}
+            <div className="flex flex-col gap-3 pt-2 border-t border-white/10">
+              <span className="text-xs font-semibold text-slate-400 font-sans-clean">
+                Privacy &amp; Data
+              </span>
+              <div className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 flex items-center justify-between gap-3">
+                <div className="flex flex-col min-w-0">
+                  <span className="text-xs font-semibold text-white font-sans-clean">
+                    Clear My Data &amp; Account
+                  </span>
+                  <span className="text-[11px] text-slate-400 font-sans-clean">
+                    {eraseDone
+                      ? 'Saved passes and account cleared.'
+                      : 'Delete saved local passes and signed-in tourist profile.'}
+                  </span>
+                  {eraseError && <span className="text-[11px] text-rose-300 mt-1">{eraseError}</span>}
+                </div>
+                <button
+                  type="button"
+                  onClick={handleEraseData}
+                  disabled={isErasingData}
+                  className="px-3 py-1.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-medium flex items-center gap-1.5 cursor-pointer shrink-0 disabled:opacity-50"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>{isErasingData ? 'Clearing...' : 'Clear Data'}</span>
+                </button>
+              </div>
+            </div>
+
             {/* Footer */}
             <div className="text-center text-[10px] text-slate-500 pt-1 border-t border-white/5 font-mono">
-              Globetrotter Gateway • Unified Andhra Pradesh & Telangana
+              Globetrotter Gateway • Andhra Pradesh &amp; Telangana
             </div>
 
           </div>

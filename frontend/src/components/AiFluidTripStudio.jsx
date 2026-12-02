@@ -38,7 +38,6 @@ import {
 
 const MODULE_NOW = new Date();
 const MODULE_TODAY_ISO = MODULE_NOW.toISOString().split('T')[0];
-const MODULE_TOMORROW_ISO = new Date(MODULE_NOW.getTime() + 86400000).toISOString().split('T')[0];
 
 // Module-level utility functions to isolate side-effect timings from React Compiler render scope
 const getNowTime = () => performance.now();
@@ -323,7 +322,7 @@ export default function AiFluidTripStudio({
     const finalPrice = typeof targetPlan?.packagePrice === 'number' ? targetPlan.packagePrice : calculatedFees;
 
     const bookingPayload = {
-      circuitName: targetPlan?.title || (selectedPlaces.length > 0 ? `${selectedPlaces[0].name} Consolidated Tour Pass` : 'Custom Curated Tour Pass'),
+      circuitName: targetPlan?.title || (selectedPlaces.length > 0 ? `${selectedPlaces[0].name} Pass` : 'Custom Route Pass'),
       destinations: stops.length > 0 ? stops : selectedPlaces.map((p) => p.name),
       totalAmount: finalPrice,
       date: selectedTripDate,
@@ -458,11 +457,11 @@ export default function AiFluidTripStudio({
     const initialAiMessage = {
       id: 'init-1',
       sender: 'ai',
-      text: `Namaste! I have prepared your personalized ${daysCount}-day tour plan for all ${actualPlannedStops} destinations using verified road driving times, entry hours, and elevation gradients.${safetyAdjustmentNote}\n\nI arranged stops in a topographically descending order so you spend less time driving and reach each place well before closing time (e.g. caves and lighthouse before 5:00 PM, and early dawn for sunrise viewpoints). Feel free to ask why this order was selected, request day adjustments, or ask for the best authentic Andhra & Telangana food stops along your route!`,
+      text: `${daysCount}-day plan ready for ${actualPlannedStops} places, ordered by opening hours, road time, and elevation.${safetyAdjustmentNote}\n\nAsk about timings, senior pacing, or food stops along this route.`,
       suggestions: [
-        'Why did you arrange the spots in this order?',
-        'What authentic regional food should we eat?',
-        'Can we make this relaxed for senior citizens?'
+        'Why this stop order?',
+        'Food along this route',
+        'Adjust for senior travelers'
       ],
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
@@ -587,10 +586,10 @@ export default function AiFluidTripStudio({
           return desc.includes('hill') || desc.includes('ghat') || desc.includes('valley') || desc.includes('caves') || (p.elevation && p.elevation > 500);
         });
 
-        aiReply = `⛰️ **Terrain & Driving Advisory:**\n${
+        aiReply = `**Terrain & Driving:**\n${
           highSpots.length > 0
-            ? `Your route passes through elevated terrain near **${highSpots.map((s) => s.name).join(', ')}**.\n• Keep driving speed under 35 km/h on hairpin bends.\n• Avoid overtaking on blind curves and sound horn before turns.\n• Avoid night driving through forest ghat roads after 6:30 PM due to fog and wildlife crossings.`
-            : `Your selected stops are primarily located in plains and urban valleys with gentle road grades. Standard highway speeds of 60–80 km/h apply on four-lane national highways (NH-16 / NH-44 / NH-65).`
+            ? `Route crosses ghat roads near **${highSpots.map((s) => s.name).join(', ')}**.\n• Keep speed under 35 km/h on bends.\n• Clear forest ghat roads before 6:30 PM.`
+            : `All stops sit on level plains and highway corridors (60–80 km/h on NH-16 / NH-44 / NH-65).`
         }`;
       } else if (lower.includes('hectic') || lower.includes('tired') || lower.includes('relax') || lower.includes('senior') || lower.includes('elderly') || lower.includes('stair') || lower.includes('steps')) {
         // 4. Senior Citizens & Accessibility
@@ -599,11 +598,11 @@ export default function AiFluidTripStudio({
           return str.includes('step') || str.includes('stair') || str.includes('cave') || str.includes('fort') || str.includes('climb');
         });
 
-        aiReply = `🚶 **Comfort & Accessibility Review:**\n${
+        aiReply = `**Accessibility:**\n${
           steepSpots.length > 0
-            ? `Note: **${steepSpots.map((s) => s.name).join(', ')}** require climbing stone steps. For senior travelers, take regular breathers and carry walking assistance or an umbrella.`
-            : `Your current stops feature level footpaths and moderate walking requirements.`
-        }\n\nTo keep pacing leisurely, I suggest spreading this trip over ${Math.min(5, currentDays + 1)} days so you can enjoy relaxing breaks between stops.`;
+            ? `**${steepSpots.map((s) => s.name).join(', ')}** have stone steps. Carry water and take breaks.`
+            : `Selected stops have mostly level walking paths.`
+        }\n\nSpreading this route across ${Math.min(5, currentDays + 1)} days leaves longer afternoon breaks.`;
         
         actionSuggestion = {
           label: `Expand Trip to ${Math.min(5, currentDays + 1)} Days`,
@@ -618,36 +617,36 @@ export default function AiFluidTripStudio({
         const foodSpots = selectedPlaces.filter((p) => p.culinarySpecialty);
         if (foodSpots.length > 0) {
           const list = foodSpots.map((p) => `• **${p.name}** (${p.district || 'Regional'}): ${p.culinarySpecialty}`).join('\n');
-          aiReply = `🍲 **Verified Local Culinary Specialties Along Your Route:**\n${list}\n\n*Health Tip: Consume freshly prepared hot meals and stick to sealed bottled water during long road journeys.*`;
+          aiReply = `**Local Food Stops:**\n${list}`;
         } else {
-          aiReply = `Along the Andhra & Telangana tourism corridors, prioritize government-sanctioned APTDC Haritha and TSTDC Haritha resort restaurants for clean restrooms and hygienic regional vegetarian/non-vegetarian thali meals.`;
+          aiReply = `Use APTDC or TSTDC Haritha restaurants along the highway for clean seating and local thali meals.`;
         }
       } else if (lower.includes('time') || lower.includes('timing') || lower.includes('hour') || lower.includes('open') || lower.includes('close')) {
         // 6. Gate Timings
         const timingSpots = selectedPlaces.filter((p) => p.timings);
         if (timingSpots.length > 0) {
           const list = timingSpots.map((p) => `• **${p.name}**: ${p.timings}`).join('\n');
-          aiReply = `🕒 **Official Gate Timings:**\n${list}`;
+          aiReply = `**Gate Timings:**\n${list}`;
         } else {
-          aiReply = `Most ASI archaeological monuments and state museums open from 9:00 AM to 5:30 PM. Major temples open early (6:00 AM) and observe afternoon breaks between 1:00 PM and 4:00 PM.`;
+          aiReply = `Most ASI monuments open 9:00 AM to 5:30 PM. Temples typically close 1:00 PM to 4:00 PM.`;
         }
       } else if (lower.includes('golden') || lower.includes('sunset') || lower.includes('sunrise') || lower.includes('photo') || lower.includes('camera')) {
         // 7. Photography & Golden Hour
         const photoSpots = selectedPlaces.filter((p) => p.goldenHour || p.golden_hour);
         if (photoSpots.length > 0) {
-          const list = photoSpots.map((p) => `• **${p.name}**: Best light at ${p.goldenHour || p.golden_hour}`).join('\n');
-          aiReply = `📸 **Recommended Photography Hours:**\n${list}\n\n*Drone advisory: Unlicensed drone photography is strictly prohibited at all ASI protected monuments.*`;
+          const list = photoSpots.map((p) => `• **${p.name}**: ${p.goldenHour || p.golden_hour}`).join('\n');
+          aiReply = `**Best Light:**\n${list}\n\nNote: Drones are restricted at ASI monuments without prior permission.`;
         } else {
-          aiReply = `For outdoor architectural photography, aim for morning sunlight (6:30 AM – 8:30 AM) or gentle evening light (4:30 PM – 5:45 PM) to capture warm stone textures without harsh overhead shadows.`;
+          aiReply = `Best outdoor light is 6:30 AM – 8:30 AM or 4:30 PM – 5:45 PM.`;
         }
       } else if (lower.includes('why') || lower.includes('sequence') || lower.includes('order') || lower.includes('first')) {
         // 8. Sequencing Logic
         const firstStop = planResult?.days?.[0]?.stops?.[0]?.name || planResult?.days?.[0]?.legs?.[0]?.spotName || selectedPlaces[0]?.name || 'the first spot';
-        aiReply = `🗺️ **Route Sequencing Rationale:**\nWe placed **${firstStop}** first because morning visiting hours offer pleasant temperatures and minimal queue congestion. The sequence minimizes zig-zag highway backtracking and avoids negotiating steep mountain roads after dark.`;
+        aiReply = `**Why this order:**\n**${firstStop}** is first for morning hours and lower heat, while reducing highway backtracking.`;
       } else {
         // 9. Grounded Route Overview
         const stopNames = selectedPlaces.map((s) => s.name).join(' → ');
-        aiReply = `🧭 **Offline Route Concierge Active:**\nYour current plan covers ${selectedPlaces.length} attractions: **${stopNames || 'No destinations selected yet'}**.\n\nAsk me about official entry fees, temple timings, local Andhra/Telangana delicacies, driving terrain, or golden hour photography recommendations for any of your stops!`;
+        aiReply = `**Planned Stops (${selectedPlaces.length}):** ${stopNames || 'None selected'}.\n\nAsk about timings, fees, terrain, or food.`;
       }
 
       setChatMessages((prev) => [
@@ -679,10 +678,10 @@ export default function AiFluidTripStudio({
               </span>
             </div>
             <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white font-sans-clean">
-              Multi-Day Tour Planner
+              Trip Planner
             </h2>
             <p className="text-sm md:text-base text-slate-400 max-w-2xl leading-relaxed font-sans-clean">
-              Personalized day-by-day travel plans balancing scenic highways, temple darshan timings, peaceful sunset points, and authentic Andhra & Telangana food.
+              Day-by-day plans ordered by opening hours, road time, and elevation.
             </p>
           </div>
 

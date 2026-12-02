@@ -122,6 +122,7 @@ app:
       from-email: ${AWS_SES_FROM_EMAIL:vanteddujagruth2406@gmail.com}
   otp:
     provider: ${OTP_PROVIDER:ses}
+    expose-dev-code: ${OTP_EXPOSE_DEV_CODE:false}
 
   # ── Email Notifications ────────────────────────────────────────────────────
   mail:

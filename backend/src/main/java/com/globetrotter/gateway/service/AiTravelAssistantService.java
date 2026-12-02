@@ -96,31 +96,31 @@ public class AiTravelAssistantService {
 
         // Indic Language Fallback: Telugu
         if (lower.contains("telugu") || lower.contains("తెలుగు") || query.chars().anyMatch(c -> c >= 0x0C00 && c <= 0x0C7F)) {
-            String reply = "నమస్కారం! నేను మీ **గ్లోబ్‌ట్రాటర్ AI ట్రావెల్ అసిస్టెంట్** 🌍.\n\n"
-                    + "మీకు మా ప్రముఖ పర్యాటక సర్క్యూట్‌ల గురించి సహాయం చేయగలను:\n"
-                    + "• **విశాఖపట్నం హెరిటేజ్ సర్క్యూట్**: కైలాసగిరి, ఆర్కే బీచ్, సబ్‌మెరైన్ మ్యూజియం & విమాన మ్యూజియం (కేవలం ₹299)\n"
-                    + "• **అరకు వ్యాలీ & బొర్రా గుహలు**: గిరిజన సంస్కృతి & సహజ గుహల దర్శనం (₹349)\n"
-                    + "• **తిరుపతి టెంపుల్ సర్క్యూట్**: పవిత్ర దేవాలయాల దర్శనం (₹499)\n\n"
-                    + "💡 సింగిల్ క్యూఆర్ పాస్‌తో అన్ని గేట్ల వద్ద క్యూ లేకుండా నేరుగా ప్రవేశించవచ్చు!";
+            String reply = "**గ్లోబ్‌ట్రాటర్ ట్రావెల్ గైడ్**\n\n"
+                    + "ఆంధ్రప్రదేశ్ మరియు తెలంగాణలోని ముఖ్యమైన రూట్లు:\n"
+                    + "• **విశాఖపట్నం సర్క్యూట్**: కైలాసగిరి, ఆర్కే బీచ్, సబ్‌మెరైన్ మ్యూజియం, విమాన మ్యూజియం (₹299)\n"
+                    + "• **అరకు & బొర్రా గుహలు**: గిరిజన మ్యూజియం, కాఫీ తోటలు, గుహలు (₹349)\n"
+                    + "• **తిరుపతి సర్క్యూట్**: స్థానిక ఆలయాల దర్శనం (₹499)\n\n"
+                    + "ఒకే క్యూఆర్ పాస్‌తో ఈ గేట్ల వద్ద ప్రవేశం పొందవచ్చు.";
             return new AssistantResult(reply, List.of(
                     "సబ్‌మెరైన్ మ్యూజియం సమయాలు ఏమిటి?",
-                    "ఆర్కే బీచ్ వద్ద మంచి భోజనం ఎక్కడ లభిస్తుంది?",
-                    "డిజిటల్ పాస్ ఎలా బుక్ చేయాలి?"
+                    "ఆర్కే బీచ్ వద్ద భోజనం ఎక్కడ లభిస్తుంది?",
+                    "డిజిటల్ పాస్ ఎలా వాడాలి?"
             ));
         }
 
         // Indic Language Fallback: Hindi
         if (lower.contains("hindi") || lower.contains("हिन्दी") || query.chars().anyMatch(c -> c >= 0x0900 && c <= 0x097F)) {
-            String reply = "नमस्ते! मैं आपका **ग्लोबट्रॉटर AI यात्रा सहायक** 🌍 हूँ।\n\n"
-                    + "मैं आपको आंध्र प्रदेश और तेलंगाना के प्रमुख पर्यटन सर्किटों की पूरी जानकारी दे सकता हूँ:\n"
-                    + "• **विशाखापत्तनम हेरिटेज सर्किट**: कैलासगिरि, आरके बीच, पनडुब्बी संग्रहालय (केवल ₹299)\n"
-                    + "• **अराकू घाटी एवं बोर्रा गुफाएँ**: आदिवासी संस्कृति और प्राकृतिक गुफाएँ (केवल ₹349)\n"
-                    + "• **हैदराबाद हेरिटेज सर्किट**: चारमीनार, गोलकोंडा किला, सालारजंग संग्रहालय (केवल ₹399)\n\n"
-                    + "💡 एक ही डिजिटल क्यूआर पास से सभी स्मारकों पर बिना कतार के सीधे प्रवेश मिलता है!";
+            String reply = "**ग्लोबट्रॉटर यात्रा गाइड**\n\n"
+                    + "आंध्र प्रदेश और तेलंगाना के प्रमुख रूट:\n"
+                    + "• **विशाखापत्तनम सर्किट**: कैलासगिरि, आरके बीच, पनडुब्बी संग्रहालय (₹299)\n"
+                    + "• **अराकू और बोर्रा गुफाएँ**: आदिवासी संग्रहालय और प्राकृतिक गुफाएँ (₹349)\n"
+                    + "• **हैदराबाद सर्किट**: चारमीनार, गोलकोंडा किला, सालारजंग संग्रहालय (₹399)\n\n"
+                    + "एक ही डिजिटल क्यूआर पास से प्रवेश मिलता है।";
             return new AssistantResult(reply, List.of(
-                    "पनडुब्बी संग्रहालय (Submarine Museum) का समय क्या है?",
-                    "आरके बीच के पास अच्छा स्थानीय भोजन कहाँ मिलेगा?",
-                    "डिजिटल क्यूआर पास कैसे बुक करें?"
+                    "पनडुब्बी संग्रहालय का समय क्या है?",
+                    "आरके बीच के पास भोजन कहाँ मिलेगा?",
+                    "डिजिटल क्यूआर पास कैसे काम करता है?"
             ));
         }
 
@@ -133,14 +133,12 @@ public class AiTravelAssistantService {
             String circuitName = vizagCircuit.map(Circuit::getTitle).orElse("Vizag Heritage Circuit");
             String circuitPrice = vizagCircuit.map(c -> "₹" + c.getDiscountedCircuitPrice()).orElse("₹499");
 
-            String reply = "🌟 **Top Recommendation for a 1-Day Trip:**\n\n"
-                    + "I recommend booking the **" + circuitName + "** (" + circuitPrice + " per person). \n\n"
-                    + "📍 **Covered Attractions with 1 QR Pass:**\n"
-                    + "1. **Kailasagiri Hilltop** - Panoramic coastal views & ropeway (Morning: 9:00 AM - 11:30 AM)\n"
-                    + "2. **RK Beach & Coastal Promenade** - Scenic beach walk & street food (12:00 PM - 1:30 PM)\n"
-                    + "3. **INS Kurusura Submarine Museum** - Historic submarine interior tour (2:30 PM - 4:00 PM)\n"
-                    + "4. **TU 142 Aircraft Museum** - Decommissioned naval aircraft exhibition (4:30 PM - 6:00 PM)\n\n"
-                    + "💡 **Why this circuit?** You save ~35% compared to separate admissions and skip ticket queues at all 4 gates with your single digital pass!";
+            String reply = "**1-Day Route: " + circuitName + "** (" + circuitPrice + " per person)\n\n"
+                    + "1. **Kailasagiri Hilltop** (9:00 AM - 11:30 AM)\n"
+                    + "2. **RK Beach Promenade** (12:00 PM - 1:30 PM)\n"
+                    + "3. **INS Kurusura Submarine Museum** (2:30 PM - 4:00 PM)\n"
+                    + "4. **TU 142 Aircraft Museum** (4:30 PM - 6:00 PM)\n\n"
+                    + "Covered with one QR pass.";
 
             List<String> suggestions = List.of(
                     "What are Submarine Museum timings?",
@@ -160,65 +158,56 @@ public class AiTravelAssistantService {
 
             List<Place> displayPlaces = matched.isEmpty() ? places.stream().limit(8).toList() : matched;
 
-            StringBuilder sb = new StringBuilder("⏰ **Current Attraction Timings & Access Hours:**\n\n");
+            StringBuilder sb = new StringBuilder("**Attraction Hours:**\n\n");
             for (Place p : displayPlaces) {
                 sb.append("• **").append(p.getName()).append("**: ")
                         .append(p.getOpeningTime()).append(" - ").append(p.getClosingTime())
-                        .append(" (").append(p.getCategory()).append(", ").append(p.getDistrict()).append(")\n");
+                        .append(" (").append(p.getDistrict()).append(")\n");
             }
             if (matched.isEmpty()) {
-                sb.append("\n*Showing key corridor attractions. Ask for any specific spot or district for precise schedules.*");
+                sb.append("\nAsk about a specific monument or district for exact timings.");
             }
-            sb.append("\n💡 *Pro-tip: Entry gates close 30 minutes before official attraction closing time.*");
+            sb.append("\nTicket counters close 30 minutes before closing time.");
 
             return new AssistantResult(sb.toString(), List.of(
-                    "Recommend best time to visit Kailasagiri",
+                    "Best time to visit Kailasagiri?",
                     "How do I reach Submarine Museum?",
-                    "Book Vizag Heritage Circuit"
+                    "Vizag Heritage Circuit details"
             ));
         }
 
         // Scenario 3: How QR pass works
         if (lower.contains("qr") || lower.contains("pass") || lower.contains("ticket") || lower.contains("work")) {
-            String reply = "🎫 **How the Digital QR Pass Works:**\n\n"
-                    + "1. **One Booking, One Pass:** Select any tour package or destination and confirm your travel date.\n"
-                    + "2. **Instant QR Generation:** Your digital pass is immediately created with a secure QR code.\n"
-                    + "3. **Quick Entry:** At every attraction gate, simply present your QR pass on your phone.\n"
-                    + "4. **Direct Gate Verification:** The gate scanner verifies that specific attraction and allows instant entry!";
+            String reply = "**How the QR Pass Works:**\n\n"
+                    + "1. Choose a route or attraction and confirm your visit date.\n"
+                    + "2. Download or open your digital QR pass in the Passes tab.\n"
+                    + "3. Show the QR code to gate staff at each checkpoint.";
 
             return new AssistantResult(reply, List.of(
-                    "View popular tour packages",
-                    "Can multiple people use one pass?",
-                    "What if my pass is expired?"
+                    "View route packages",
+                    "Can one pass cover a group?",
+                    "Check pass validity dates"
             ));
         }
 
         // Scenario 4: Food / Restaurants
         if (lower.contains("eat") || lower.contains("food") || lower.contains("restaurant") || lower.contains("lunch")) {
-            String reply = "🍽️ **Recommended Dining Near Attraction Circuits:**\n\n"
-                    + "• **Near RK Beach & Museums:** \n"
-                    + "  - *The Park Hotel Beachfront Diner* - Seafood & Coastal Andhra Thali\n"
-                    + "  - *Sea Inn (Raju Gari Dhaba)* - Famous spicy Andhra style chicken & mutton biryani\n"
-                    + "  - *Maddi's Shoreline Cafe* - Great evening snacks & coffee by the ocean\n\n"
-                    + "• **Near Kailasagiri:** \n"
-                    + "  - *Titanic View Restaurant* atop the hill with 360° bay views.";
+            String reply = "**Food Near Corridor Stops:**\n\n"
+                    + "• **RK Beach & Museums**: Local Andhra thali, seafood stalls, and Haritha restaurant near the coast.\n"
+                    + "• **Hyderabad Old City**: Irani chai with Osmania biscuits near Charminar and traditional dum biryani.";
 
             return new AssistantResult(reply, List.of(
-                    "Suggest 1-day tour plan with meals",
-                    "What should I carry for the beach?",
-                    "Is photography allowed in museums?"
+                    "1-day plan with meal stops",
+                    "Timing for Borra Caves",
+                    "Photography rules at temples"
             ));
         }
 
         // Default Intelligent Fallback grounded with catalog summary
         String circuitTitles = circuits.stream().map(Circuit::getTitle).collect(Collectors.joining(", "));
-        String reply = "Hello! I am your **Globetrotter AI Travel Guide** 🌍.\n\n"
-                + "I can help you explore Andhra Pradesh & Telangana: **" + circuitTitles + "**.\n\n"
-                + "Feel free to ask me about:\n"
-                + "• Recommended day-by-day tour plans based on your schedule\n"
-                + "• Gate timings, ticket pricing, and bundle savings\n"
-                + "• Driving directions between places\n"
-                + "• Famous local food and photography rules";
+        String reply = "**Globetrotter Travel Guide** (Andhra Pradesh & Telangana)\n\n"
+                + "Active routes: **" + circuitTitles + "**.\n\n"
+                + "Ask about monument timings, gate ticket prices, road routes, or local food.";
 
         return new AssistantResult(reply, List.of(
                 "Best tour plan for a 1-day trip?",
@@ -262,14 +251,11 @@ public class AiTravelAssistantService {
                                 ? p.getDescription().substring(0, 100) + "..." : p.getDescription()).append("\n");
             }
 
-            String systemPrompt = "You are Globetrotter's AI Travel Guide & Tour Co-Pilot for Andhra Pradesh and Telangana.\n"
-                    + "Help Indian tourists and families optimize their travel plans, understand why destinations were sequenced, suggest authentic regional dining (Bamboo Chicken, Pootharekulu, Andhra meals, Hyderabadi Biryani, etc.), advise on temple darshan timings, elder-friendly travel, and weather trade-offs.\n"
-                    + "CRITICAL VOCABULARY RULE: Always use warm, everyday Indian travel words. Refer to schedules as 'Day-by-Day Tour Plan' or 'Trip Plan'. NEVER use words like 'itinerary', 'dossier', or 'turnstile' as normal Indian tourists find them unfamiliar. Refer to passes as 'Digital QR Pass' or 'Tour Package'.\n"
-                    + "Be friendly, warm, precise, and use clean markdown formatting.\n"
-                    + "GROUND TRUTH HIGHLIGHTS:\n" + context + "\n\n"
-                    + "Format guidelines:\n"
-                    + "1. Answer directly and thoughtfully.\n"
-                    + "2. At the end of your response, strictly output 3 suggested follow-up questions in this format:\n"
+            String systemPrompt = "You are a travel guide for Andhra Pradesh and Telangana.\n"
+                    + "Help tourists plan trips, check temple and gate hours, find local food, and travel safely.\n"
+                    + "STYLE RULES: Use short, plain English sentences. Never use exclamation marks or hype words like testament, delve, leverage, seamless, vibrant, tapestry, nestled, breathtaking, or curated.\n"
+                    + "GROUND TRUTH:\n" + context + "\n\n"
+                    + "Keep replies under 4 short sentences, then output 3 short follow-up questions in this exact format:\n"
                     + "SUGGESTIONS:\n"
                     + "- suggestion 1\n"
                     + "- suggestion 2\n"

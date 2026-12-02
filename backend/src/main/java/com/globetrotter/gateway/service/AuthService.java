@@ -1,10 +1,14 @@
 package com.globetrotter.gateway.service;
 
+import com.globetrotter.gateway.model.Booking;
+import com.globetrotter.gateway.model.CircuitPass;
 import com.globetrotter.gateway.model.Role;
 import com.globetrotter.gateway.model.User;
 import com.globetrotter.gateway.payload.AuthRequest;
 import com.globetrotter.gateway.payload.AuthResponse;
 import com.globetrotter.gateway.payload.RegisterRequest;
+import com.globetrotter.gateway.repository.BookingRepository;
+import com.globetrotter.gateway.repository.CircuitPassRepository;
 import com.globetrotter.gateway.repository.UserRepository;
 import com.globetrotter.gateway.security.JwtUtils;
 import com.globetrotter.gateway.security.UserDetailsImpl;
@@ -36,6 +40,8 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtUtils jwtUtils;
     private final OtpService otpService;
+    private final BookingRepository bookingRepository;
+    private final CircuitPassRepository circuitPassRepository;
 
     @Value("${app.auth.google.client-id:}")
     private String googleClientId;
@@ -68,7 +74,7 @@ public class AuthService {
     @Transactional
     public AuthResponse register(RegisterRequest request) {
         if (request == null || request.getEmail() == null || request.getEmail().trim().isBlank()) {
-            throw new IllegalArgumentException("Error: Email is required!");
+            throw new IllegalArgumentException("Email is required.");
         }
 
         // Unicode NFKC normalization prevents homoglyph spoofing (Scenario 20: Spotify account collision defense)
@@ -81,7 +87,7 @@ public class AuthService {
         String cleanFullName = Normalizer.normalize(rawName, Normalizer.Form.NFKC);
 
         if (userRepository.existsByEmail(cleanEmail)) {
-            throw new IllegalArgumentException("Error: Email is already in use!");
+            throw new IllegalArgumentException("Email is already in use.");
         }
 
         // Public registration is strictly locked to ROLE_TOURIST (prevents privilege escalation)
@@ -326,6 +332,27 @@ public class AuthService {
 
         String jwt = jwtUtils.generateTokenFromUsername(cleanEmail, user.getRole().name());
         return buildAuthResponse(user, jwt);
+    }
+
+    /**
+     * Permanently deletes an authenticated tourist account and its bookings/passes (DPDP Act / GDPR erasure).
+     */
+    @Transactional
+    public void deleteAccount(Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        if (user.getRole() != Role.ROLE_TOURIST) {
+            throw new IllegalStateException("Staff accounts must be deactivated by an administrator.");
+        }
+        java.util.List<CircuitPass> passes = circuitPassRepository.findByUser_IdOrderByCreatedAtDesc(userId);
+        if (!passes.isEmpty()) {
+            circuitPassRepository.deleteAll(passes);
+        }
+        java.util.List<Booking> bookings = bookingRepository.findByUserIdOrderByCreatedAtDesc(userId);
+        if (!bookings.isEmpty()) {
+            bookingRepository.deleteAll(bookings);
+        }
+        userRepository.delete(user);
     }
 
     private AuthResponse buildAuthResponse(User user, String jwt) {

@@ -56,7 +56,6 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
   const [liveTranscript, setLiveTranscript] = useState('');
   const [lastUserPrompt, setLastUserPrompt] = useState('');
   const [aiResponse, setAiResponse] = useState('');
-  const [activeModel] = useState('Gemini 3.8 Flash TTS');
   const [liveError, setLiveError] = useState(null);
   const [textInput, setTextInput] = useState('');
 
@@ -498,7 +497,7 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
         });
         if (edgeRes.ok) {
           const data = await edgeRes.json();
-          reply = data.response || data.message;
+          reply = data.reply || data.response || data.message;
         }
       } catch (netErr) {
         console.warn('Network call to /api/chat notice:', netErr);
@@ -515,9 +514,9 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
         );
 
         if (matched) {
-          reply = `${matched.name} is located in ${matched.district}, ${matched.state}. ${matched.description}. Visiting hours are ${matched.timings}, and admission is ${matched.fees}. Local culinary specialty includes ${matched.culinarySpecialty || 'regional cuisine'}.`;
+          reply = `${matched.name} is in ${matched.district}, ${matched.state}. ${matched.description}. Hours: ${matched.timings}. Fee: ${matched.fees}.`;
         } else {
-          reply = `Welcome to Globetrotter Gateway. You asked about "${cleanQuery}". You can discover heritage destinations across 59 districts of Andhra Pradesh and Telangana, including Charminar, Tirupati, Warangal Fort, and Araku Valley. Select any destination in the Audio Guide tab to hear its live narration.`;
+          reply = `Ask about any of 646 places across 59 districts in Andhra Pradesh and Telangana, or pick one in Audio Guide.`;
         }
       }
 
@@ -714,14 +713,14 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-white text-base font-sans-clean">
-                  Live Monument Audio Guide
+                  Audio Guide
                 </span>
                 <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-sans-clean font-semibold border border-emerald-500/30">
-                  {activeTab === 'live' ? activeModel : '646 Destinations'}
+                  {activeTab === 'live' ? 'Voice Q&A' : `${allAtlasDestinations.length} Places`}
                 </span>
               </div>
               <span className="text-[11px] text-slate-400">
-                Studio-grade narration across all 59 districts in English, Telugu, & Hindi
+                English, Telugu, and Hindi across 59 districts
               </span>
             </div>
           </div>
@@ -940,7 +939,7 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                 type="text"
                 value={storySearchQuery}
                 onChange={(e) => setStorySearchQuery(e.target.value)}
-                placeholder="Search any of 646 destinations (e.g., Borra Caves, Ramappa, Gandikota)..."
+                placeholder="Search 646 places (Borra Caves, Ramappa, Charminar)..."
                 className="w-full pl-9 pr-9 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/60 transition-colors"
               />
               {storySearchQuery && (

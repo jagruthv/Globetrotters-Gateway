@@ -90,11 +90,11 @@ public class DataInitializer implements CommandLineRunner {
             });
         }
 
-        // 1. Seed Users if not present
+        // 1. Seed Users if not present (generate random secret when env var is unset)
         if (userRepository.count() == 0) {
-            String adminPassword = System.getenv().getOrDefault("APP_ADMIN_PASSWORD", "GlobetrotterAdmin@2026");
-            String staffPassword = System.getenv().getOrDefault("APP_STAFF_PASSWORD", "GateInspector@APTG2026");
-            String touristPassword = System.getenv().getOrDefault("APP_TOURIST_PASSWORD", "WelcomeExplorer@2026");
+            String adminPassword = resolveSeedPassword("APP_ADMIN_PASSWORD");
+            String staffPassword = resolveSeedPassword("APP_STAFF_PASSWORD");
+            String touristPassword = resolveSeedPassword("APP_TOURIST_PASSWORD");
 
             User admin = User.builder()
                     .email("admin@globetrotter.com")
@@ -124,17 +124,18 @@ public class DataInitializer implements CommandLineRunner {
             userRepository.save(tourist);
         }
 
-        // Canonical Official Gate Agent account (agent@gmail.com / agent@123)
-        if (!userRepository.existsByEmail("agent@gmail.com")) {
+        // Optional Gate Agent account seeded only when APP_AGENT_PASSWORD is supplied
+        String agentPassword = System.getenv("APP_AGENT_PASSWORD");
+        if (agentPassword != null && !agentPassword.isBlank() && !userRepository.existsByEmail("agent@gmail.com")) {
             User agent = User.builder()
                     .email("agent@gmail.com")
-                    .password(passwordEncoder.encode("agent@123"))
-                    .fullName("Official Gate Agent")
+                    .password(passwordEncoder.encode(agentPassword))
+                    .fullName("Gate Agent")
                     .phoneNumber("+91 98765 00003")
                     .role(Role.ROLE_STAFF)
                     .build();
             userRepository.save(agent);
-            log.info("Canonical Gate Agent seeded: agent@gmail.com with ROLE_STAFF");
+            log.info("Gate Agent account initialized for ROLE_STAFF");
         }
 
         // ══════════════════════════════════════════════════════════════════════════════
@@ -164,7 +165,7 @@ public class DataInitializer implements CommandLineRunner {
 
         Place rkBeach = getOrCreatePlace("Ramakrishna (RK) Beach & Seafront Promenade", "ramakrishna-rk-beach-seafront-promenade", "Coastal Promenade",
                 "Andhra Pradesh", "Visakhapatnam",
-                "Vibrant urban beachfront featuring seaside walking esplanades, war memorials, cultural statues, and local cuisine.",
+                "City beachfront with seaside walking paths, war memorials, statues, and local food stalls.",
                 17.7126, 83.3235, "05:00 AM", "10:00 PM", new BigDecimal("50.00"),
                 null,
                 "Beach Rd, Jalari Peta, Visakhapatnam, AP 530002",
@@ -568,7 +569,7 @@ public class DataInitializer implements CommandLineRunner {
                     .region("Kakatiya Corridor")
                     .tag("UNESCO World Heritage • Ancient Engineering")
                     .summary("Journey through the golden age of Kakatiya architecture: Thousand Pillar Temple, Warangal Fort, Ramappa UNESCO, and Laknavaram Lake.")
-                    .description("Experience world-class stone carving and ancient engineering marvels. Valid for 3 days with digital QR access.")
+                    .description("Stone carving and heritage monuments across Warangal and Ramappa. Valid for 3 days with QR entry.")
                     .basePrice(new BigDecimal("300.00"))
                     .discountedCircuitPrice(new BigDecimal("219.00"))
                     .validityDays(3)
@@ -819,6 +820,16 @@ public class DataInitializer implements CommandLineRunner {
             return city.endsWith("District") ? city : city + " District";
         }
         return state != null && state.equalsIgnoreCase("Telangana") ? "Hyderabad District" : "Visakhapatnam District";
+    }
+
+    private String resolveSeedPassword(String envVarName) {
+        String configured = System.getenv(envVarName);
+        if (configured != null && !configured.isBlank()) {
+            return configured;
+        }
+        String generated = java.util.UUID.randomUUID().toString();
+        log.info("Initialized default runtime account seed (configure via {}).", envVarName);
+        return generated;
     }
 
     private void addCircuitPlace(Circuit circuit, Place place, int seq, int duration, String transit) {

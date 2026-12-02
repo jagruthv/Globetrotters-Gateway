@@ -22,11 +22,11 @@ import confetti from 'canvas-confetti';
 import { MASTER_ATLAS_DATA } from '../utils/masterAtlasData';
 
 const TAB_NAMES = {
-  home: 'Corridor Overview',
-  explore: '59 Districts Atlas',
-  planner: 'Day-by-Day Trip Studio',
-  circuits: 'Curated Heritage Circuits',
-  passes: 'Paperless Pass Wallet',
+  home: 'Overview',
+  explore: '59 Districts',
+  planner: 'Trip Studio',
+  circuits: 'Routes',
+  passes: 'Pass Wallet',
   scanner: 'Gate Scanner'
 };
 
@@ -51,15 +51,15 @@ function getGroundedLocalResponse(query = '') {
     return 'To make this trip relaxed for seniors and families, we recommend spacing out stops across an extra day, taking a 2-hour rest break between 1:00 PM and 3:30 PM to avoid midday heat, and using battery-operated vehicles available at major heritage gates.';
   }
   if (lower.includes('food') || lower.includes('eat') || lower.includes('dining') || lower.includes('cuisine') || lower.includes('lunch')) {
-    return "Along this corridor, look for official Haritha Tourism restaurants and certified heritage eateries. Don't miss authentic Andhra meals with Gongura Pachadi and Ulava Charu, or authentic Hyderabadi Dum Biryani and Irani chai with Osmania biscuits!";
+    return 'Look for APTDC/TSTDC Haritha restaurants, Andhra meals with gongura, or Irani chai and biryani in Old City.';
   }
   if (lower.includes('waterfall') || lower.includes('viewpoint') || lower.includes('scenic') || lower.includes('nature')) {
-    return 'Top scenic natural spots in Andhra Pradesh and Telangana include Gandikota Grand Canyon gorge, Borra Caves in Ananthagiri Hills, Katiki Waterfalls, and Bogatha Waterfall in Mulugu. All offer breathtaking views!';
+    return 'Top nature stops: Gandikota canyon, Borra Caves, Katiki Waterfalls, and Bogatha Waterfall.';
   }
   if (lower.includes('expand') || lower.includes('more days') || lower.includes('drive') || lower.includes('driving')) {
-    return 'Expanding this itinerary by 1 or 2 days reduces daily driving time to under 90 minutes per day, giving you ample time to explore each monument without rushing.';
+    return 'Adding 1 or 2 days cuts daily driving under 90 minutes.';
   }
-  return 'I have processed your request using the verified 59-district tourism atlas.';
+  return 'Checked against the 59-district Andhra Pradesh and Telangana guide.';
 }
 
 export default function TravelAssistantDrawer({
@@ -90,7 +90,7 @@ export default function TravelAssistantDrawer({
       {
         id: 'initial-assistant-welcome',
         sender: 'assistant',
-        text: `Namaste, ${touristName}! I am your Travel Assistant. I can book gate passes, build custom multi-day itineraries, find destinations across all 59 districts, or navigate the platform directly from this chat.\n\nWhat would you like to explore or book today?`,
+        text: `Hi ${touristName}. Ask about places across 59 districts, timings, food, routes, or gate passes.`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       }
     ];
@@ -123,7 +123,7 @@ export default function TravelAssistantDrawer({
         {
           id: `sys-${Date.now()}`,
           sender: 'assistant',
-          text: '🎙️ Voice dictation requires microphone support in Chrome, Edge, or Safari. You can type your travel query in the chat box below!',
+          text: 'Voice input requires microphone support in Chrome, Edge, or Safari. Type your question below instead.',
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         }
       ]);
@@ -211,7 +211,7 @@ export default function TravelAssistantDrawer({
     if (lower.includes('book') || lower.includes('buy pass') || lower.includes('reserve ticket')) {
       const matchedPlace = allPlaces.find((p) => lower.includes(p.name.toLowerCase())) ||
         allPlaces.find((p) => lower.includes(p.mandal?.toLowerCase() || '---')) || {
-          name: 'Curated Heritage Priority Pass',
+          name: 'Heritage Circuit Pass',
           district: 'Regional Tourism Circuit',
           individualPrice: 40
         };
@@ -260,7 +260,7 @@ export default function TravelAssistantDrawer({
       }
       if (lower.includes('circuit') || lower.includes('package') || lower.includes('curated')) {
         if (setActiveTab) setActiveTab('circuits');
-        return { type: 'navigated', target: 'circuits', label: 'Curated Heritage Circuits' };
+        return { type: 'navigated', target: 'circuits', label: 'Routes' };
       }
       if (lower.includes('home') || lower.includes('overview')) {
         if (setActiveTab) setActiveTab('home');
@@ -300,11 +300,15 @@ export default function TravelAssistantDrawer({
       const spots = matchedDistrict.spots || allPlaces.slice(0, 4);
       const day1Stops = spots.slice(0, 2);
       const day2Stops = spots.slice(2, 4);
+      const realPrice = [...day1Stops, ...day2Stops].reduce(
+        (sum, s) => sum + (typeof s.individualPrice === 'number' ? s.individualPrice : (parseFloat(s.price) || 0)),
+        0
+      );
 
       const planPayload = {
-        title: `2-Day ${matchedDistrict.name} Curated Circuit`,
+        title: `2-Day ${matchedDistrict.name} Route`,
         district: matchedDistrict.name,
-        packagePrice: 320,
+        packagePrice: realPrice,
         days: [
           {
             dayNumber: 1,
@@ -384,14 +388,14 @@ export default function TravelAssistantDrawer({
             selectedPlacesCount: selectedPlaces.length,
             currentPlanTitle: currentPlan?.title || null
           },
-          systemInstruction: "You are the official verified AI Travel Assistant for Andhra Pradesh (26 districts) and Telangana (33 districts). You help tourists explore destinations, book gate passes, plan multi-day itineraries, and navigate without queues or tourist scams. Speak clearly, politely, and factually like an expert state tourism guide. Keep responses to 2-3 engaging sentences."
+          systemInstruction: "You are a concise travel guide for Andhra Pradesh (26 districts) and Telangana (33 districts). Answer in 1 to 3 plain English sentences with no exclamation marks or hype words."
         })
       });
 
       let aiText = '';
       if (response.ok) {
         const data = await response.json();
-        aiText = data.reply || data.response || data.message || "I've handled that for your journey across Andhra Pradesh and Telangana!";
+        aiText = data.reply || data.response || data.message || 'Checked your route details for Andhra Pradesh and Telangana.';
         if (data.model) {
           setActiveModelName(data.model);
         }
@@ -411,21 +415,21 @@ export default function TravelAssistantDrawer({
     } catch {
       let fallbackText = getGroundedLocalResponse(textToSend);
       if (actionResult?.type === 'initiated_booking') {
-        fallbackText = `Opening official checkout for ${actionResult.place.name} (${actionResult.touristCount} visitor${actionResult.touristCount > 1 ? 's' : ''} • ₹${actionResult.totalAmount}). Please confirm your booking details in the secure payment gateway.`;
+        fallbackText = `Opening checkout for ${actionResult.place.name} (${actionResult.touristCount} visitor${actionResult.touristCount > 1 ? 's' : ''}, ₹${actionResult.totalAmount}).`;
       } else if (actionResult?.type === 'booked_pass') {
-        fallbackText = `Your pass for ${actionResult.place.name} has been issued! Your digital entry ticket with gate QR code is ready below.`;
+        fallbackText = `Pass ready for ${actionResult.place.name}.`;
       } else if (actionResult?.type === 'navigated') {
-        fallbackText = `Navigating to ${actionResult.label} for you right now!`;
+        fallbackText = `Opening ${actionResult.label}.`;
       } else if (actionResult?.type === 'itinerary_plan') {
-        fallbackText = `Here is your custom ${actionResult.plan.title}! All stops are verified with zero queue bottlenecks. You can book this bundled circuit below.`;
+        fallbackText = `Route plan ready: ${actionResult.plan.title}.`;
       } else if (actionResult?.type === 'passes_list') {
         fallbackText = actionResult.passes.length > 0 
-          ? `You have ${actionResult.passes.length} verified digital entry passes in your wallet.`
-          : 'You do not have any active passes yet. Tell me which monument you would like to visit to issue one instantly!';
+          ? `You have ${actionResult.passes.length} saved pass${actionResult.passes.length > 1 ? 'es' : ''}.`
+          : 'No saved passes yet. Name a place to create one.';
       } else if (actionResult?.type === 'places_search') {
-        fallbackText = `Found ${actionResult.places.length} verified destinations matching your request!`;
+        fallbackText = `Found ${actionResult.places.length} matching place${actionResult.places.length > 1 ? 's' : ''}.`;
       } else if (actionResult?.type === 'safety_advisory') {
-        fallbackText = 'Here is your official safety and authentic purchase advisory:';
+        fallbackText = 'Safety and counter notice:';
       }
 
       const assistantFallback = {
@@ -728,7 +732,7 @@ export default function TravelAssistantDrawer({
                           className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md cursor-pointer"
                         >
                           <Ticket className="w-3.5 h-3.5" />
-                          <span>Book Curated Pass (₹{msg.actionResult.plan.packagePrice})</span>
+                          <span>{msg.actionResult.plan.packagePrice === 0 ? 'Get Free Pass' : `Get Route Pass (₹${msg.actionResult.plan.packagePrice})`}</span>
                         </button>
                       </div>
                     )}
@@ -827,10 +831,10 @@ export default function TravelAssistantDrawer({
             {/* Quick Inquiry Chips for Noisy / Crowded Sites */}
             <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
               {[
-                { label: '🏛️ Monument Timings & Fees', query: 'Show me entry timings and fees for key monuments' },
-                { label: '🚨 Emergency & Helplines', query: 'Show emergency medical and police helplines' },
-                { label: '🍛 Authentic Regional Food', query: 'What authentic local food specialties should I try in Andhra and Telangana?' },
-                { label: '🚗 Transport & Taxi Tips', query: 'What are standard local auto and taxi fare guidelines?' }
+                { label: 'Timings & Fees', query: 'Entry timings and fees for main monuments' },
+                { label: 'Helplines', query: 'Emergency medical and police helplines' },
+                { label: 'Local Food', query: 'Regional dishes in Andhra and Telangana' },
+                { label: 'Transport Tips', query: 'Local auto and taxi fare tips' }
               ].map((chip) => (
                 <button
                   key={chip.label}

@@ -72,27 +72,6 @@ export default function HolographicGatePass({
       // ignore
     }
 
-    // Support scanned ticket links on external/conductor devices
-    if (typeof window !== 'undefined') {
-      const hash = window.location.hash;
-      const match = hash.match(/(?:pass|ref|t)=([A-Za-z0-9\-_]+)/i);
-      const urlRef = match ? match[1] : null;
-      if (urlRef && !list.some(p => p.reference?.toLowerCase() === urlRef.toLowerCase())) {
-        list.unshift({
-          reference: urlRef.toUpperCase(),
-          token: urlRef.toUpperCase(),
-          circuitName: 'Verified Corridor Gate Pass',
-          touristName: 'Verified Ticket Holder',
-          touristCount: 1,
-          gateFeeTotal: '₹40.00 (Verified)',
-          validFrom: 'Today',
-          validUntil: '7 Days Access',
-          placesAllowed: ['All Authorized Gate Checkpoints'],
-          status: 'ACTIVE_AUTHENTICATED'
-        });
-      }
-    }
-
     return list;
   }, [passData, refreshTrigger]);
 
@@ -206,11 +185,7 @@ export default function HolographicGatePass({
     const isFree = feeStr.toLowerCase().includes('free') || feeStr.includes('0.00') || feeStr === '₹0' || feeStr === '0';
     const parsedNumber = parseFloat(feeStr.replace(/[^0-9.]/g, ''));
     const rawPrice = isFree ? 0 : (Number.isFinite(parsedNumber) ? parsedNumber : 0);
-    const baseAmount = (rawPrice / 1.18).toFixed(2);
-    const gstTotal = (rawPrice - parseFloat(baseAmount)).toFixed(2);
-    const cgst = (parseFloat(gstTotal) / 2).toFixed(2);
-    const sgst = (parseFloat(gstTotal) / 2).toFixed(2);
-    const invoiceNum = `INV-2026-${(selectedReceiptPass.reference || 'GT000').slice(-6)}`;
+    const invoiceNum = `REC-2026-${(selectedReceiptPass.reference || 'GT000').slice(-6)}`;
     const issueDate = selectedReceiptPass.validFrom || new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
 
     return (
@@ -233,8 +208,8 @@ export default function HolographicGatePass({
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">GST Tax Invoice & Receipt</h3>
-                  <p className="text-[11px] text-slate-400">Tourism Corridor Fast-Track Gate Pass</p>
+                  <h3 className="text-base font-bold text-white">Pass Receipt Summary</h3>
+                  <p className="text-[11px] text-slate-400">Digital route reservation summary</p>
                 </div>
               </div>
               <button
@@ -269,31 +244,27 @@ export default function HolographicGatePass({
                 <span className="text-white text-right font-sans-clean">{selectedReceiptPass.circuitName || 'Corridor Entry Pass'}</span>
               </div>
               <div className="flex items-center justify-between border-b border-white/5 pb-2">
-                <span className="text-slate-400">GSTIN Registration:</span>
-                <span className="text-slate-300">37AAAAA0000A1Z5</span>
+                <span className="text-slate-400">Payment Mode:</span>
+                <span className="text-slate-300">{selectedReceiptPass.utrReference ? `Direct UPI (UTR: ${selectedReceiptPass.utrReference})` : (selectedReceiptPass.gateFeeTotal || 'Counter / Free')}</span>
               </div>
             </div>
 
             {/* Price Breakdown Table */}
             <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 flex flex-col gap-2 font-mono text-xs">
               <div className="flex justify-between text-slate-400 pb-1 border-b border-white/5">
-                <span>Description</span>
+                <span>Item</span>
                 <span>Amount (INR)</span>
               </div>
               <div className="flex justify-between text-slate-300">
-                <span className="font-sans-clean">Monument Entry & Heritage Maintenance</span>
-                <span>₹{baseAmount}</span>
+                <span className="font-sans-clean">Estimated Monument Entry Fees</span>
+                <span>₹{rawPrice.toFixed(2)}</span>
               </div>
               <div className="flex justify-between text-slate-400 text-[11px]">
-                <span>CGST (9%)</span>
-                <span>₹{cgst}</span>
-              </div>
-              <div className="flex justify-between text-slate-400 text-[11px]">
-                <span>SGST (9%)</span>
-                <span>₹{sgst}</span>
+                <span>Platform Convenience Fee</span>
+                <span>₹0.00</span>
               </div>
               <div className="flex justify-between text-white font-bold text-sm pt-2 border-t border-white/10">
-                <span className="font-sans-clean">Total Paid:</span>
+                <span className="font-sans-clean">Total:</span>
                 <span className="text-emerald-400">₹{rawPrice.toFixed(2)}</span>
               </div>
             </div>
@@ -464,14 +435,11 @@ export default function HolographicGatePass({
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-[11px] text-amber-400 font-sans-clean font-semibold">
-              Entry passes & digital tickets
-            </span>
             <h3 className="text-2xl sm:text-3xl font-bold text-white font-sans-clean">
-              No Active Pass Yet
+              No Active Pass
             </h3>
             <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed font-sans-clean">
-              You haven't booked an entry pass yet. Pick a curated tour package or plan your custom trip to generate your official gate pass with a scannable QR code.
+              Pick a route package or build a trip plan to generate your QR gate pass.
             </p>
           </div>
 

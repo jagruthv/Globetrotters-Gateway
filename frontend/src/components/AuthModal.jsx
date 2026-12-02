@@ -121,8 +121,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
       handleFinishAuth(
         userData,
         verified?.authenticated
-          ? 'Signed in & JWKS-verified via Neon Auth!'
-          : 'Signed in via Neon Cloud Auth!',
+          ? 'Signed in and JWKS-verified via Neon Auth'
+          : 'Signed in via Neon Auth',
       );
     } catch (err) {
       setLoading(false);
@@ -260,7 +260,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
 
     try {
       const userData = await authService.verifyEmailOtp(emailForOtp, enteredEmailOtp.trim());
-      handleFinishAuth(userData, `Email verified! Welcome ${userData.fullName || 'Explorer'}`);
+      handleFinishAuth(userData, `Email verified for ${userData.fullName || 'Traveler'}`);
     } catch (err) {
       setError(err.message || 'Invalid or expired verification code.');
       setLoading(false);
@@ -285,10 +285,10 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
           email: email.trim().toLowerCase(),
           password
         });
-        handleFinishAuth(data, 'Account registered and secured!');
+        handleFinishAuth(data, 'Account created');
       } else {
         const data = await authService.login(email.trim().toLowerCase(), password);
-        handleFinishAuth(data, 'Signed in successfully!');
+        handleFinishAuth(data, 'Signed in');
       }
     } catch (err) {
       setError(err.message || 'Incorrect email or password. Please try again or use Email OTP.');
@@ -339,7 +339,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
     try {
       const userData = await authService.verifyMobileOtp(phoneNumber, cleanOtp);
       logger.success('AUTH', `Mobile verification confirmed for +91 ${phoneNumber}`);
-      handleFinishAuth(userData, `Phone verified! Welcome ${userData.fullName}`);
+      handleFinishAuth(userData, `Phone verified for ${userData.fullName}`);
     } catch (err) {
       const msg = err.message || 'Invalid verification OTP.';
       setError(msg);
@@ -358,7 +358,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
         fullName: `Guest Traveler #${guestId}`,
         identifier: null
       });
-      handleFinishAuth(guestUser, 'Guest Pass active!');
+      handleFinishAuth(guestUser, 'Guest mode active');
     }, 300);
   };
 
@@ -395,10 +395,10 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                 </span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans-clean">
-                Sign In to Globetrotter
+                Sign In
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed font-sans-clean">
-                Access verified entry passes, digital tickets, and custom circuits across all 59 districts.
+                Save entry passes and routes across devices.
               </p>
             </div>
 
@@ -563,7 +563,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                               required
                               value={emailForOtp}
                               onChange={(e) => setEmailForOtp(e.target.value)}
-                              placeholder="jagruth@gmail.com"
+                              placeholder="name@example.com"
                               className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400 transition-colors font-sans-clean"
                             />
                           </div>
@@ -793,23 +793,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                 )}
 
                 <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between">
-                    <label className="text-xs font-medium text-slate-300 font-sans-clean">
-                      Email Address
-                    </label>
-                    {!isRegister && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setEmail('agent@gmail.com');
-                          setPassword('agent@123');
-                        }}
-                        className="text-[10px] text-amber-400 hover:text-amber-300 underline underline-offset-2 transition-colors cursor-pointer"
-                      >
-                        Quick Agent: agent@gmail.com
-                      </button>
-                    )}
-                  </div>
+                  <label className="text-xs font-medium text-slate-300 font-sans-clean">
+                    Email Address
+                  </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
                     <input

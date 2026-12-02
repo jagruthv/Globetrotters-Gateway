@@ -105,7 +105,7 @@ const HERO_DESTINATIONS = [
     rating: 'ASI Protected Monument',
     advisory: 'STREET ADVISORY: Purchase pearls and bangles from certified jewelers inside the bazaar to ensure authentic hallmarks.',
     foodTip: 'Irani chai with Osmania biscuits at Nimrah Cafe.',
-    tagline: '16th-century Qutb Shahi monument of four minarets framing the vibrant bazaars of Old Hyderabad.',
+    tagline: '16th-century monument of four arches at the center of Old Hyderabad markets.',
     policyNotice: 'Piazza Viewing is Free. Ascending to the upper gallery requires an official ASI ticket (₹25 at gate counter or asi.payumoney.com).'
   },
   {
@@ -264,12 +264,12 @@ export default function FluidLiquidDropHero({
           
           {/* Headline */}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight font-sans-clean max-w-xl">
-            Travel Andhra Pradesh & Telangana.
+            Travel Andhra Pradesh & Telangana
           </h1>
 
           {/* Value Proposition */}
           <p className="text-sm text-slate-300 leading-relaxed max-w-lg font-sans-clean">
-            Find places, timings, and entry passes across all 59 districts.
+            Timings, routes, and passes across 59 districts
           </p>
 
           {/* Quick Booking Console */}

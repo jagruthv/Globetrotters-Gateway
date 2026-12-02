@@ -190,7 +190,7 @@ export async function verifyPassCryptographicSignature(token) {
       valid: false,
       isCryptographic: true,
       status: 'TAMPERED_SIGNATURE',
-      message: 'Cryptographic Signature Mismatch: Pass has been modified or forged!'
+      message: 'Pass signature does not match. Do not accept this QR.'
     };
   }
 

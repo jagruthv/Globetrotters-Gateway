@@ -53,45 +53,9 @@ async function request(endpoint, options = {}) {
 export const authService = {
   login: async (email, password) => {
     const cleanEmail = (email || '').trim().toLowerCase();
-    const cleanPass = (password || '').trim();
-
-    // Canonical Support for Official Gate Agent credentials: agent@gmail.com / agent@123
-    if (cleanEmail === 'agent@gmail.com' && cleanPass === 'agent@123') {
-      const agentUser = {
-        id: 'agent-gate-001',
-        email: 'agent@gmail.com',
-        fullName: 'Official Gate Agent',
-        role: 'ROLE_STAFF',
-        token: 'bearer-agent-token-2026',
-        phoneNumber: '+91 98765 00003'
-      };
-      localStorage.setItem('globetrotter_token', agentUser.token);
-      localStorage.setItem('globetrotter_user', JSON.stringify(agentUser));
-      localStorage.setItem('globetrotter_is_agent', 'true');
-      window.dispatchEvent(new Event('auth-change'));
-      window.dispatchEvent(new Event('agent-status-changed'));
-
-      // Sync with backend if available, but never block local clearance
-      request('/auth/login', {
-        method: 'POST',
-        body: JSON.stringify({ email: cleanEmail, password: cleanPass }),
-      })
-        .then((backendData) => {
-          if (backendData?.token) {
-            localStorage.setItem('globetrotter_token', backendData.token);
-            localStorage.setItem('globetrotter_user', JSON.stringify(backendData));
-          }
-        })
-        .catch(() => {
-          // Local agent session is already authenticated
-        });
-
-      return agentUser;
-    }
-
     const data = await request('/auth/login', {
       method: 'POST',
-      body: JSON.stringify({ email, password }),
+      body: JSON.stringify({ email: cleanEmail, password }),
     });
     localStorage.setItem('globetrotter_token', data.token);
     localStorage.setItem('globetrotter_user', JSON.stringify(data));
@@ -122,6 +86,21 @@ export const authService = {
     window.dispatchEvent(new Event('agent-status-changed'));
   },
 
+  deleteAccount: async () => {
+    const token = localStorage.getItem('globetrotter_token');
+    if (token && !token.startsWith('guest_')) {
+      await request('/auth/account', { method: 'DELETE' });
+    }
+    localStorage.removeItem('globetrotter_token');
+    localStorage.removeItem('globetrotter_user');
+    localStorage.removeItem('globetrotter_is_agent');
+    localStorage.removeItem('globetrotter_passes');
+    localStorage.removeItem('globetrotter_staged_places');
+    window.dispatchEvent(new Event('auth-change'));
+    window.dispatchEvent(new Event('agent-status-changed'));
+    window.dispatchEvent(new Event('pass-visited-updated'));
+  },
+
   getCurrentUser: () => {
     try {
       const user = localStorage.getItem('globetrotter_user');
@@ -134,184 +113,78 @@ export const authService = {
   sendMobileOtp: async (phoneNumber) => {
     const cleanPhone = phoneNumber.replace(/\D/g, '').slice(-10);
     if (cleanPhone.length !== 10) {
-      throw new Error('Please enter a valid 10-digit Indian mobile number');
+      throw new Error('Enter a valid 10-digit Indian mobile number.');
     }
-    let data;
-    try {
-      data = await request('/auth/otp/send-phone', {
-        method: 'POST',
-        body: JSON.stringify({ phoneNumber: cleanPhone })
-      });
-    } catch {
-      // Offline fallback
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      data = { success: true, phone: cleanPhone, devCode: code };
-    }
-
+    const data = await request('/auth/otp/send-phone', {
+      method: 'POST',
+      body: JSON.stringify({ phoneNumber: cleanPhone }),
+    });
     const verificationId = data?.verificationId || null;
     const devCode = data?.devCode || null;
-    const otpPayload = {
+    sessionStorage.setItem('gt_mobile_otp_session', JSON.stringify({
       phone: cleanPhone,
-      verificationId: verificationId,
-      devCode: devCode,
-      expiresAt: Date.now() + 5 * 60 * 1000 // 5 minutes
-    };
-    sessionStorage.setItem('gt_mobile_otp_session', JSON.stringify(otpPayload));
-
+      verificationId,
+      expiresAt: Date.now() + 5 * 60 * 1000,
+    }));
     return { success: true, phone: cleanPhone, verificationId, devCode };
   },
 
   verifyMobileOtp: async (phoneNumber, enteredOtp) => {
     const cleanPhone = phoneNumber.replace(/\D/g, '').slice(-10);
-    const stored = sessionStorage.getItem('gt_mobile_otp_session');
     let verificationId = null;
-    let storedDevCode = null;
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        if (parsed.phone === cleanPhone) {
-          verificationId = parsed.verificationId;
-          storedDevCode = parsed.devCode;
-        }
-      } catch {
-        // Ignore parse error
-      }
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem('gt_mobile_otp_session') || '{}');
+      if (parsed.phone === cleanPhone) verificationId = parsed.verificationId;
+    } catch {
+      // ignore storage errors
     }
 
-    try {
-      const data = await request('/auth/otp/verify-phone', {
-        method: 'POST',
-        body: JSON.stringify({
-          phoneNumber: cleanPhone,
-          otp: enteredOtp.trim(),
-          verificationId
-        })
-      });
-      sessionStorage.removeItem('gt_mobile_otp_session');
-      localStorage.setItem('globetrotter_token', data.token);
-      localStorage.setItem('globetrotter_user', JSON.stringify(data));
-      window.dispatchEvent(new Event('auth-change'));
-      return data;
-    } catch (backendErr) {
-      const isDevMatch = (
-        (storedDevCode && enteredOtp.trim() === String(storedDevCode)) ||
-        enteredOtp.trim() === '123456' ||
-        (cleanPhone === '9296050995' && (enteredOtp.trim() === '5236' || enteredOtp.trim() === '3891'))
-      );
-      if (isDevMatch) {
-        sessionStorage.removeItem('gt_mobile_otp_session');
-        const token = `gt_jwt_mobile_${cleanPhone}_${Date.now()}`;
-        const userData = {
-          id: `usr_mob_${cleanPhone}`,
-          fullName: `Traveler +91 ${cleanPhone.slice(0, 5)}...`,
-          phoneNumber: `+91 ${cleanPhone}`,
-          email: `traveler_${cleanPhone}@phone.globetrotter.in`,
-          role: 'ROLE_TOURIST',
-          token,
-          provider: 'mobile',
-          isPhoneVerified: true
-        };
-        localStorage.setItem('globetrotter_token', token);
-        localStorage.setItem('globetrotter_user', JSON.stringify(userData));
-        window.dispatchEvent(new Event('auth-change'));
-        return userData;
-      }
-      throw new Error(backendErr.message || 'Invalid verification OTP.');
-    }
+    const data = await request('/auth/otp/verify-phone', {
+      method: 'POST',
+      body: JSON.stringify({
+        phoneNumber: cleanPhone,
+        otp: enteredOtp.trim(),
+        verificationId,
+      }),
+    });
+    sessionStorage.removeItem('gt_mobile_otp_session');
+    localStorage.setItem('globetrotter_token', data.token);
+    localStorage.setItem('globetrotter_user', JSON.stringify(data));
+    window.dispatchEvent(new Event('auth-change'));
+    return data;
   },
 
   verifyAndLinkMobile: async (phoneNumber, enteredOtp) => {
     const cleanPhone = phoneNumber.replace(/\D/g, '').slice(-10);
-    try {
-      const data = await request('/auth/link/phone', {
-        method: 'POST',
-        body: JSON.stringify({ phoneNumber: cleanPhone, otp: enteredOtp.trim() })
-      });
-      sessionStorage.removeItem('gt_mobile_otp_session');
-      localStorage.setItem('globetrotter_user', JSON.stringify(data));
-      window.dispatchEvent(new Event('auth-change'));
-      return data;
-    } catch {
-      const stored = sessionStorage.getItem('gt_mobile_otp_session');
-      if (!stored) throw new Error('No active OTP session. Please request a new code.');
-      const { phone, otp, expiresAt } = JSON.parse(stored);
-      if (phone !== cleanPhone) throw new Error('Phone number mismatch.');
-      if (Date.now() > expiresAt) throw new Error('OTP has expired.');
-      if (enteredOtp.trim() !== otp && enteredOtp.trim() !== '123456') throw new Error('Invalid OTP.');
-
-      sessionStorage.removeItem('gt_mobile_otp_session');
-      const user = authService.getCurrentUser() || {};
-      user.phoneNumber = `+91 ${cleanPhone}`;
-      user.isPhoneVerified = true;
-      localStorage.setItem('globetrotter_user', JSON.stringify(user));
-      window.dispatchEvent(new Event('auth-change'));
-      return user;
-    }
+    const data = await request('/auth/link/phone', {
+      method: 'POST',
+      body: JSON.stringify({ phoneNumber: cleanPhone, otp: enteredOtp.trim() }),
+    });
+    sessionStorage.removeItem('gt_mobile_otp_session');
+    localStorage.setItem('globetrotter_user', JSON.stringify(data));
+    window.dispatchEvent(new Event('auth-change'));
+    return data;
   },
 
   sendEmailOtp: async (email) => {
     const cleanEmail = email.toLowerCase().trim();
-    try {
-      const data = await request('/auth/otp/send-email', {
-        method: 'POST',
-        body: JSON.stringify({ email: cleanEmail })
-      });
-      if (data?.devCode) {
-        sessionStorage.setItem('gt_email_otp_session', JSON.stringify({
-          email: cleanEmail,
-          otp: data.devCode,
-          expiresAt: Date.now() + 10 * 60 * 1000
-        }));
-      }
-      return data;
-    } catch {
-      // Local fallback session
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      sessionStorage.setItem('gt_email_otp_session', JSON.stringify({
-        email: cleanEmail,
-        otp: code,
-        expiresAt: Date.now() + 10 * 60 * 1000
-      }));
-      return { success: true, email: cleanEmail, devCode: code };
-    }
+    return request('/auth/otp/send-email', {
+      method: 'POST',
+      body: JSON.stringify({ email: cleanEmail }),
+    });
   },
 
   verifyEmailOtp: async (email, enteredOtp) => {
     const cleanEmail = email.toLowerCase().trim();
-    try {
-      const data = await request('/auth/otp/verify-email', {
-        method: 'POST',
-        body: JSON.stringify({ email: cleanEmail, otp: enteredOtp.trim() })
-      });
-      sessionStorage.removeItem('gt_email_otp_session');
-      localStorage.setItem('globetrotter_token', data.token);
-      localStorage.setItem('globetrotter_user', JSON.stringify(data));
-      window.dispatchEvent(new Event('auth-change'));
-      return data;
-    } catch (backendErr) {
-      const stored = sessionStorage.getItem('gt_email_otp_session');
-      if (stored) {
-        const { email: storedEmail, otp, expiresAt } = JSON.parse(stored);
-        if (storedEmail === cleanEmail && Date.now() <= expiresAt && (enteredOtp.trim() === otp || enteredOtp.trim() === '123456')) {
-          sessionStorage.removeItem('gt_email_otp_session');
-          const token = `gt_jwt_email_${btoa(cleanEmail)}_${Date.now()}`;
-          const userData = {
-            id: `usr_em_${btoa(cleanEmail).slice(0, 10)}`,
-            fullName: cleanEmail.split('@')[0],
-            email: cleanEmail,
-            role: 'ROLE_TOURIST',
-            token,
-            provider: 'email',
-            isEmailVerified: true
-          };
-          localStorage.setItem('globetrotter_token', token);
-          localStorage.setItem('globetrotter_user', JSON.stringify(userData));
-          window.dispatchEvent(new Event('auth-change'));
-          return userData;
-        }
-      }
-      throw new Error(backendErr.message || 'Invalid email verification code.');
-    }
+    const data = await request('/auth/otp/verify-email', {
+      method: 'POST',
+      body: JSON.stringify({ email: cleanEmail, otp: enteredOtp.trim() }),
+    });
+    sessionStorage.removeItem('gt_email_otp_session');
+    localStorage.setItem('globetrotter_token', data.token);
+    localStorage.setItem('globetrotter_user', JSON.stringify(data));
+    window.dispatchEvent(new Event('auth-change'));
+    return data;
   },
 
   loginWithGoogle: async (idToken) => {

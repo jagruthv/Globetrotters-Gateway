@@ -4,9 +4,27 @@
  * Hardened with Arena-Grade Anti-Bot, Anti-Scraping & Origin Integrity Armor.
  */
 
+const GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"];
+
 function getGeminiKey(env) {
   // Read exclusively from Cloudflare encrypted environment secrets vault
   return (env && env.GEMINI_API_KEY) ? env.GEMINI_API_KEY : '';
+}
+
+async function fetchNeonCircuits(url, env, corsHeaders) {
+  const baseUrl = env?.NEON_FUNCTION_API_URL || env?.VITE_NEON_FUNCTION_API_URL;
+  if (!baseUrl) return null;
+  try {
+    const neonResp = await fetch(new URL('/api/circuits' + url.search, baseUrl));
+    if (!neonResp.ok) return null;
+    const neonBody = await neonResp.json();
+    return new Response(JSON.stringify(neonBody.circuits || []), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json', ...corsHeaders }
+    });
+  } catch {
+    return null;
+  }
 }
 
 // ── Arena-Grade Threat & Automation Armor ────────────────────────────────────
@@ -221,7 +239,7 @@ CRITICAL FORMAT: Return ONLY valid raw JSON conforming strictly to this schema:
           const userPrompt = `Generate a ${requestedDays ? `${requestedDays}-day` : 'comfortable'} ${pace.toLowerCase()} pace itinerary for these ${places.length} destinations:\n${placesDescription}`;
 
           // Primary: High-Speed Multimodal Production Models
-          const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-flash-8b"];
+          const modelsToTry = GEMINI_MODELS;
           let planData = null;
 
           for (const modelId of modelsToTry) {
@@ -353,7 +371,7 @@ CRITICAL: Return ONLY raw JSON adhering strictly to this schema:
           const userPrompt = `Current Itinerary Plan:\n${JSON.stringify(currentPlan, null, 2)}\n\nTourist Modification Request:\n"${userFeedback}"`;
 
           // Primary: High-Speed Multimodal Production Models
-          const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-flash-8b"];
+          const modelsToTry = GEMINI_MODELS;
           let modifyData = null;
 
           for (const modelId of modelsToTry) {
@@ -430,7 +448,7 @@ CRITICAL: Return ONLY raw JSON adhering strictly to this schema:
           }
 
           // Primary: High-Speed Multimodal Production Models
-          const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-flash-8b"];
+          const modelsToTry = GEMINI_MODELS;
           let replyText = null;
           let usedModelName = "AI Assistant";
 
@@ -445,7 +463,7 @@ CRITICAL: Return ONLY raw JSON adhering strictly to this schema:
                   contents: [{ parts: contentsParts }],
                   systemInstruction: {
                     parts: [{
-                      text: body.systemInstruction || "You are the Globetrotter Gateway Live Cultural Voice & Vision Concierge for Andhra Pradesh and Telangana. You provide concise, real-time, authentic travel intelligence across all 59 districts, monuments, heritage circuits, and local culture. Speak naturally like an engaging expert local guide. When advising on itineraries, ensure at least 2 locations are scheduled per day unless destinations are more than 150km apart, and mark dawn visits as Early Entry. If an image is provided from the live camera, observe what is shown and provide vivid cultural context. Keep responses natural, concise (2-4 sentences for easy voice listening), and never give robotic disclaimer filler."
+                      text: body.systemInstruction || "You are a travel guide for Andhra Pradesh and Telangana. Answer in 2 to 4 short, plain sentences with no hype words, clichés, or exclamation marks. Keep schedules balanced with at least 2 stops per day when within 150 km and mark dawn stops as Early Entry."
                     }]
                   },
                   generationConfig: {
@@ -474,7 +492,7 @@ CRITICAL: Return ONLY raw JSON adhering strictly to this schema:
           }
 
           if (!replyText) {
-            replyText = "Namaskaram! I am your live cultural guide. What part of Andhra Pradesh or Telangana would you like to explore today?";
+            replyText = "Ask about any destination, route, timing, or gate pass in Andhra Pradesh or Telangana.";
           }
 
           return new Response(JSON.stringify({
@@ -627,18 +645,18 @@ CRITICAL: Return ONLY raw JSON adhering strictly to this schema:
           };
           const targetLangName = langNames[language] || 'English';
 
-          const systemPrompt = `You are the official verified audio guide storyteller for ${state}. You craft vivid, captivating, 1-minute audio walk narrations for tourists standing right at the monument.
+          const systemPrompt = `You write short, plain audio walk guides for places in ${state}.
 CRITICAL FORMAT RULES:
-- Output strictly a valid JSON object adhering to this schema:
+- Output strictly a valid JSON object matching this schema:
 {
-  "title": "Engaging title strictly in ${targetLangName}",
-  "narrative": "Audio walk narration text strictly in ${targetLangName} (130-170 words)",
-  "highlights": ["Key feature 1 to observe", "Key feature 2 to observe"],
-  "foodRecommendation": "Authentic regional delicacy or snack nearby",
-  "historicalFact": "1 verified architectural or historical detail"
+  "title": "Short title in ${targetLangName}",
+  "narrative": "Plain spoken guide in ${targetLangName} (90-130 words)",
+  "highlights": ["Concrete feature 1", "Concrete feature 2"],
+  "foodRecommendation": "Local dish nearby",
+  "historicalFact": "One verified historical fact"
 }
-- Do NOT include markdown code fences or backticks. Return ONLY the raw JSON.
-- Tone: Welcoming, immersive, and vivid. Speak directly to the tourist ("As you stand before...", "Notice the intricate carvings on..."). No robotic disclaimers.`;
+- Return ONLY raw JSON without code fences.
+- Plain, clear spoken prose. Ban words like breathtaking, nestled, verdant, testament, delve, tapestry, vibrant, unlock, seamless, or exclamation marks.`;
 
           const userPrompt = `Destination: ${placeName}
 District: ${district}, ${state}
@@ -646,9 +664,9 @@ Category: ${category}
 Atlas Context: ${details || 'Prominent regional cultural landmark'}
 Language requested: ${targetLangName}
 
-Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
+Write a plain, 1-minute spoken walk guide in ${targetLangName}.`;
 
-          const modelsToTry = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-flash-8b"];
+          const modelsToTry = GEMINI_MODELS;
           const apiKey = getGeminiKey(env);
           let storyData = null;
 
@@ -686,10 +704,10 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
           if (!storyData) {
             storyData = {
               title: placeName,
-              narrative: `Welcome to ${placeName} in ${district}, ${state}. This landmark is celebrated across the tourism corridor for its remarkable history, unique regional character, and enduring heritage. Take a moment to observe its distinct architectural features and immerse yourself in the authentic atmosphere of this historic site.`,
-              highlights: ["Main entrance and heritage ramparts", "Surrounding cultural streets"],
-              foodRecommendation: "Authentic regional snacks and refreshing filter coffee",
-              historicalFact: `Prominent verified destination in ${district}.`
+              narrative: `${placeName} is located in ${district}, ${state}.`,
+              highlights: ["Main gate and heritage monument area"],
+              foodRecommendation: "Local regional snacks and filter coffee",
+              historicalFact: `Landmark in ${district}.`
             };
           }
 
@@ -711,15 +729,16 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
       }
     }
 
-    // ── 3.5. Message Central CPaaS: Verified Mobile SMS Gateway ──
-    const MESSAGE_CENTRAL_CUSTOMER_ID = 'C-CFD2EA355C434D2';
-    const MESSAGE_CENTRAL_KEY_BASE64 = 'TmV3X1Bhc3N3b3JkQDk5MTM=';
+    // ── 3.5. Optional Message Central CPaaS SMS Gateway (configured via Cloudflare Secrets) ──
+    const mcCustomerId = env?.MESSAGE_CENTRAL_CUSTOMER_ID || '';
+    const mcKey = env?.MESSAGE_CENTRAL_KEY || '';
 
     async function getMessageCentralToken() {
+      if (!mcCustomerId || !mcKey) return null;
       try {
         const params = new URLSearchParams({
-          customerId: MESSAGE_CENTRAL_CUSTOMER_ID,
-          key: MESSAGE_CENTRAL_KEY_BASE64,
+          customerId: mcCustomerId,
+          key: mcKey,
           scope: 'NEW',
           country: '91'
         });
@@ -734,59 +753,7 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
       }
     }
 
-    // ── Canonical Edge Authentication for Official Gate Agent ─────────────────
-    if (url.pathname === '/api/auth/login' && request.method === 'POST') {
-      try {
-        const body = await request.clone().json();
-        const cleanEmail = String(body?.email || '').trim().toLowerCase();
-        const cleanPass = String(body?.password || '').trim();
-        if (cleanEmail === 'agent@gmail.com' && cleanPass === 'agent@123') {
-          return new Response(JSON.stringify({
-            token: 'jwt-agent-edge-session-2026',
-            id: 999,
-            email: 'agent@gmail.com',
-            fullName: 'Official Gate Agent',
-            phoneNumber: '+91 98765 00003',
-            isEmailVerified: true,
-            isPhoneVerified: true,
-            role: 'ROLE_STAFF'
-          }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
-          });
-        }
-      } catch {
-        // Fallback to proxy
-      }
-    }
-
-    // ── Canonical Edge Authentication for Official Gate Agent ─────────────────
-    if (url.pathname === '/api/auth/login' && request.method === 'POST') {
-      try {
-        const body = await request.clone().json();
-        const cleanEmail = String(body?.email || '').trim().toLowerCase();
-        const cleanPass = String(body?.password || '').trim();
-        if (cleanEmail === 'agent@gmail.com' && cleanPass === 'agent@123') {
-          return new Response(JSON.stringify({
-            token: 'jwt-agent-edge-session-2026',
-            id: 999,
-            email: 'agent@gmail.com',
-            fullName: 'Official Gate Agent',
-            phoneNumber: '+91 98765 00003',
-            isEmailVerified: true,
-            isPhoneVerified: true,
-            role: 'ROLE_STAFF'
-          }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
-          });
-        }
-      } catch {
-        // Fallback to proxy
-      }
-    }
-
-    if (url.pathname === '/api/auth/otp/send-phone' && request.method === 'POST') {
+    if (url.pathname === '/api/auth/otp/send-phone' && request.method === 'POST' && mcCustomerId && mcKey) {
       try {
         const body = await request.clone().json();
         const rawPhone = String(body.phoneNumber || body.phone || '');
@@ -796,7 +763,7 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
           if (token) {
             const sendParams = new URLSearchParams({
               countryCode: '91',
-              customerId: MESSAGE_CENTRAL_CUSTOMER_ID,
+              customerId: mcCustomerId,
               flowType: 'SMS',
               mobileNumber: cleanPhone,
               otpLength: '4'
@@ -811,7 +778,7 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
                 success: true,
                 phone: cleanPhone,
                 verificationId: sendData.data.verificationId,
-                message: 'Official verification SMS dispatched via Message Central.'
+                message: 'Verification SMS sent.'
               }), {
                 status: 200,
                 headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
@@ -821,56 +788,6 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
         }
       } catch (err) {
         console.error('Edge Message Central Send Error:', err);
-      }
-    }
-
-    if (url.pathname === '/api/auth/otp/verify-phone' && request.method === 'POST') {
-      try {
-        const body = await request.clone().json();
-        const rawPhone = String(body.phoneNumber || body.phone || '');
-        const cleanPhone = rawPhone.replace(/\D/g, '').slice(-10);
-        const code = String(body.otp || body.code || '').trim();
-        const verificationId = body.verificationId;
-
-        if (verificationId && code && code.length >= 4) {
-          const token = await getMessageCentralToken();
-          if (token) {
-            const valParams = new URLSearchParams({ verificationId, code });
-            const valResp = await fetch(`https://cpaas.messagecentral.com/verification/v3/validateOtp?${valParams}`, {
-              headers: { authToken: token, accept: '*/*', 'User-Agent': 'Mozilla/5.0' }
-            });
-            const valData = await valResp.json();
-            if (valData && (valData.responseCode === 200 || (valData.data && valData.data.verificationStatus === 'VERIFICATION_COMPLETED'))) {
-              const jwtToken = `gt_jwt_mc_${cleanPhone}_${Date.now()}`;
-              const userData = {
-                id: `usr_mob_${cleanPhone}`,
-                fullName: `Traveler +91 ${cleanPhone.slice(0, 5)}...`,
-                phoneNumber: `+91 ${cleanPhone}`,
-                email: `traveler_${cleanPhone}@phone.globetrotter.in`,
-                role: 'ROLE_TOURIST',
-                token: jwtToken,
-                provider: 'mobile',
-                isPhoneVerified: true
-              };
-              return new Response(JSON.stringify(userData), {
-                status: 200,
-                headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
-              });
-            }
-          }
-        }
-      } catch (err) {
-        console.error('Edge Message Central Verify Error:', err);
-      }
-    }
-
-    if (url.pathname === '/api/bookings/my-passes' && request.method === 'GET') {
-      const authHeader = request.headers.get('Authorization') || '';
-      if (authHeader.startsWith('Bearer gt_jwt_') || !authHeader) {
-        return new Response(JSON.stringify([]), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
-        });
       }
     }
 
@@ -927,7 +844,7 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
               return new Response(JSON.stringify({
                 valid: false,
                 status: 'TAMPERED_SIGNATURE',
-                message: 'Cryptographic Signature Mismatch: Pass has been modified or forged!'
+                message: 'Pass signature does not match. Do not accept this QR.'
               }), {
                 status: 200,
                 headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
@@ -989,7 +906,7 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
             return new Response(JSON.stringify({
               valid: true,
               status: 'EDGE_CRYPTO_VERIFIED',
-              message: 'Entry Granted • Cryptographic Pass Verified',
+              message: 'Entry Granted • Pass Verified',
               bookingReference: bookingRef,
               touristName: 'Verified Visitor',
               validFrom: validFrom || todayIso,
@@ -1000,76 +917,39 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
             });
           }
         }
-
-        // 2. Official Booking References (e.g. GT-2026-XXXXX or APTG-XXXXX)
-        if (token.startsWith('GT-') || token.startsWith('APTG-')) {
-          const reqDate = scanData.validFrom || scanData.visitDate;
-          const reqUntil = scanData.validUntil || reqDate;
-
-          if (reqDate && String(reqDate).match(/^\d{4}-\d{2}-\d{2}$/)) {
-            if (todayIso < reqDate) {
-              return new Response(JSON.stringify({
-                valid: false,
-                status: 'FUTURE_DATE_PASS',
-                message: `Entry Denied: Pass is scheduled for future date (${reqDate}). Early admission before scheduled visit date is strictly prohibited.`,
-                bookingReference: token,
-                validFrom: reqDate,
-                validUntil: reqUntil,
-                today: todayIso
-              }), {
-                status: 200,
-                headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
-              });
-            }
-            if (reqUntil && String(reqUntil).match(/^\d{4}-\d{2}-\d{2}$/)) {
-              if (todayIso > reqUntil) {
-                return new Response(JSON.stringify({
-                  valid: false,
-                  status: 'EXPIRED_PASS',
-                  message: `Entry Denied: Pass validity expired on ${reqUntil}. Please purchase a new pass for today.`,
-                  bookingReference: token,
-                  validFrom: reqDate,
-                  validUntil: reqUntil,
-                  today: todayIso
-                }), {
-                  status: 200,
-                  headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
-                });
-              }
-            }
-          }
-
-          return new Response(JSON.stringify({
-            valid: true,
-            status: 'EDGE_REFERENCE_VERIFIED',
-            message: 'Entry Granted • Official Booking Reference Confirmed',
-            bookingReference: token,
-            touristName: 'Verified Visitor'
-          }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
-          });
-        }
       } catch (scanErr) {
         console.error('Edge Scanner Turnstile Parse Error:', scanErr);
       }
     }
 
-    // ── 4. Proxy all other /api/* endpoints to Free-Tier Render Spring Boot Backend ──
+    // ── 4. Proxy all other /api/* endpoints to Render Spring Boot Backend (with fast Neon fallback for public catalog reads) ──
     if (url.pathname.startsWith('/api/')) {
       if (request.method === 'OPTIONS') {
         return new Response(null, { headers: getCorsHeaders(request) });
       }
+      if (url.pathname === '/api/circuits/states' && request.method === 'GET') {
+        return new Response(JSON.stringify(['Andhra Pradesh', 'Telangana']), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', ...getCorsHeaders(request) }
+        });
+      }
       try {
         const backendBase = env?.BACKEND_URL || 'https://globetrotter-gateway-api.onrender.com';
         const targetUrl = new URL(url.pathname + url.search, backendBase);
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
         const proxyRequest = new Request(targetUrl, {
           method: request.method,
           headers: request.headers,
           body: request.method !== 'GET' && request.method !== 'HEAD' ? request.body : undefined,
-          redirect: 'follow'
+          redirect: 'follow',
+          signal: controller.signal
         });
-        const backendResp = await fetch(proxyRequest);
+        const backendResp = await fetch(proxyRequest).finally(() => clearTimeout(timer));
+        if (backendResp.status >= 500 && url.pathname === '/api/circuits' && request.method === 'GET') {
+          const neonResp = await fetchNeonCircuits(url, env, getCorsHeaders(request));
+          if (neonResp) return neonResp;
+        }
         const cors = getCorsHeaders(request);
         const newHeaders = new Headers(backendResp.headers);
         for (const [k, v] of Object.entries(cors)) {
@@ -1083,8 +963,12 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
           headers: newHeaders
         });
       } catch (proxyErr) {
-        console.warn('Backend Proxy Unreachable, returning resilient fallback:', proxyErr);
-        return new Response(JSON.stringify({ error: 'Backend service offline, fallback engaged' }), {
+        if (url.pathname === '/api/circuits' && request.method === 'GET') {
+          const neonResp = await fetchNeonCircuits(url, env, getCorsHeaders(request));
+          if (neonResp) return neonResp;
+        }
+        console.warn('Backend Proxy Unreachable:', proxyErr);
+        return new Response(JSON.stringify({ error: 'Service temporarily unavailable' }), {
           status: 503,
           headers: { 'Content-Type': 'application/json', ...getCorsHeaders(request) }
         });
@@ -1107,7 +991,7 @@ Deliver an authentic 1-minute curated walk guide in ${targetLangName}.`;
       secHeaders.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
       secHeaders.set('Permissions-Policy', 'geolocation=(self), microphone=(self), camera=(self)');
       secHeaders.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
-      secHeaders.set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://checkout.razorpay.com https://control.msg91.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: http:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cpaas.messagecentral.com https://generativelanguage.googleapis.com https://accounts.google.com https://api.razorpay.com https://lumberjack.razorpay.com https://control.msg91.com https://api.open-meteo.com https://*.onrender.com https://*.neon.tech wss://*.neon.tech http://localhost:*; frame-src 'self' https://accounts.google.com https://api.razorpay.com https://control.msg91.com; frame-ancestors 'none';");
+      secHeaders.set('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://accounts.google.com https://control.msg91.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: http:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cpaas.messagecentral.com https://generativelanguage.googleapis.com https://accounts.google.com https://control.msg91.com https://api.open-meteo.com https://*.onrender.com https://*.neon.tech wss://*.neon.tech http://localhost:*; frame-src 'self' https://accounts.google.com https://control.msg91.com; frame-ancestors 'none';");
 
       // Guarantee that Service Worker and root HTML are NEVER cached stale by intermediate CDNs or browsers
       if (url.pathname === '/sw.js' || url.pathname === '/' || url.pathname === '/index.html') {

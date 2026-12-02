@@ -226,7 +226,21 @@ public class AuthController {
             tokenBlacklistService.blacklistToken(jwt);
         }
         SecurityContextHolder.clearContext();
-        return ResponseEntity.ok(Map.of("message", "Logged out successfully. Session invalidated."));
+        return ResponseEntity.ok(Map.of("message", "Signed out."));
+    }
+
+    @DeleteMapping("/account")
+    public ResponseEntity<?> deleteAccount(HttpServletRequest request, Authentication authentication) {
+        if (authentication == null || !(authentication.getPrincipal() instanceof UserDetailsImpl principal)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Authentication required"));
+        }
+        authService.deleteAccount(principal.getId());
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            tokenBlacklistService.blacklistToken(authHeader.substring(7));
+        }
+        SecurityContextHolder.clearContext();
+        return ResponseEntity.ok(Map.of("deleted", true, "message", "Account deleted"));
     }
 
     private String getClientIp(HttpServletRequest request) {

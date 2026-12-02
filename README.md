@@ -1,7 +1,7 @@
-# Globetrotter — Smart Regional Circuit Tourism & Paperless QR Ticketing Platform
-## Official Master Architecture, Engineering Blueprint & Module Documentation
+# Globetrotter — Regional Circuit Guide & Paperless QR Ticketing Platform
+## Architecture, Modules & Deployment Setup
 
-> **Cabinet-Level Benchmark Standard**: Built for Andhra Pradesh (26 districts) and Telangana (33 districts). Eliminates repetitive monument ticketing queues by bundling adjacent attractions into single digital passes verified via sub-50ms HMAC-SHA256 turnstile QR scanners.
+> Built for Andhra Pradesh (26 districts) and Telangana (33 districts). Bundles nearby destinations into multi-stop QR passes checked offline or online with HMAC-SHA256 turnstile signatures.
 
 ---
 
@@ -12,7 +12,7 @@ graph TD
     Client["React + Vite Frontend PWA"] --> OfflineEngine["Offline 59-District Route Planner (offlineRouteEngine.js)"]
     Client --> Scanner["Staff Gate Scanner (HMAC-SHA256 Cryptographic Pass Verification)"]
     Client --> API["Spring Boot REST Backend Engine"]
-    API --> CloudDB["AWS RDS PostgreSQL Cloud Database (Pre-seeded 59 Districts)"]
+    API --> CloudDB["Neon Postgres Cloud Database (59 Districts)"]
     API --> MasterAtlas["MASTER_59_DISTRICT_ATLAS.json"]
     API --> Security["JWT + Role-Based Access Control (Tourist / Staff / Admin)"]
 ```
@@ -34,10 +34,11 @@ graph TD
 ## 3. Technology Stack & Key Specifications
 
 - **Frontend**: React 19, Vite, Tailwind CSS, Lucide React, Framer Motion, HTML5 Optical Camera QR Scanner (`jsQR`).
-- **Backend**: Java 21, Spring Boot 3.4, Spring Security, JWT (HMAC-SHA256), Spring Data JPA, PostgreSQL (AWS RDS) / H2.
-- **Security & Edge Turnstile**: HMAC-SHA256 Cryptographic Pass Signatures (Web Crypto API & Java `QrCodeService`), Client-Side Anti-Passback Admission Cache, Zero-Dependency Browser Camera Decoding.
-- **Master Destination Atlas**: Curated ground-truth dataset covering 646 destinations across all 59 districts of Andhra Pradesh and Telangana. 96 primary heritage sites feature verified photography, with remaining rural and regional spots using regional district identity imagery.
-- **Performance Budget**: Sub-50ms gate scanner verification latency, sub-390ms frontend production build.
+- **Backend**: Java 21, Spring Boot 4.1.1, Spring Security, JWT (HMAC-SHA256), Spring Data JPA, Neon Postgres (`pg` / `postgresql`) / H2 in-memory fallback.
+- **Security & Edge Turnstile**: HMAC-SHA256 Pass Signatures (Web Crypto API & Java `QrCodeService`), Client-Side Anti-Passback Admission Cache, Zero-Dependency Browser Camera Decoding.
+- **Master Destination Atlas**: Ground-truth dataset covering 646 destinations across 59 districts of Andhra Pradesh (26 districts, 312 places) and Telangana (33 districts, 334 places).
+- **Direct UPI Checkout (`YouPI-PG` pattern)**: [`PaymentProcessingModal.jsx`](./frontend/src/components/PaymentProcessingModal.jsx) renders a zero-fee `upi://pay` QR and UTR entry when `VITE_UPI_VPA` is configured, or saves Pay-at-Gate / Free Entry passes directly.
+- **Testing & Load Simulation**: Backend unit tests (`backend/mvnw test`), invariant suite ([`tests/verify_app_invariants.mjs`](./tests/verify_app_invariants.mjs)), and staged Grafana `k6` load test ([`tests/load/k6_smoke.js`](./tests/load/k6_smoke.js)).
 
 ---
 
@@ -74,5 +75,10 @@ npm run build        # Typechecks neon.ts + functions/*.ts and builds frontend/d
 
 ### Credits & References
 - [Neon Serverless Platform](https://neon.com/docs) (`@neon/config`, `@neon/env`, `@neon/functions`, `@neon/auth`, `@neon/realtime`, `@neon/realtime-react`)
-- [Hono Web Framework](https://hono.dev) & [jose JWS/JWKS](https://github.com/panva/jose) & [node-postgres (`pg`)](https://node-postgres.com)
-- [Spring Boot](https://spring.io/projects/spring-boot) & [Vite](https://vite.dev) / [React](https://react.dev)
+- [YouPI-PG](https://github.com/youpi-pg/YouPI-PG) by Gaurav / Zenuxs (Zero-fee direct UPI QR & bank-alert payment pattern)
+- [UNSLOP](https://heydamir.design/unslop) by Damir Sokolovsky (`@heydamir`, CC-BY-4.0)
+- [Grafana k6](https://k6.io/open-source/) (Open-source HTTP load testing)
+- [Ponytail](https://github.com/DietrichGebert/ponytail) ([ponytail.dev](https://ponytail.dev)) by Dietrich Gebert (MIT)
+- [Hono Web Framework](https://hono.dev), [jose JWS/JWKS](https://github.com/panva/jose), and [node-postgres (`pg`)](https://node-postgres.com)
+- [Spring Boot](https://spring.io/projects/spring-boot), [Vite](https://vite.dev), and [React](https://react.dev)
+- **Active AI Providers**: Groq Llama (`GROQ_API_KEY`) synced on Render alongside Gemini & OpenRouter fallbacks; NVIDIA NIM (`AiModelRouterService`) expects an `nvapi-` API key and remains inactive without one.

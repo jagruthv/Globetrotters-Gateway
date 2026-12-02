@@ -10,7 +10,6 @@ import { circuitService } from '../services/api';
 
 const MODULE_NOW = new Date();
 const MODULE_TODAY_ISO = MODULE_NOW.toISOString().split('T')[0];
-const MODULE_TOMORROW_ISO = new Date(MODULE_NOW.getTime() + 86400000).toISOString().split('T')[0];
 
 const SIGNATURE_CIRCUITS = [
   {
@@ -105,6 +104,7 @@ export default function CircuitShowcase({ onSelectCircuit, onBookCircuit }) {
         if (isMounted && Array.isArray(data) && data.length > 0) {
           const mapped = data.map((c) => ({
             id: c.slug || String(c.id),
+            backendId: typeof c.id === 'number' ? c.id : null,
             title: c.title,
             states: c.state || 'Andhra Pradesh & Telangana',
             duration: c.durationDays ? `${c.durationDays}-Day Suggested Route` : '3-Day Suggested Route',

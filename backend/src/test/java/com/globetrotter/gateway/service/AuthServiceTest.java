@@ -5,6 +5,8 @@ import com.globetrotter.gateway.model.User;
 import com.globetrotter.gateway.payload.AuthRequest;
 import com.globetrotter.gateway.payload.AuthResponse;
 import com.globetrotter.gateway.payload.RegisterRequest;
+import com.globetrotter.gateway.repository.BookingRepository;
+import com.globetrotter.gateway.repository.CircuitPassRepository;
 import com.globetrotter.gateway.repository.UserRepository;
 import com.globetrotter.gateway.security.JwtUtils;
 import com.globetrotter.gateway.security.UserDetailsImpl;
@@ -42,6 +44,15 @@ class AuthServiceTest {
 
     @Mock
     private JwtUtils jwtUtils;
+
+    @Mock
+    private OtpService otpService;
+
+    @Mock
+    private BookingRepository bookingRepository;
+
+    @Mock
+    private CircuitPassRepository circuitPassRepository;
 
     @InjectMocks
     private AuthService authService;
@@ -96,5 +107,17 @@ class AuthServiceTest {
 
         assertTrue(ex.getMessage().contains("Email is already in use"));
         verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    @DisplayName("Authenticated tourist account erasure cleans passes, bookings, and user record")
+    void testDeleteTouristAccount() {
+        User tourist = User.builder().id(42L).email("erase@example.com").fullName("Test").role(Role.ROLE_TOURIST).build();
+        when(userRepository.findById(42L)).thenReturn(java.util.Optional.of(tourist));
+        when(circuitPassRepository.findByUser_IdOrderByCreatedAtDesc(42L)).thenReturn(List.of());
+        when(bookingRepository.findByUserIdOrderByCreatedAtDesc(42L)).thenReturn(List.of());
+
+        authService.deleteAccount(42L);
+        verify(userRepository).delete(tourist);
     }
 }

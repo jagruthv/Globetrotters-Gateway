@@ -97,7 +97,7 @@ class VerificationServiceTest {
 
         assertFalse(response.isValid());
         assertEquals("INVALID_PASS", response.getStatus());
-        assertTrue(response.getMessage().contains("Security Alert"));
+        assertTrue(response.getMessage().contains("Invalid"));
     }
 
     @Test

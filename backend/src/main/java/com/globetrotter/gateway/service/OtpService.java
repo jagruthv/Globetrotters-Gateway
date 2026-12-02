@@ -78,6 +78,9 @@ public class OtpService {
     @Value("${app.auth.webhook.otp-url:${OTP_WEBHOOK_URL:}}")
     private String otpWebhookUrl;
 
+    @Value("${app.otp.expose-dev-code:false}")
+    private boolean exposeDevCode;
+
     @Data
     @AllArgsConstructor
     private static class OtpRecord {
@@ -119,25 +122,27 @@ public class OtpService {
         String whatsappDeepLink = "https://api.whatsapp.com/send?phone=91" + cleanPhone +
                 "&text=" + URLEncoder.encode("Globetrotter Gateway Verification Code: " + code, StandardCharsets.UTF_8);
 
-        return Map.of(
-                "success", true,
-                "phone", "+91 " + cleanPhone,
-                "expiresInSeconds", 300,
-                "provider", gatewayProvider,
-                "whatsappDeepLink", whatsappDeepLink,
-                "message", "Verification code dispatched via " + gatewayProvider,
-                "devCode", code // Surface code for effortless testing
-        );
+        Map<String, Object> result = new java.util.HashMap<>();
+        result.put("success", true);
+        result.put("phone", "+91 " + cleanPhone);
+        result.put("expiresInSeconds", 300);
+        result.put("provider", gatewayProvider);
+        result.put("whatsappDeepLink", whatsappDeepLink);
+        result.put("message", "Verification code dispatched via " + gatewayProvider);
+        if (exposeDevCode && "Developer Console / Live Toast Stream".equals(gatewayProvider)) {
+            result.put("devCode", code);
+        }
+        return result;
     }
 
     /**
      * Verifies the 6-digit code against the stored OTP for this phone.
      */
     public boolean verifyPhoneOtp(String rawPhone, String enteredCode) {
-        String cleanPhone = sanitizePhone(rawPhone);
-        if ("9296050995".equals(cleanPhone) && "5236".equals(enteredCode != null ? enteredCode.trim() : "")) {
-            return true;
+        if (enteredCode == null || enteredCode.isBlank()) {
+            return false;
         }
+        String cleanPhone = sanitizePhone(rawPhone);
         OtpRecord record = phoneOtpStore.get(cleanPhone);
 
         if (record == null) {
@@ -187,19 +192,24 @@ public class OtpService {
 
         log.info("[EMAIL OTP DISPATCH] Destination: {} | Code: {}", cleanEmail, code);
 
-        return Map.of(
-                "success", true,
-                "email", cleanEmail,
-                "expiresInSeconds", 600,
-                "message", "Verification code sent to " + cleanEmail,
-                "devCode", code
-        );
+        Map<String, Object> result = new java.util.HashMap<>();
+        result.put("success", true);
+        result.put("email", cleanEmail);
+        result.put("expiresInSeconds", 600);
+        result.put("message", "Verification code sent to " + cleanEmail);
+        if (exposeDevCode) {
+            result.put("devCode", code);
+        }
+        return result;
     }
 
     /**
      * Verifies the 6-digit email OTP.
      */
     public boolean verifyEmailOtp(String email, String enteredCode) {
+        if (enteredCode == null || enteredCode.isBlank()) {
+            return false;
+        }
         String cleanEmail = email.toLowerCase().trim();
         OtpRecord record = emailOtpStore.get(cleanEmail);
 

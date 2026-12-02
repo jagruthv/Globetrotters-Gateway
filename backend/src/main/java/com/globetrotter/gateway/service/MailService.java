@@ -52,7 +52,7 @@ public class MailService {
 
             helper.setFrom(fromAddress, fromName);
             helper.setTo(booking.getUser().getEmail());
-            helper.setSubject("✅ Your Globetrotter Pass is Confirmed — " + booking.getBookingReference());
+            helper.setSubject("Globetrotter Pass Confirmed — " + booking.getBookingReference());
 
             // Generate QR image bytes for inline attachment
             byte[] qrImageBytes = qrCodeService.generateQrCodeImage(booking.getQrPassToken(), 300, 300);
@@ -103,7 +103,7 @@ public class MailService {
 
             helper.setFrom(fromAddress, fromName);
             helper.setTo(toEmail);
-            helper.setSubject("🔑 Your Globetrotter Verification Code: " + code);
+            helper.setSubject("Globetrotter Verification Code: " + code);
 
             String html = """
                 <div style="font-family:'Segoe UI',sans-serif;max-width:480px;margin:20px auto;background:#0f172a;color:#f8fafc;padding:32px;border-radius:12px;border:1px solid #334155;">
@@ -138,8 +138,8 @@ public class MailService {
 
                 <!-- Header -->
                 <div style="background:linear-gradient(135deg,#0d9488,#06b6d4);padding:32px 24px;text-align:center;">
-                  <h1 style="margin:0;color:#0f172a;font-size:24px;font-weight:900;">🌍 Globetrotter Gateway</h1>
-                  <p style="margin:8px 0 0;color:#0f172a;opacity:0.8;font-size:14px;">Your Circuit Pass is Confirmed!</p>
+                  <h1 style="margin:0;color:#0f172a;font-size:24px;font-weight:900;">Globetrotter Gateway</h1>
+                  <p style="margin:8px 0 0;color:#0f172a;opacity:0.8;font-size:14px;">Circuit Pass Confirmed</p>
                 </div>
 
                 <!-- Body -->

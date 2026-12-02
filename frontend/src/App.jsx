@@ -24,11 +24,11 @@ const SettingsModal = lazy(() => import('./components/SettingsModal'));
 const LazyFallback = () => (
   <div className="w-full py-20 flex flex-col items-center justify-center gap-3 text-slate-400 font-sans-clean">
     <div className="w-6 h-6 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
-    <span className="text-xs">Loading experience...</span>
+    <span className="text-xs">Loading...</span>
   </div>
 );
 import { authService, bookingService } from './services/api';
-import { Heart, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
 
 const HASH_MAP = {
   '': 'home',
@@ -403,7 +403,8 @@ export default function App() {
       ? circuit.places.map(p => p.name || p.spotName || p)
       : (circuit.standout ? circuit.standout.split('&').map(s => s.trim()) : [circuit.title]);
     handleInitiateBooking({
-      circuitName: circuit.title || 'Curated Heritage Circuit Pass',
+      circuitName: circuit.title || 'Heritage Route Pass',
+      backendCircuitId: Number(circuit.backendId || circuit.id) || null,
       destinations: destinations,
       totalAmount: circuit.passPrice || 480,
       durationDays: parsedDays,
@@ -415,7 +416,7 @@ export default function App() {
     const allStops = (customPlan.days || []).flatMap(d => (d.stops || []).map(s => s.name || s.placeName || s));
     const tripDays = (customPlan.days || []).length || 1;
     handleInitiateBooking({
-      circuitName: customPlan.title || 'Personalized Heritage Circuit Pass',
+      circuitName: customPlan.title || 'Custom Route Pass',
       destinations: allStops.length > 0 ? allStops : selectedPlaces.map(p => p.name),
       totalAmount: customPlan.packagePrice || 0,
       durationDays: tripDays,
@@ -614,7 +615,7 @@ export default function App() {
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white font-sans-clean">Monument Gate Scanner</h3>
+                    <h3 className="text-lg font-bold text-white font-sans-clean">Gate Scanner</h3>
                     <p className="text-xs text-slate-400">Authorized gate staff login</p>
                   </div>
                 </div>
@@ -688,8 +689,8 @@ export default function App() {
               transition={{ duration: 0.35 }}
               className="pt-24 pb-16 text-center max-w-lg mx-auto"
             >
-              <h2 className="text-3xl font-serif text-white mb-4">Destination Not Found</h2>
-              <p className="text-slate-400 mb-8">The requested tourism corridor or route does not exist. Explore our 59 districts or heritage circuits.</p>
+              <h2 className="text-3xl font-serif text-white mb-4">Page Not Found</h2>
+              <p className="text-slate-400 mb-8">Return home to browse 59 districts or route packages.</p>
               <button
                 onClick={() => setActiveTab('home')}
                 className="px-6 py-3 bg-[#E5C158] text-[#0A0D14] font-medium rounded-full shadow-lg hover:bg-[#F3D57A] transition-all min-h-[44px] cursor-pointer"
@@ -804,12 +805,9 @@ export default function App() {
               <span className="font-display font-bold text-lg text-white tracking-wider">
                 GLOBETROTTER GATEWAY
               </span>
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 font-sans-clean font-semibold">
-                Official Travel Portal
-              </span>
             </div>
             <p className="text-xs text-slate-400 max-w-sm text-center md:text-left font-sans-clean leading-relaxed">
-              Digital travel guide and verified circuit passes for Andhra Pradesh and Telangana.
+              Travel guide and digital passes for Andhra Pradesh &amp; Telangana.
             </p>
           </div>
 
@@ -817,31 +815,29 @@ export default function App() {
             <div className="flex items-center gap-4">
               <span>59 Districts</span>
               <span>•</span>
-              <span>646 Destinations</span>
+              <span>646 Places</span>
             </div>
             <span className="hidden sm:inline">•</span>
             <div className="flex items-center gap-4">
               <a href="/privacy.html" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors underline-offset-4 hover:underline">
-                Privacy Policy
+                Privacy
               </a>
               <span>•</span>
               <a href="/terms.html" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors underline-offset-4 hover:underline">
-                Terms & 24-Hr Refund Policy
+                Terms &amp; Refunds
               </a>
               <span>•</span>
               <button
                 onClick={handleOpenAgentPortal}
                 className="hover:text-amber-300 text-slate-400 transition-colors underline-offset-4 hover:underline cursor-pointer"
               >
-                Agent Portal
+                Staff Portal
               </button>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <span>Crafted with</span>
-            <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
-            <span>for Global Travelers</span>
+          <div className="text-xs text-slate-500 font-mono">
+            AP &amp; TG Corridor
           </div>
 
         </div>

@@ -217,6 +217,17 @@ const TRAVELER_THEMES = [
   },
 ];
 
+const ALL_ATLAS_SPOTS = [
+  ...(MASTER_ATLAS_DATA.andhraPradesh || []),
+  ...(MASTER_ATLAS_DATA.telangana || []),
+].flatMap((d) => d.spots || []);
+
+TRAVELER_THEMES.forEach((theme) => {
+  if (!theme.isWishlist && typeof theme.matcher === 'function') {
+    theme.count = ALL_ATLAS_SPOTS.filter(theme.matcher).length;
+  }
+});
+
 function getRelevanceSortedSpots(spots, query) {
   if (!query) return spots || [];
   const q = query.toLowerCase().trim();
@@ -517,7 +528,7 @@ export default function BentoDistrictExplorer({
               59 Districts
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 max-w-lg leading-relaxed font-sans-clean">
-              646 destinations across Andhra Pradesh and Telangana with verified timings and fees.
+              {ALL_ATLAS_SPOTS.length} places across Andhra Pradesh and Telangana with timings and fees.
             </p>
           </div>
 

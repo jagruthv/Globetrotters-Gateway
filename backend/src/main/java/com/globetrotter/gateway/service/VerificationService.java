@@ -42,7 +42,7 @@ public class VerificationService {
             return ScanResponse.builder()
                     .valid(false)
                     .status("INVALID_PASS")
-                    .message("Security Alert: Invalid or Tampered QR Pass detected!")
+                    .message("Invalid or unrecognized QR pass.")
                     .build();
         }
 
@@ -192,7 +192,7 @@ public class VerificationService {
                 .numberOfTourists(booking.getNumberOfTourists())
                 .placeName(place.getName())
                 .checkedInAt(now)
-                .message("Entry Approved! Welcome " + booking.getUser().getFullName() + " (" + booking.getNumberOfTourists() + " visitors) to " + place.getName() + ".")
+                .message("Entry approved for " + booking.getUser().getFullName() + " (" + booking.getNumberOfTourists() + " visitors) at " + place.getName() + ".")
                 .build();
     }
 }

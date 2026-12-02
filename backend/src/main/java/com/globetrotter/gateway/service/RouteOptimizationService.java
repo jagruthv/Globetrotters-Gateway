@@ -268,7 +268,7 @@ public class RouteOptimizationService {
         if (unvisitedPlaces.isEmpty()) {
             return NextLocationDecisionDTO.builder()
                     .circuitCompleted(true)
-                    .decisionRationale("All attractions in this circuit have been successfully visited!")
+                    .decisionRationale("All stops in this circuit are visited.")
                     .confidenceScore(1.0)
                     .build();
         }
