@@ -27,4 +27,17 @@ if [ -z "${SPRING_DATASOURCE_URL:-}" ] && [ -n "${DATABASE_URL:-}" ]; then
   esac
 fi
 
-exec java ${JAVA_OPTS:-"-XX:MaxRAMPercentage=55.0 -XX:InitialRAMPercentage=30.0 -XX:ReservedCodeCacheSize=48m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1 -Djava.security.egd=file:/dev/./urandom"} -jar /app/app.jar
+if [ -n "${JAVA_OPTS:-}" ]; then
+  exec java $JAVA_OPTS -jar /app/app.jar
+fi
+
+exec java \
+  -XX:MaxRAMPercentage=55.0 \
+  -XX:InitialRAMPercentage=30.0 \
+  -XX:ReservedCodeCacheSize=48m \
+  -XX:MaxMetaspaceSize=128m \
+  -XX:+UseSerialGC \
+  -Xss512k \
+  -XX:TieredStopAtLevel=1 \
+  -Djava.security.egd=file:/dev/./urandom \
+  -jar /app/app.jar
