@@ -8,10 +8,17 @@ import { registerServiceWorker } from './pwaRegister'
 // Register PWA service worker for 0% internet offline capability
 registerServiceWorker()
 
-// Auto-recover from stale lazy chunk hashes across production deployments
+// Auto-recover once from stale lazy chunk hashes across production deployments
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', () => {
-    console.warn('[Globetrotter] Dynamic chunk hash changed due to new deployment. Auto-refreshing...');
+    try {
+      const now = Date.now();
+      const lastReload = Number(sessionStorage.getItem('gt_chunk_reload_ts') || '0');
+      if (now - lastReload < 15000) return;
+      sessionStorage.setItem('gt_chunk_reload_ts', String(now));
+    } catch {
+      return;
+    }
     window.location.reload();
   });
 }

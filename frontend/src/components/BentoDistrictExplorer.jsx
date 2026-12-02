@@ -19,6 +19,7 @@ import {
   Accessibility,
   Heart,
   Award,
+  ShieldCheck,
   Mountain,
   Waves,
   LayoutGrid,
