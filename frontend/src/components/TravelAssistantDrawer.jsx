@@ -508,24 +508,24 @@ export default function TravelAssistantDrawer({
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: '100%', opacity: 0 }}
           transition={{ type: 'spring', damping: 28, stiffness: 260 }}
-          className="relative z-10 w-full sm:w-[480px] md:w-[520px] h-full bg-[#080C14] border-l border-white/10 shadow-2xl flex flex-col pointer-events-auto text-slate-100 font-sans-clean overflow-hidden"
+          className="relative z-10 w-full sm:w-[480px] md:w-[520px] h-full bg-[#080A0F] border-l border-white/10 shadow-2xl flex flex-col pointer-events-auto text-slate-100 font-sans-clean overflow-hidden"
           aria-label="Travel Assistant Drawer"
         >
           {/* Header Bar */}
-          <header className="px-5 py-4 border-b border-white/10 bg-[#0B101B]/95 flex items-center justify-between">
+          <header className="px-5 py-4 border-b border-white/[0.08] bg-[#0B0F17] flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex items-center justify-center w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-400">
+              <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 text-[#E5C158]">
                 <Compass className="w-4 h-4" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-sm font-bold text-white tracking-tight">Travel Concierge</h2>
-                  <span className="text-[9px] px-2 py-0.5 rounded-full bg-amber-500/10 border border-amber-400/20 text-amber-300 font-semibold font-mono">
-                    {activeModelName || 'Regional Guide'}
+                  <h2 className="text-sm font-semibold text-white tracking-tight font-display">Travel Concierge</h2>
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.04] border border-white/10 text-[#E5C158] font-mono">
+                    {activeModelName || 'Atlas'}
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-400 truncate max-w-[240px]">
-                  Context: {TAB_NAMES[activeTab] || 'Active Screen'}
+                  {TAB_NAMES[activeTab] || 'Active Screen'}
                 </p>
               </div>
             </div>
@@ -551,14 +551,14 @@ export default function TravelAssistantDrawer({
           </header>
 
           {/* Quick Action Suggestion Chips */}
-          <div className="px-4 py-2.5 border-b border-white/5 bg-[#090D16] flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div className="px-4 py-2.5 border-b border-white/[0.06] bg-[#0B0F17]/70 flex items-center gap-2 overflow-x-auto no-scrollbar">
             {PROMPT_SUGGESTIONS.map((sug, idx) => (
               <button
                 key={sug.label || `chip-${idx}`}
                 type="button"
                 onClick={() => handleSendMessage(sug.text)}
                 disabled={isThinking}
-                className="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-emerald-500/30 text-[11px] text-slate-300 hover:text-white font-medium transition-all cursor-pointer whitespace-nowrap disabled:opacity-50"
+                className="shrink-0 px-2.5 py-1 rounded-full bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 hover:border-[#E5C158]/40 text-[11px] text-slate-300 hover:text-white font-medium transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50"
               >
                 {sug.label}
               </button>
@@ -576,8 +576,8 @@ export default function TravelAssistantDrawer({
                 <div
                   className={`max-w-[88%] rounded-2xl px-4 py-3 text-xs leading-relaxed ${
                     msg.sender === 'user'
-                      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md'
-                      : 'bg-[#101726] border border-white/10 text-slate-200'
+                      ? 'bg-[#E5C158] text-[#080A0F] font-medium'
+                      : 'bg-[#0E121A] border border-white/[0.08] text-slate-200'
                   }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
@@ -593,26 +593,25 @@ export default function TravelAssistantDrawer({
                     
                     {/* Tool Result: Initiated Booking Card */}
                     {msg.actionResult.type === 'initiated_booking' && (
-                      <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#0D1524] to-[#09101C] border border-amber-500/30 shadow-lg flex flex-col gap-2.5">
+                      <div className="p-3.5 rounded-xl bg-[#0E121A] border border-[#E5C158]/30 flex flex-col gap-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] uppercase tracking-wider font-mono text-amber-400 font-bold flex items-center gap-1.5">
-                            <Ticket className="w-3.5 h-3.5" /> Official Gate Pass Checkout
+                          <span className="text-[10px] font-mono text-[#E5C158] font-medium flex items-center gap-1.5">
+                            <Ticket className="w-3.5 h-3.5" /> Gate Pass Checkout
                           </span>
-                          <span className="text-xs font-mono font-bold text-amber-300">
+                          <span className="text-xs font-mono font-semibold text-[#E5C158]">
                             ₹{msg.actionResult.totalAmount}
                           </span>
                         </div>
                         
                         <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-                            <ShieldCheck className="w-7 h-7 text-amber-300" />
+                          <div className="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                            <ShieldCheck className="w-6 h-6 text-[#E5C158]" />
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-xs font-bold text-white">{msg.actionResult.place.name}</span>
+                            <span className="text-xs font-semibold text-white">{msg.actionResult.place.name}</span>
                             <span className="text-[10px] text-slate-400 font-mono">
-                              {msg.actionResult.touristCount} Visitor{msg.actionResult.touristCount > 1 ? 's' : ''} • {msg.actionResult.place.district}
+                              {msg.actionResult.touristCount} Visitor{msg.actionResult.touristCount > 1 ? 's' : ''} · {msg.actionResult.place.district}
                             </span>
-                            <span className="text-[10px] text-emerald-300">Official State Tourism Verification</span>
                           </div>
                         </div>
 
@@ -629,7 +628,7 @@ export default function TravelAssistantDrawer({
                             }
                             onClose();
                           }}
-                          className="w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer shadow-md"
+                          className="w-full py-2 px-3 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <span>Proceed to Payment</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -639,24 +638,24 @@ export default function TravelAssistantDrawer({
 
                     {/* Tool Result: Booked Pass Card */}
                     {msg.actionResult.type === 'booked_pass' && (
-                      <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[#0D1524] to-[#09101C] border border-emerald-500/30 shadow-lg flex flex-col gap-2.5">
+                      <div className="p-3.5 rounded-xl bg-[#0E121A] border border-[#E5C158]/30 flex flex-col gap-2.5">
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] uppercase tracking-wider font-mono text-emerald-400 font-bold flex items-center gap-1.5">
-                            <Ticket className="w-3.5 h-3.5" /> Official Gate Pass Minted
+                          <span className="text-[10px] font-mono text-[#E5C158] font-medium flex items-center gap-1.5">
+                            <Ticket className="w-3.5 h-3.5" /> Gate Pass Issued
                           </span>
-                          <span className="text-xs font-mono font-bold text-amber-300">
+                          <span className="text-xs font-mono font-semibold text-[#E5C158]">
                             {msg.actionResult.pass.gateFeeTotal}
                           </span>
                         </div>
                         
                         <div className="flex items-center gap-3">
-                          <div className="p-2 rounded-xl bg-white/5 border border-white/10">
-                            <QrCode className="w-8 h-8 text-emerald-300" />
+                          <div className="p-2 rounded-lg bg-white/[0.04] border border-white/10">
+                            <QrCode className="w-7 h-7 text-[#E5C158]" />
                           </div>
                           <div className="flex flex-col">
-                            <span className="text-xs font-bold text-white">{msg.actionResult.pass.circuitName}</span>
+                            <span className="text-xs font-semibold text-white">{msg.actionResult.pass.circuitName}</span>
                             <span className="text-[10px] text-slate-400 font-mono">Code: {msg.actionResult.pass.reference}</span>
-                            <span className="text-[10px] text-emerald-300">Valid: 7 Days • Fast-Track Entry</span>
+                            <span className="text-[10px] text-slate-300">Valid 7 days</span>
                           </div>
                         </div>
 
@@ -666,9 +665,9 @@ export default function TravelAssistantDrawer({
                             if (setActiveTab) setActiveTab('passes');
                             onClose();
                           }}
-                          className="w-full py-2 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          className="w-full py-2 px-3 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                         >
-                          <span>View in Passes Wallet</span>
+                          <span>Open Wallet</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -676,39 +675,39 @@ export default function TravelAssistantDrawer({
 
                     {/* Tool Result: Navigation Confirmation */}
                     {msg.actionResult.type === 'navigated' && (
-                      <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-between">
+                      <div className="p-3 rounded-xl bg-[#0E121A] border border-white/10 flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                          <span className="text-xs font-medium text-emerald-200">Switched to {msg.actionResult.label}</span>
+                          <CheckCircle2 className="w-4 h-4 text-[#E5C158]" />
+                          <span className="text-xs font-medium text-slate-200">Opened {msg.actionResult.label}</span>
                         </div>
                         <button
                           type="button"
                           onClick={onClose}
-                          className="text-[11px] text-amber-300 font-semibold hover:underline cursor-pointer"
+                          className="text-[11px] text-[#E5C158] font-medium hover:underline cursor-pointer"
                         >
-                          View Screen →
+                          View →
                         </button>
                       </div>
                     )}
 
                     {/* Tool Result: Structured Itinerary Plan */}
                     {msg.actionResult.type === 'itinerary_plan' && (
-                      <div className="p-3.5 rounded-2xl bg-[#0F1626] border border-amber-500/20 flex flex-col gap-3">
+                      <div className="p-3.5 rounded-xl bg-[#0E121A] border border-white/10 flex flex-col gap-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-white">{msg.actionResult.plan.title}</span>
-                          <span className="text-xs font-mono font-bold text-amber-400">₹{msg.actionResult.plan.packagePrice}</span>
+                          <span className="text-xs font-semibold text-white">{msg.actionResult.plan.title}</span>
+                          <span className="text-xs font-mono font-semibold text-[#E5C158]">₹{msg.actionResult.plan.packagePrice}</span>
                         </div>
 
                         <div className="space-y-2">
                           {msg.actionResult.plan.days.map((day) => (
-                            <div key={day.dayNumber} className="p-2 rounded-xl bg-white/[0.02] border border-white/5">
-                              <span className="text-[10px] font-bold text-amber-300 block mb-1">
+                            <div key={day.dayNumber} className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06]">
+                              <span className="text-[10px] font-semibold text-[#E5C158] block mb-1">
                                 Day {day.dayNumber}: {day.title}
                               </span>
                               <div className="space-y-1">
                                 {day.stops.map((stop, sIdx) => (
                                    <div key={sIdx} className="flex justify-between text-[11px] text-slate-300">
-                                    <span>• {stop.name}</span>
+                                    <span>· {stop.name}</span>
                                     <span className="font-mono text-[10px] text-slate-400">{stop.time}</span>
                                   </div>
                                 ))}
@@ -729,10 +728,10 @@ export default function TravelAssistantDrawer({
                               });
                             }
                           }}
-                          className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md cursor-pointer"
+                          className="w-full py-2 px-3 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Ticket className="w-3.5 h-3.5" />
-                          <span>{msg.actionResult.plan.packagePrice === 0 ? 'Get Free Pass' : `Get Route Pass (₹${msg.actionResult.plan.packagePrice})`}</span>
+                          <span>{msg.actionResult.plan.packagePrice === 0 ? 'Get Free Pass' : `Get Pass · ₹${msg.actionResult.plan.packagePrice}`}</span>
                         </button>
                       </div>
                     )}
@@ -741,16 +740,16 @@ export default function TravelAssistantDrawer({
                     {msg.actionResult.type === 'places_search' && (
                       <div className="space-y-2">
                         {msg.actionResult.places.map((place, pIdx) => (
-                          <div key={pIdx} className="p-3 rounded-xl bg-[#0D1424] border border-white/10 flex flex-col gap-2">
+                          <div key={pIdx} className="p-3 rounded-xl bg-[#0E121A] border border-white/[0.08] flex flex-col gap-2">
                             <div className="flex justify-between items-start">
                               <div>
-                                <h4 className="text-xs font-bold text-white">{place.name}</h4>
+                                <h4 className="text-xs font-semibold text-white">{place.name}</h4>
                                 <span className="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
-                                  <MapPin className="w-3 h-3 text-emerald-400" /> {place.district}
+                                  <MapPin className="w-3 h-3 text-[#E5C158]" /> {place.district}
                                 </span>
                               </div>
-                              <span className="text-xs font-mono font-bold text-emerald-400">
-                                {place.individualPrice ? `₹${place.individualPrice}` : 'Free Entry'}
+                              <span className="text-xs font-mono font-semibold text-[#E5C158]">
+                                {place.individualPrice ? `₹${place.individualPrice}` : 'Free'}
                               </span>
                             </div>
 
@@ -758,20 +757,20 @@ export default function TravelAssistantDrawer({
                               {place.description}
                             </p>
 
-                            <div className="flex items-center gap-2 pt-1 border-t border-white/5">
+                            <div className="flex items-center gap-2 pt-1.5 border-t border-white/[0.06]">
                               <button
                                 type="button"
                                 onClick={() => handleAddPlaceToTrip(place)}
-                                className="flex-1 py-1.5 px-2 rounded-lg bg-white/5 hover:bg-white/10 text-[10px] text-slate-200 font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                                className="flex-1 py-1.5 px-2 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-[10px] text-slate-200 font-medium flex items-center justify-center gap-1 transition-colors cursor-pointer"
                               >
-                                <Plus className="w-3 h-3" /> Add to Trip
+                                <Plus className="w-3 h-3" /> Add to Plan
                               </button>
                               <button
                                 type="button"
                                 onClick={() => {
                                   if (onInitiateBooking) {
                                     onInitiateBooking({
-                                      circuitName: `${place.name} Official Pass`,
+                                      circuitName: `${place.name} Entry Pass`,
                                       destinations: [place.name],
                                       totalAmount: (place.individualPrice !== undefined && place.individualPrice !== null)
                                         ? Number(place.individualPrice)
@@ -780,9 +779,9 @@ export default function TravelAssistantDrawer({
                                     });
                                   }
                                 }}
-                                className="flex-1 py-1.5 px-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-[10px] font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
+                                className="flex-1 py-1.5 px-2 rounded-lg bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] text-[10px] font-semibold flex items-center justify-center gap-1 transition-colors cursor-pointer"
                               >
-                                <Ticket className="w-3 h-3" /> Book Pass
+                                <Ticket className="w-3 h-3" /> Get Pass
                               </button>
                             </div>
                           </div>
@@ -792,20 +791,20 @@ export default function TravelAssistantDrawer({
 
                     {/* Tool Result: Safety & Scam Advisory */}
                     {msg.actionResult.type === 'safety_advisory' && (
-                      <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs flex flex-col gap-2">
-                        <div className="flex items-center gap-1.5 text-amber-400 font-bold text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#0E121A] border border-[#E5C158]/25 text-xs flex flex-col gap-2">
+                        <div className="flex items-center gap-1.5 text-[#E5C158] font-semibold text-xs">
                           <AlertTriangle className="w-4 h-4" />
-                          <span>Official Tourist Safety Advisory</span>
+                          <span>Safety Advisory</span>
                         </div>
                         <p className="text-slate-300 leading-relaxed text-[11px]">
                           {msg.actionResult.scamNotice}
                         </p>
-                        <div className="pt-2 border-t border-amber-500/20 flex items-center justify-between text-[10px] text-slate-400">
+                        <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] text-slate-400">
                           <span className="flex items-center gap-1">
-                            <PhoneCall className="w-3 h-3 text-emerald-400" /> Police: 112
+                            <PhoneCall className="w-3 h-3 text-[#E5C158]" /> Police: 112
                           </span>
-                          <span>AP Tourism: 1800-42-545454</span>
-                          <span>TG Tourism: 1800-42-546464</span>
+                          <span>AP: 1800-42-545454</span>
+                          <span>TG: 1800-42-546464</span>
                         </div>
                       </div>
                     )}
@@ -817,9 +816,9 @@ export default function TravelAssistantDrawer({
             ))}
 
             {isThinking && (
-              <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#101726] border border-white/5 w-fit">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-400" />
-                <span className="text-xs text-slate-400 font-medium">Assistant is searching verified atlas...</span>
+              <div className="flex items-center gap-2 p-3 rounded-xl bg-[#0E121A] border border-white/[0.08] w-fit">
+                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#E5C158]" />
+                <span className="text-xs text-slate-400 font-medium">Searching atlas...</span>
               </div>
             )}
 
@@ -827,7 +826,7 @@ export default function TravelAssistantDrawer({
           </div>
 
           {/* Bottom Chat Input Bar */}
-          <footer className="p-3 sm:p-4 border-t border-white/10 bg-[#0A0E18] flex flex-col gap-2">
+          <footer className="p-3 sm:p-4 border-t border-white/[0.08] bg-[#0B0F17] flex flex-col gap-2">
             {/* Quick Inquiry Chips for Noisy / Crowded Sites */}
             <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
               {[
@@ -840,7 +839,7 @@ export default function TravelAssistantDrawer({
                   key={chip.label}
                   type="button"
                   onClick={() => handleSendMessage(chip.query)}
-                  className="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] text-slate-300 hover:text-white whitespace-nowrap transition-colors cursor-pointer shrink-0 font-sans-clean active:scale-95"
+                  className="px-2.5 py-1 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-[11px] text-slate-300 hover:text-white whitespace-nowrap transition-colors cursor-pointer shrink-0 font-sans-clean active:scale-95"
                 >
                   {chip.label}
                 </button>
@@ -852,21 +851,21 @@ export default function TravelAssistantDrawer({
                 e.preventDefault();
                 handleSendMessage();
               }}
-              className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#121927] border border-white/10 focus-within:border-emerald-500/50 transition-all shadow-inner"
+              className="flex items-center gap-2 p-1.5 rounded-xl bg-[#0E121A] border border-white/10 focus-within:border-[#E5C158]/50 transition-colors"
             >
               <input
                 ref={inputRef}
                 type="text"
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
-                placeholder="Ask Assistant... ('Book pass for Golconda', 'Plan 2-day Araku trip')"
+                placeholder="Ask about places, passes, or timings..."
                 className="flex-1 bg-transparent px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none"
               />
 
               <button
                 type="button"
                 onClick={toggleVoiceListening}
-                className={`p-2 rounded-xl transition-colors cursor-pointer ${
+                className={`p-2 rounded-lg transition-colors cursor-pointer ${
                   isListening
                     ? 'bg-rose-500 text-white'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
@@ -879,16 +878,16 @@ export default function TravelAssistantDrawer({
               <button
                 type="submit"
                 disabled={!inputQuery.trim() || isThinking}
-                className="p-2 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-bold hover:brightness-110 disabled:opacity-30 transition-all cursor-pointer shadow-md"
+                className="p-2 rounded-lg bg-[#E5C158] text-[#080A0F] font-semibold hover:bg-[#edd078] disabled:opacity-30 transition-colors cursor-pointer"
                 title="Send message"
               >
                 <Send className="w-4 h-4" />
               </button>
             </form>
 
-            <div className="mt-2 flex items-center justify-between text-[10px] text-slate-500 px-1">
+            <div className="mt-1 flex items-center justify-between text-[10px] text-slate-500 px-1">
               <span>Press <kbd className="px-1 py-0.5 rounded bg-white/5 border border-white/10 font-mono">Enter</kbd> to send</span>
-              <span>All 59 Districts & Passes Integrated</span>
+              <span>59 Districts · Passes</span>
             </div>
           </footer>
         </motion.aside>

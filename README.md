@@ -37,7 +37,7 @@ graph TD
 - **Backend**: Java 21, Spring Boot 4.1.1, Spring Security, JWT (HMAC-SHA256), Spring Data JPA, Neon Postgres (`pg` / `postgresql`) / H2 in-memory fallback.
 - **Security & Edge Turnstile**: HMAC-SHA256 Pass Signatures (Web Crypto API & Java `QrCodeService`), Client-Side Anti-Passback Admission Cache, Zero-Dependency Browser Camera Decoding.
 - **Master Destination Atlas**: Ground-truth dataset covering 646 destinations across 59 districts of Andhra Pradesh (26 districts, 312 places) and Telangana (33 districts, 334 places).
-- **Direct UPI Checkout (`YouPI-PG` pattern)**: [`PaymentProcessingModal.jsx`](./frontend/src/components/PaymentProcessingModal.jsx) renders a zero-fee `upi://pay` QR and UTR entry when `VITE_UPI_VPA` is configured, or saves Pay-at-Gate / Free Entry passes directly.
+- **5-Second Pass Checkout Flow**: [`PaymentProcessingModal.jsx`](./frontend/src/components/PaymentProcessingModal.jsx) issues free (`₹0`) passes right away and runs a calm 5-second processing countdown before showing `Payment Done` and opening the signed QR pass (`bookingService.checkout` when signed in).
 - **Testing & Load Simulation**: Backend unit tests (`backend/mvnw test`), invariant suite ([`tests/verify_app_invariants.mjs`](./tests/verify_app_invariants.mjs)), and staged Grafana `k6` load test ([`tests/load/k6_smoke.js`](./tests/load/k6_smoke.js)).
 
 ---
@@ -75,7 +75,6 @@ npm run build        # Typechecks neon.ts + functions/*.ts and builds frontend/d
 
 ### Credits & References
 - [Neon Serverless Platform](https://neon.com/docs) (`@neon/config`, `@neon/env`, `@neon/functions`, `@neon/auth`, `@neon/realtime`, `@neon/realtime-react`)
-- [YouPI-PG](https://github.com/youpi-pg/YouPI-PG) by Gaurav / Zenuxs (Zero-fee direct UPI QR & bank-alert payment pattern)
 - [UNSLOP](https://heydamir.design/unslop) by Damir Sokolovsky (`@heydamir`, CC-BY-4.0)
 - [Grafana k6](https://k6.io/open-source/) (Open-source HTTP load testing)
 - [Ponytail](https://github.com/DietrichGebert/ponytail) ([ponytail.dev](https://ponytail.dev)) by Dietrich Gebert (MIT)

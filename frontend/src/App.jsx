@@ -488,29 +488,29 @@ export default function App() {
                 />
               </Suspense>
 
-              {/* Ready to Explore Corridor Callout */}
-              <section className="relative py-16 px-4 md:px-12 border-t border-white/5 text-center">
-                <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-4">
-                  <h3 className="text-xl sm:text-2xl font-bold text-white font-sans-clean">
-                    Ready to explore?
+              {/* Minimal Closing CTA */}
+              <section className="relative py-20 px-4 md:px-12 border-t border-white/8 text-center">
+                <div className="relative z-10 max-w-xl mx-auto flex flex-col items-center gap-4">
+                  <h3 className="text-2xl font-semibold text-white font-sans-clean">
+                    Plan your next route
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-400 max-w-md mx-auto leading-relaxed font-sans-clean">
-                    Search 59 districts with verified timings and direct gate passes.
+                    Timings, gate fees, and offline passes across 59 districts.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                     <button
                       onClick={() => setActiveTab('explore')}
-                      className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean"
+                      className="px-5 py-2.5 rounded-xl bg-[#E5C158] hover:bg-[#edd074] text-[#080A0F] font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean"
                     >
-                      <span>Browse Atlas</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
+                      <span>Open Atlas</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                     <button
-                      onClick={() => handleOpenAssistant('Help me plan a personalized tour across Andhra Pradesh and Telangana')}
-                      className="px-4 py-2 rounded-lg bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-white font-medium text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean"
+                      onClick={() => handleOpenAssistant('Plan a trip across Andhra Pradesh and Telangana')}
+                      className="px-5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.08] border border-white/10 text-white font-medium text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean"
                     >
-                      <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Plan Custom Trip</span>
+                      <Sparkles className="w-3.5 h-3.5 text-[#E5C158]" />
+                      <span>Ask Travel Assistant</span>
                     </button>
                   </div>
                 </div>
@@ -609,19 +609,19 @@ export default function App() {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="pt-28 pb-16 px-4"
             >
-              <div className="max-w-md mx-auto p-6 sm:p-8 bg-[#0D121F] rounded-3xl border border-white/10 flex flex-col gap-5 shadow-2xl">
+              <div className="max-w-md mx-auto p-6 sm:p-8 bg-[#0E121A] rounded-2xl border border-white/10 flex flex-col gap-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-[#E5C158]/15 border border-[#E5C158]/30 flex items-center justify-center text-[#E5C158] shrink-0">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-bold text-white font-sans-clean">Gate Scanner</h3>
-                    <p className="text-xs text-slate-400">Authorized gate staff login</p>
+                    <h3 className="text-lg font-semibold text-white font-sans-clean">Gate Scanner</h3>
+                    <p className="text-xs text-slate-400">Staff sign-in required</p>
                   </div>
                 </div>
 
                 {scannerAuthError && (
-                  <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between font-sans-clean">
+                  <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between font-sans-clean">
                     <span>{scannerAuthError}</span>
                     <button type="button" onClick={() => setScannerAuthError(null)} className="text-rose-400 hover:text-white cursor-pointer ml-2">✕</button>
                   </div>
@@ -640,40 +640,40 @@ export default function App() {
                       if (role === 'ROLE_ADMIN' || role === 'ROLE_STAFF' || role === 'ROLE_AGENT') {
                         setIsAgentPortalActive(true);
                       } else {
-                        setScannerAuthError('Access Denied: This account is not authorized as a gate officer.');
+                        setScannerAuthError('Account is not authorized for gate scanning.');
                       }
                     } catch (err) {
-                      setScannerAuthError(err?.message || 'Login failed. Please check credentials.');
+                      setScannerAuthError(err?.message || 'Sign-in failed.');
                     }
                   }}
                   className="flex flex-col gap-3.5 font-sans-clean"
                 >
                   <div className="flex flex-col gap-1">
-                    <label className="text-xs text-slate-300 font-medium">Officer Email</label>
+                    <label className="text-xs text-slate-300 font-medium">Staff Email</label>
                     <input
                       name="officerEmail"
                       type="email"
                       required
-                      placeholder="staff@globetrotter.com"
-                      className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-amber-400 font-sans-clean"
+                      placeholder="you@example.com"
+                      className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#E5C158] font-sans-clean"
                     />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <label className="text-xs text-slate-300 font-medium">Security Passkey</label>
+                    <label className="text-xs text-slate-300 font-medium">Password</label>
                     <input
                       name="officerPassword"
                       type="password"
                       required
                       placeholder="••••••••"
-                      className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-amber-400 font-sans-clean"
+                      className="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-[#E5C158] font-sans-clean"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 shadow-md cursor-pointer transition-all active:scale-[0.98] mt-1 font-sans-clean"
+                    className="w-full py-3 rounded-xl bg-[#E5C158] hover:bg-[#edd074] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition-colors mt-1 font-sans-clean"
                   >
                     <ShieldCheck className="w-4 h-4" />
-                    <span>Authorize & Launch Scanner Feed</span>
+                    <span>Open Gate Scanner</span>
                   </button>
                 </form>
               </div>

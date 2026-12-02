@@ -698,36 +698,32 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: 12 }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="relative w-full max-w-3xl bg-[#0E121A] border border-white/10 rounded-3xl p-4 sm:p-6 shadow-2xl text-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
+        className="relative w-full max-w-3xl bg-[#0B0F17] border border-white/10 rounded-2xl p-4 sm:p-6 shadow-[0_24px_80px_rgba(0,0,0,0.85)] text-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
       >
-        {/* Subtle Ambient Background Gradients */}
-        <div className="absolute -top-32 -left-32 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
         {/* Modal Top Bar */}
-        <div className="relative z-10 flex items-center justify-between pb-3.5 border-b border-white/10 shrink-0">
+        <div className="relative z-10 flex items-center justify-between pb-3.5 border-b border-white/[0.08] shrink-0">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
-              <Headphones className="w-4 h-4 text-amber-300" />
+            <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158]">
+              <Headphones className="w-4 h-4" />
             </div>
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-white text-base font-sans-clean">
+                <span className="font-semibold text-white text-base font-display">
                   Audio Guide
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-sans-clean font-semibold border border-emerald-500/30">
-                  {activeTab === 'live' ? 'Voice Q&A' : `${allAtlasDestinations.length} Places`}
+                <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.04] text-[#E5C158] font-mono border border-white/10">
+                  {activeTab === 'live' ? 'Voice' : `${allAtlasDestinations.length} places`}
                 </span>
               </div>
               <span className="text-[11px] text-slate-400">
-                English, Telugu, and Hindi across 59 districts
+                English, Telugu, and Hindi
               </span>
             </div>
           </div>
 
           <button
             onClick={handleClose}
-            className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
             aria-label="Close dialog"
           >
             <X className="w-4 h-4" />
@@ -741,28 +737,28 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
               setActiveTab('stories');
               stopLiveSession();
             }}
-            className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 py-2 px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer ${
               activeTab === 'stories'
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                : 'bg-white/[0.03] text-slate-400 hover:text-slate-200 border border-white/5'
+                ? 'bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/40'
+                : 'bg-[#0E121A] text-slate-400 hover:text-slate-200 border border-white/[0.06]'
             }`}
           >
             <Headphones className="w-3.5 h-3.5" />
-            <span>Monument Audio Player</span>
+            <span>Audio Player</span>
           </button>
           <button
             onClick={() => {
               setActiveTab('live');
               stopAllAudio();
             }}
-            className={`flex-1 py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            className={`flex-1 py-2 px-3 rounded-xl text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer ${
               activeTab === 'live'
-                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm'
-                : 'bg-white/[0.03] text-slate-400 hover:text-slate-200 border border-white/5'
+                ? 'bg-[#E5C158]/15 text-[#E5C158] border border-[#E5C158]/40'
+                : 'bg-[#0E121A] text-slate-400 hover:text-slate-200 border border-white/[0.06]'
             }`}
           >
             <Mic className="w-3.5 h-3.5" />
-            <span>Interactive Voice Guide</span>
+            <span>Voice Q&A</span>
           </button>
         </div>
 
@@ -773,11 +769,11 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
           <div className="relative z-10 flex-1 overflow-y-auto pr-1 flex flex-col gap-3.5">
             
             {/* Top Toolbar: Language Selector + Continuous Walk Mode Toggle */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2.5 rounded-2xl bg-white/[0.02] border border-white/5">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-[#0E121A] border border-white/[0.06]">
               
               {/* Language Selector */}
               <div className="flex items-center gap-1.5">
-                <span className="text-[11px] text-slate-400 font-sans-clean pl-1">Narration Language:</span>
+                <span className="text-[11px] text-slate-400 font-sans-clean pl-1">Language:</span>
                 <div className="flex items-center gap-1">
                   {[
                     { code: 'en', label: 'English' },
@@ -795,10 +791,10 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                           }
                         }
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                         selectedLanguage === lang.code
-                          ? 'bg-amber-400 text-slate-950 font-bold'
-                          : 'bg-white/5 text-slate-300 hover:text-white'
+                          ? 'bg-[#E5C158] text-[#080A0F] font-semibold'
+                          : 'bg-white/[0.04] text-slate-300 hover:text-white'
                       }`}
                     >
                       {lang.label}
@@ -810,35 +806,35 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
               {/* Continuous Live Circuit Walk Toggle */}
               <button
                 onClick={() => setIsLiveWalkActive(prev => !prev)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer border ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium flex items-center justify-center gap-2 transition-colors cursor-pointer border ${
                   isLiveWalkActive
-                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-sm'
+                    ? 'bg-[#E5C158]/15 text-[#E5C158] border-[#E5C158]/40'
                     : 'bg-white/[0.03] text-slate-400 hover:text-white border-white/10'
                 }`}
-                title="When ON, audio guide automatically advances and plays the next destination in sequence"
+                title="Automatically advances to the next stop"
               >
-                <Radio className={`w-3.5 h-3.5 ${isLiveWalkActive ? 'text-emerald-400 animate-pulse' : 'text-slate-400'}`} />
-                <span>Hands-Free Live Walk: <strong>{isLiveWalkActive ? 'ON' : 'OFF'}</strong></span>
+                <Radio className={`w-3.5 h-3.5 ${isLiveWalkActive ? 'text-[#E5C158]' : 'text-slate-400'}`} />
+                <span>Auto-Play Next: <strong>{isLiveWalkActive ? 'ON' : 'OFF'}</strong></span>
               </button>
             </div>
 
             {/* Active Destination Dedicated Sound Deck */}
             {activeSpot && (
-              <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-white/[0.05] to-white/[0.02] border border-white/10 shadow-lg flex flex-col gap-3">
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#0E121A] border border-white/[0.08] flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex flex-col gap-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-semibold flex items-center gap-1 border border-amber-500/30">
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.05] text-[#E5C158] font-medium flex items-center gap-1 border border-white/10">
                         <MapPin className="w-2.5 h-2.5" />
-                        <span>{activeSpot.district} • {activeSpot.state}</span>
+                        <span>{activeSpot.district} · {activeSpot.state}</span>
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10 font-sans-clean">
+                      <span className="text-[10px] text-slate-400 font-sans-clean">
                         {activeSpot.category}
                       </span>
-                      <span className="text-[10px] text-slate-400">{activeSpot.timings}</span>
+                      <span className="text-[10px] text-slate-500">{activeSpot.timings}</span>
                     </div>
 
-                    <h3 className="text-base sm:text-lg font-bold text-white font-sans-clean mt-0.5 truncate">
+                    <h3 className="text-base sm:text-lg font-semibold text-white font-display mt-0.5 truncate">
                       {activeStory?.title || activeSpot.name}
                     </h3>
                   </div>
@@ -848,8 +844,8 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                     <button
                       onClick={handlePrevSpot}
                       disabled={isLoadingStory}
-                      className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer transition-colors disabled:opacity-40"
-                      title="Previous Destination"
+                      className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer transition-colors disabled:opacity-40"
+                      title="Previous"
                     >
                       <SkipBack className="w-3.5 h-3.5" />
                     </button>
@@ -857,12 +853,8 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                     <button
                       onClick={() => playDestinationStory(activeSpot)}
                       disabled={isLoadingStory}
-                      className={`w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer ${
-                        isPlayingAudio
-                          ? 'bg-emerald-400 text-slate-950 hover:bg-emerald-300 ring-4 ring-emerald-400/20'
-                          : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
-                      }`}
-                      title={isPlayingAudio ? 'Pause Narration' : 'Play Live Narration'}
+                      className="w-11 h-11 rounded-full bg-[#E5C158] text-[#080A0F] hover:bg-[#edd078] flex items-center justify-center transition-transform active:scale-95 cursor-pointer"
+                      title={isPlayingAudio ? 'Pause' : 'Play'}
                     >
                       {isLoadingStory ? (
                         <Loader2 className="w-5 h-5 animate-spin" />
@@ -876,8 +868,8 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                     <button
                       onClick={handleNextSpot}
                       disabled={isLoadingStory}
-                      className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer transition-colors disabled:opacity-40"
-                      title="Next Destination"
+                      className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer transition-colors disabled:opacity-40"
+                      title="Next"
                     >
                       <SkipForward className="w-3.5 h-3.5" />
                     </button>
@@ -886,25 +878,25 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
 
                 {/* Animated Sound Waveform Indicator */}
                 {isPlayingAudio && (
-                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs">
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#E5C158]/10 border border-[#E5C158]/25 text-[#E5C158] text-xs">
                     <div className="flex items-end gap-1 h-3.5">
-                      <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_1s_infinite_100ms] h-2.5" />
-                      <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_1s_infinite_300ms] h-3.5" />
-                      <span className="w-1 bg-emerald-400 rounded-full animate-[bounce_1s_infinite_200ms] h-2" />
+                      <span className="w-1 bg-[#E5C158] rounded-full animate-[bounce_1s_infinite_100ms] h-2.5" />
+                      <span className="w-1 bg-[#E5C158] rounded-full animate-[bounce_1s_infinite_300ms] h-3.5" />
+                      <span className="w-1 bg-[#E5C158] rounded-full animate-[bounce_1s_infinite_200ms] h-2" />
                     </div>
-                    <span className="font-sans-clean text-[11px] font-semibold">
-                      Live Audio Guide playing {isLiveWalkActive ? '• Auto-advancing to next sight when finished' : ''}
+                    <span className="font-sans-clean text-[11px] font-medium">
+                      Playing{isLiveWalkActive ? ' · Auto-next enabled' : ''}
                     </span>
                   </div>
                 )}
 
                 {/* Dynamic AI Narration Text */}
-                <div className="p-3 rounded-xl bg-black/30 border border-white/5 flex flex-col gap-2">
+                <div className="p-3 rounded-xl bg-[#080A0F] border border-white/[0.06] flex flex-col gap-2">
                   <p className="text-xs sm:text-sm text-slate-200 font-sans-clean leading-relaxed">
                     {isLoadingStory ? (
-                      <span className="text-amber-300 flex items-center gap-2 py-2">
+                      <span className="text-[#E5C158] flex items-center gap-2 py-2">
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        Generating neural voice guide with Gemini 3.8 Flash TTS...
+                        Loading audio guide...
                       </span>
                     ) : (
                       activeStory?.narrative || activeSpot.description
@@ -913,16 +905,16 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
 
                   {/* Highlights & Culinary Chips */}
                   {activeStory && !isLoadingStory && (
-                    <div className="pt-2 border-t border-white/5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                    <div className="pt-2 border-t border-white/[0.06] grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
                       {activeStory.foodRecommendation && (
-                        <div className="flex items-center gap-1.5 text-amber-200/90 font-sans-clean">
-                          <Utensils className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                          <span className="truncate">Local Taste: <strong>{activeStory.foodRecommendation}</strong></span>
+                        <div className="flex items-center gap-1.5 text-slate-300 font-sans-clean">
+                          <Utensils className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                          <span className="truncate">Food: <strong>{activeStory.foodRecommendation}</strong></span>
                         </div>
                       )}
                       {activeStory.historicalFact && (
                         <div className="flex items-center gap-1.5 text-slate-300 font-sans-clean">
-                          <Landmark className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                          <Landmark className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
                           <span className="truncate">{activeStory.historicalFact}</span>
                         </div>
                       )}
@@ -940,7 +932,7 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                 value={storySearchQuery}
                 onChange={(e) => setStorySearchQuery(e.target.value)}
                 placeholder="Search 646 places (Borra Caves, Ramappa, Charminar)..."
-                className="w-full pl-9 pr-9 py-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400/60 transition-colors"
+                className="w-full pl-9 pr-9 py-2 rounded-xl bg-[#0E121A] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#E5C158]/60 transition-colors"
               />
               {storySearchQuery && (
                 <button
@@ -956,17 +948,17 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
             {/* Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
               {[
-                { id: 'ALL', label: 'All 646 Sights' },
+                { id: 'ALL', label: 'All 646' },
                 { id: 'AP', label: 'Andhra Pradesh (312)' },
                 { id: 'TG', label: 'Telangana (334)' }
               ].map(tab => (
                 <button
                   key={tab.id}
                   onClick={() => setStoryFilter(tab.id)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                     storyFilter === tab.id
-                      ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
-                      : 'bg-white/[0.02] text-slate-400 hover:text-white border border-white/5'
+                      ? 'bg-[#E5C158] text-[#080A0F] font-semibold'
+                      : 'bg-[#0E121A] text-slate-400 hover:text-white border border-white/[0.06]'
                   }`}
                 >
                   {tab.label}
@@ -984,8 +976,8 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
 
             {/* Destination Walk List */}
             <div className="flex flex-col gap-2">
-              <span className="text-[11px] text-slate-400 font-sans-clean font-semibold pl-1">
-                Select Any Destination for Instant Dynamic Narration:
+              <span className="text-[11px] text-slate-400 font-sans-clean font-medium pl-1">
+                Tap a place to listen
               </span>
 
               {filteredStories.map((spot) => {
@@ -996,25 +988,25 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                   <div
                     key={spot.id}
                     onClick={() => playDestinationStory(spot)}
-                    className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    className={`p-3 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
-                        ? 'bg-amber-950/20 border-amber-500/40 shadow-sm'
-                        : 'bg-white/[0.02] border-white/5 hover:border-white/10 hover:bg-white/[0.04]'
+                        ? 'bg-[#0E121A] border-[#E5C158]/40'
+                        : 'bg-[#0E121A] border-white/[0.06] hover:border-white/15'
                     }`}
                   >
                     <div className="flex flex-col min-w-0">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-bold text-white font-sans-clean truncate">
+                        <span className="text-xs font-semibold text-white font-sans-clean truncate">
                           {spot.name}
                         </span>
                         {isSelected && (
-                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 font-semibold">
-                            ACTIVE
+                          <span className="text-[9px] px-1.5 py-0.2 rounded bg-[#E5C158]/15 text-[#E5C158] font-medium">
+                            Playing
                           </span>
                         )}
                       </div>
                       <span className="text-[10px] text-slate-400 font-sans-clean mt-0.5 truncate">
-                        {spot.district} • {spot.state} • {spot.category}
+                        {spot.district} · {spot.state} · {spot.category}
                       </span>
                     </div>
 
@@ -1026,8 +1018,8 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                       }}
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform active:scale-95 ${
                         isThisPlaying
-                          ? 'bg-emerald-400 text-slate-950'
-                          : 'bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-slate-300'
+                          ? 'bg-[#E5C158] text-[#080A0F]'
+                          : 'bg-white/[0.06] hover:bg-[#E5C158] hover:text-[#080A0F] text-slate-300'
                       }`}
                     >
                       {isThisPlaying ? (
@@ -1051,27 +1043,25 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
           <div className="relative z-10 flex-1 overflow-y-auto pr-1 flex flex-col gap-4">
             
             {/* Visualizer & Mic Button */}
-            <div className="flex flex-col items-center justify-center py-6 px-2 bg-white/[0.02] border border-white/5 rounded-2xl relative overflow-hidden">
+            <div className="flex flex-col items-center justify-center py-6 px-2 bg-[#0E121A] border border-white/[0.08] rounded-2xl relative overflow-hidden">
               <div className="relative flex items-center justify-center my-2">
                 <motion.div
                   animate={{
                     scale: isListening ? [1, 1.25, 1] : isSpeaking ? [1, 1.35, 1] : 1,
-                    opacity: isListening || isSpeaking ? [0.2, 0.6, 0.2] : 0.15
+                    opacity: isListening || isSpeaking ? [0.2, 0.5, 0.2] : 0.1
                   }}
                   transition={{ repeat: Infinity, duration: isSpeaking ? 1.2 : 1.8, ease: 'easeInOut' }}
                   className={`absolute w-28 h-28 rounded-full ${
-                    isSpeaking ? 'bg-emerald-500/30' : isListening ? 'bg-amber-500/30' : 'bg-slate-700/20'
+                    isListening || isSpeaking ? 'bg-[#E5C158]/25' : 'bg-white/5'
                   }`}
                 />
 
                 <button
                   onClick={toggleLiveSession}
-                  className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-transform active:scale-95 cursor-pointer ${
-                    isListening
-                      ? 'bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 ring-4 ring-amber-400/30'
-                      : isSpeaking
-                      ? 'bg-gradient-to-tr from-emerald-500 to-amber-400 text-slate-950'
-                      : 'bg-white/10 hover:bg-white/15 text-slate-300 border border-white/15'
+                  className={`relative z-10 w-16 h-16 rounded-full flex items-center justify-center transition-transform active:scale-95 cursor-pointer ${
+                    isListening || isSpeaking
+                      ? 'bg-[#E5C158] text-[#080A0F]'
+                      : 'bg-white/[0.06] hover:bg-white/10 text-slate-300 border border-white/15'
                   }`}
                   aria-label={isListening ? 'Pause Listening' : 'Start Live Session'}
                 >
@@ -1086,17 +1076,15 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
               <div className="flex flex-col items-center gap-1.5 mt-2">
                 <span className="text-xs font-semibold text-white tracking-wide">
                   {isThinking
-                    ? 'Synthesizing travel intel...'
+                    ? 'Thinking...'
                     : isSpeaking
-                    ? 'Regional guide is speaking...'
+                    ? 'Speaking...'
                     : isListening
-                    ? 'Listening... speak anytime'
-                    : 'Tap microphone to start hands-free voice consultation'}
+                    ? 'Listening...'
+                    : 'Tap mic to ask by voice'}
                 </span>
                 <span className="text-[11px] text-slate-400 text-center max-w-sm">
-                  {isListening
-                    ? 'Ask about monuments, opening timings, entry rules, or authentic cuisine.'
-                    : 'Get spoken answers about any destination across Andhra Pradesh & Telangana.'}
+                  Ask about timings, rules, or local food across AP & Telangana.
                 </span>
 
                 {isSpeaking && (
@@ -1105,7 +1093,7 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                     className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-medium cursor-pointer mt-2"
                   >
                     <VolumeX className="w-3.5 h-3.5" />
-                    <span>Stop Voice</span>
+                    <span>Stop</span>
                   </button>
                 )}
               </div>
@@ -1113,11 +1101,11 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
 
             {/* Speech Transcript */}
             {liveTranscript && (
-              <div className="p-3 rounded-2xl bg-amber-950/20 border border-amber-500/30 flex items-start gap-2.5">
-                <Mic className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-xl bg-[#0E121A] border border-[#E5C158]/30 flex items-start gap-2.5">
+                <Mic className="w-4 h-4 text-[#E5C158] shrink-0 mt-0.5" />
                 <div className="flex flex-col">
-                  <span className="text-[11px] font-sans-clean font-medium text-amber-400">Live speech:</span>
-                  <p className="text-sm text-amber-100 font-sans-clean font-medium">
+                  <span className="text-[11px] font-sans-clean font-medium text-[#E5C158]">Heard:</span>
+                  <p className="text-sm text-white font-sans-clean">
                     "{liveTranscript}"
                   </p>
                 </div>
@@ -1126,7 +1114,7 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
 
             {/* Error Notice */}
             {liveError && (
-              <div className="p-3 rounded-2xl bg-rose-950/30 border border-rose-500/30 flex items-start gap-2 text-rose-300 text-xs">
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-start gap-2 text-rose-300 text-xs">
                 <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                 <span>{liveError}</span>
               </div>
@@ -1134,11 +1122,11 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
 
             {/* AI Response Card */}
             {(lastUserPrompt || aiResponse) && (
-              <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col gap-2.5">
+              <div className="p-4 rounded-xl bg-[#0E121A] border border-white/[0.08] flex flex-col gap-2.5">
                 {lastUserPrompt && (
-                  <div className="flex flex-col border-b border-white/5 pb-2">
-                    <span className="text-[11px] font-sans-clean font-medium text-slate-400">You asked:</span>
-                    <p className="text-sm font-semibold text-slate-200 font-sans-clean">
+                  <div className="flex flex-col border-b border-white/[0.06] pb-2">
+                    <span className="text-[11px] font-sans-clean text-slate-400">Question</span>
+                    <p className="text-sm font-medium text-white font-sans-clean">
                       "{lastUserPrompt}"
                     </p>
                   </div>
@@ -1147,9 +1135,9 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                 {aiResponse && (
                   <div className="flex flex-col gap-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-sans-clean font-medium text-emerald-400 flex items-center gap-1.5">
+                      <span className="text-[11px] font-sans-clean font-medium text-[#E5C158] flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
-                        <span>Travel Guidance:</span>
+                        <span>Answer</span>
                       </span>
                       <button
                         onClick={() => speakWithSpeechSynthesis(aiResponse, 'en')}
@@ -1174,13 +1162,13 @@ export default function VoiceConciergeModal({ isOpen, onClose }) {
                 type="text"
                 value={textInput}
                 onChange={(e) => setTextInput(e.target.value)}
-                placeholder="Or type a question (e.g. 'Ghat road safety for Lambasingi')..."
-                className="flex-1 py-2.5 px-4 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400 transition-colors"
+                placeholder="Ask a question..."
+                className="flex-1 py-2.5 px-4 rounded-xl bg-[#0E121A] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] transition-colors"
               />
               <button
                 type="submit"
                 disabled={!textInput.trim() || isThinking}
-                className="py-2.5 px-4 rounded-full bg-amber-400 text-slate-950 font-bold text-xs flex items-center gap-1 hover:bg-amber-300 transition-colors disabled:opacity-40"
+                className="py-2.5 px-4 rounded-full bg-[#E5C158] text-[#080A0F] font-semibold text-xs flex items-center gap-1 hover:bg-[#edd078] transition-colors disabled:opacity-40"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Ask</span>

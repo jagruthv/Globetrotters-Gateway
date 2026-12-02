@@ -90,7 +90,7 @@ export default function FloatingIslandNav({
           </span>
         </div>
 
-        {/* Center Nav Links with Shared Layout (Visible on desktop >= 1024px; collapses into hamburger on smaller screens) */}
+        {/* Center Nav Links */}
         <div className="hidden lg:flex items-center gap-1 shrink-0">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -99,7 +99,7 @@ export default function FloatingIslandNav({
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`relative px-3 py-1.5 rounded-full text-xs font-semibold transition-colors duration-200 flex items-center gap-1.5 cursor-pointer ${
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 flex items-center gap-1.5 cursor-pointer ${
                   isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
@@ -110,10 +110,10 @@ export default function FloatingIslandNav({
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
-                <Icon className={`w-3.5 h-3.5 relative z-10 ${isActive ? 'text-amber-400' : 'text-slate-400'}`} />
+                <Icon className={`w-3.5 h-3.5 relative z-10 ${isActive ? 'text-[#E5C158]' : 'text-slate-400'}`} />
                 <span className="relative z-10">{item.label}</span>
                 {item.badge && (
-                  <span className="relative z-10 px-1.5 py-0.2 rounded-full bg-amber-400 text-slate-950 font-bold text-[10px] font-mono">
+                  <span className="relative z-10 px-1.5 py-0.2 rounded-full bg-[#E5C158] text-[#080A0F] font-semibold text-[10px] font-mono">
                     {item.badge}
                   </span>
                 )}
@@ -122,61 +122,57 @@ export default function FloatingIslandNav({
           })}
         </div>
 
-        {/* Right Action: Live Pulse, Tourist Safety, Settings & Auth Button */}
-        <div className="flex items-center gap-1.5 sm:gap-2 pr-1 shrink-0">
+        {/* Right Action */}
+        <div className="flex items-center gap-1.5 pr-1 shrink-0">
           {neonRealtimeClient && (
             <button
               type="button"
               onClick={() => setLiveDrawerOpen(true)}
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-300 hover:text-emerald-200 transition-colors cursor-pointer shrink-0 text-xs font-semibold"
-              title="Live Corridor Updates (Neon Realtime)"
-              aria-label="Open Live Corridor Updates"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 text-xs"
+              title="Live Corridor Updates"
+              aria-label="Open Live Updates"
             >
-              <Radio className="w-3 h-3 text-emerald-400" />
-              <span className="font-mono text-[10px] tracking-wider font-bold">
-                LIVE{livePulseMeta.count > 0 ? ` (${livePulseMeta.count})` : ''}
+              <Radio className="w-3 h-3 text-[#E5C158]" />
+              <span className="font-mono text-[10px] tracking-wide">
+                Live{livePulseMeta.count > 0 ? ` (${livePulseMeta.count})` : ''}
               </span>
             </button>
           )}
-          {/* Emergency Safety Trigger */}
           <button
             type="button"
             onClick={onOpenSafetyModal}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-300 hover:text-rose-200 transition-colors cursor-pointer shrink-0 text-xs font-semibold"
-            title="Emergency SOS & 24/7 Police / Ambulance (112, 108, 1363)"
-            aria-label="Emergency SOS & 24/7 Police Helplines"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0 text-xs"
+            title="Emergency Helplines (112, 108, 1363)"
+            aria-label="Emergency Helplines"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-            <span className="font-mono text-[10px] tracking-wider font-bold">SOS</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+            <span className="font-mono text-[10px] tracking-wide">SOS</span>
           </button>
 
-          {/* Desktop & Mobile Settings Button - Always accessible */}
           <button
             type="button"
             onClick={onOpenSettings}
-            className="w-8 h-8 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0"
-            title="Settings & Preferences"
+            className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer shrink-0"
+            title="Settings"
             aria-label="Open Settings"
           >
-            <Settings className="w-3.5 h-3.5 text-slate-300" />
+            <Settings className="w-3.5 h-3.5" />
           </button>
 
-          {/* User Sign In / Account Avatar */}
           {currentUser ? (
             <div className="flex items-center gap-1.5 pl-0.5 shrink-0">
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="w-8 h-8 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-xs font-semibold relative cursor-pointer transition-colors"
-                title={`Signed in as ${currentUser.fullName || currentUser.phoneNumber || currentUser.email || 'Traveler'} (Click to open Settings)`}
-                aria-label="Manage Account Settings"
+                className="w-8 h-8 rounded-full bg-[#E5C158]/15 hover:bg-[#E5C158]/25 border border-[#E5C158]/30 flex items-center justify-center text-[#E5C158] text-xs font-semibold relative cursor-pointer transition-colors"
+                title={`Signed in as ${currentUser.fullName || currentUser.phoneNumber || currentUser.email || 'Traveler'}`}
+                aria-label="Account Settings"
               >
-                <User className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-[#06080D]" />
+                <User className="w-3.5 h-3.5" />
               </button>
               <button
                 onClick={handleSignOut}
-                className="w-8 h-8 rounded-full bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-500/30 flex items-center justify-center text-slate-400 hover:text-rose-300 transition-colors cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer shrink-0"
                 title="Sign Out"
                 aria-label="Sign Out"
               >
@@ -189,10 +185,9 @@ export default function FloatingIslandNav({
                 logger.info('UI', 'Sign In button clicked from navbar dock');
                 window.dispatchEvent(new CustomEvent('open-auth-modal', { detail: { reason: 'Sign in to access your booked passes and account.' } }));
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-slate-100 hover:text-white text-xs font-semibold transition-colors cursor-pointer shrink-0"
-              title="Tourist Account Sign In"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E5C158] hover:bg-[#edd074] text-[#080A0F] text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              title="Sign In"
             >
-              <User className="w-3.5 h-3.5 text-amber-400" />
               <span>Sign In</span>
             </button>
           )}
@@ -260,9 +255,6 @@ export default function FloatingIslandNav({
                 )}
               </div>
 
-              <span className="text-[11px] uppercase tracking-[0.2em] text-slate-500 font-mono pb-2">
-                Navigation Directory
-              </span>
               {navItems.map((item, idx) => {
                 const Icon = item.icon;
                 const isActive = activeTab === item.id;
@@ -278,16 +270,16 @@ export default function FloatingIslandNav({
                     }}
                     className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-amber-500/10 border-amber-400/30 text-amber-300'
-                        : 'bg-white/[0.02] border-white/5 text-slate-300'
+                        ? 'bg-[#E5C158]/10 border-[#E5C158]/30 text-[#E5C158]'
+                        : 'bg-white/[0.02] border-white/8 text-slate-300'
                     }`}
                   >
                     <div className="flex items-center gap-3.5">
-                      <Icon className="w-5 h-5 text-amber-400" />
-                      <span className="font-semibold text-base">{item.label}</span>
+                      <Icon className="w-5 h-5 text-[#E5C158]" />
+                      <span className="font-medium text-base">{item.label}</span>
                     </div>
                     {item.badge ? (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs">
+                      <span className="px-2 py-0.5 rounded-full bg-[#E5C158] text-[#080A0F] font-semibold text-xs">
                         {item.badge}
                       </span>
                     ) : (
@@ -302,13 +294,13 @@ export default function FloatingIslandNav({
                   setMobileMenuOpen(false);
                   if (onOpenAssistant) onOpenAssistant();
                 }}
-                className="w-full p-4 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 hover:bg-emerald-500/20 text-left flex items-center justify-between transition-colors text-emerald-200 cursor-pointer"
+                className="w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-200 cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
-                  <Sparkles className="w-5 h-5 text-emerald-400" />
-                  <span className="font-semibold text-base">Ask Travel Assistant</span>
+                  <Sparkles className="w-5 h-5 text-[#E5C158]" />
+                  <span className="font-medium text-base">Travel Assistant</span>
                 </div>
-                <ChevronRight className="w-4 h-4 text-emerald-400" />
+                <ChevronRight className="w-4 h-4 text-slate-500" />
               </button>
               <button
                 type="button"
@@ -316,24 +308,24 @@ export default function FloatingIslandNav({
                   setMobileMenuOpen(false);
                   if (onOpenSafetyModal) onOpenSafetyModal();
                 }}
-                className="w-full p-4 rounded-2xl border border-rose-500/20 bg-rose-500/10 hover:bg-rose-500/20 text-left flex items-center justify-between transition-colors text-rose-200 cursor-pointer"
+                className="w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-200 cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
                   <ShieldCheck className="w-5 h-5 text-rose-400" />
-                  <span className="font-semibold text-base">Safety & Helplines (112 / 108)</span>
+                  <span className="font-medium text-base">Emergency Helplines</span>
                 </div>
-                <ChevronRight className="w-4 h-4 text-rose-400" />
+                <ChevronRight className="w-4 h-4 text-slate-500" />
               </button>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenSettings();
                 }}
-                className="w-full p-4 rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.06] text-left flex items-center justify-between transition-colors text-slate-300 cursor-pointer"
+                className="w-full p-4 rounded-2xl border border-white/8 bg-white/[0.02] hover:bg-white/[0.05] text-left flex items-center justify-between transition-colors text-slate-300 cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
                   <Settings className="w-5 h-5 text-slate-400" />
-                  <span className="font-semibold text-base">Settings & Preferences</span>
+                  <span className="font-medium text-base">Settings</span>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-500" />
               </button>

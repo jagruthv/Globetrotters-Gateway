@@ -125,42 +125,29 @@
   scrollbar-width: none;
 }
 
-/* Double-Bezel (Doppelrand) Nested Hardware Enclosure */
+/* Minimal Matte Card Container */
 .doppelrand {
-  padding: 0.375rem;
-  border-radius: 1.75rem;
-  background: rgba(255, 255, 255, 0.03);
+  border-radius: 1rem;
+  background: #0E121A;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7);
-  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .doppelrand:hover {
-  border-color: rgba(245, 158, 11, 0.3);
-  box-shadow: 0 32px 70px -10px rgba(0, 0, 0, 0.85);
+  border-color: rgba(229, 193, 88, 0.32);
 }
 
 .doppelrand-inner {
-  border-radius: calc(1.75rem - 0.375rem);
-  background: #0E121A;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  border-radius: inherit;
+  background: transparent;
 }
 
 /* Glass Floating Island Navigation */
 .glass-island {
-  background: rgba(14, 18, 26, 0.82);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: rgba(11, 15, 23, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-/* Holographic Shimmer Keyframes */
-@keyframes iridescent-foil {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
 }
 
 @keyframes shimmer-sweep {
@@ -172,17 +159,14 @@
   animation: shimmer-sweep 5s linear infinite;
 }
 
+/* Quiet Pass Accent Surface (replaces rainbow holographic overlay) */
 .holo-foil {
   background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.04) 0%,
-    rgba(245, 158, 11, 0.12) 25%,
-    rgba(16, 185, 129, 0.1) 50%,
-    rgba(217, 119, 6, 0.12) 75%,
-    rgba(255, 255, 255, 0.04) 100%
+    180deg,
+    rgba(229, 193, 88, 0.08) 0%,
+    rgba(255, 255, 255, 0.01) 45%,
+    transparent 100%
   );
-  background-size: 300% 300%;
-  animation: iridescent-foil 12s ease infinite;
 }
 
 /* Fluid Canvas Layer */

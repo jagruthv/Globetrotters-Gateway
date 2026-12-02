@@ -15,63 +15,63 @@ import {
 const EMERGENCY_CONTACTS = [
   {
     number: '112',
-    title: 'National Emergency Response',
-    subtitle: 'Unified line for Police, Fire & Medical Emergencies',
-    badge: 'Immediate Response',
-    badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30',
+    title: 'Police, Fire & Rescue',
+    subtitle: 'National Emergency Line',
+    badge: 'Emergency',
+    badgeColor: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
     icon: Shield,
     iconColor: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
-    description: 'Works from any mobile network even with zero recharge balance or no SIM card in emergency mode.'
+    description: 'Works across all networks, even without active mobile balance.'
   },
   {
     number: '108',
-    title: 'Free Medical Ambulance Service',
-    subtitle: 'Government emergency ambulance across AP & Telangana',
-    badge: '24/7 Medical',
-    badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+    title: 'Ambulance Service',
+    subtitle: 'AP & Telangana Medical Dispatch',
+    badge: 'Medical',
+    badgeColor: 'bg-white/[0.05] text-[#E5C158] border-[#E5C158]/25',
     icon: HeartPulse,
-    iconColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
-    description: 'Direct dispatch of equipped ambulances with paramedics to highway or rural locations.'
+    iconColor: 'text-[#E5C158] bg-white/[0.04] border-white/10',
+    description: '24/7 highway and rural emergency ambulance dispatch.'
   },
   {
     number: '1363',
-    title: 'Ministry of Tourism Infoline',
-    subtitle: 'Official Multi-Lingual Tourist Support',
-    badge: 'Tourism Desk',
-    badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+    title: 'Tourist Helpline',
+    subtitle: 'Multi-Lingual Support',
+    badge: 'Travel Desk',
+    badgeColor: 'bg-white/[0.05] text-[#E5C158] border-[#E5C158]/25',
     icon: PhoneCall,
-    iconColor: 'text-amber-400 bg-amber-500/10 border-amber-400/20',
-    description: 'Available in English, Hindi, Telugu and major languages for travel guidance, complaints, and tourist help.'
+    iconColor: 'text-[#E5C158] bg-white/[0.04] border-white/10',
+    description: 'Support in English, Hindi, and Telugu for route help and complaints.'
   },
   {
     number: '1091',
-    title: 'Women Traveler Safety Helpline',
-    subtitle: 'Dedicated police response for women & families',
-    badge: 'Safe Travel',
+    title: 'Women Safety Helpline',
+    subtitle: 'Disha & SHE Teams',
+    badge: 'Safety',
     badgeColor: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
     icon: ShieldCheck,
-    iconColor: 'text-rose-400 bg-rose-500/10 border-rose-400/20',
-    description: 'Immediate assistance from Women Protection Cells and Disha / SHE Teams across both states.'
+    iconColor: 'text-rose-400 bg-rose-500/10 border-rose-500/20',
+    description: 'Direct police protection desk across AP and Telangana.'
   },
   {
     number: '1033',
-    title: 'National Highway Roadside Assistance',
-    subtitle: 'NHAI Highway Patrol & Vehicle Towing',
-    badge: 'Corridor Highway',
-    badgeColor: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    title: 'Highway Roadside Aid',
+    subtitle: 'NHAI Patrol & Towing',
+    badge: 'Highways',
+    badgeColor: 'bg-white/[0.05] text-[#E5C158] border-[#E5C158]/25',
     icon: Truck,
-    iconColor: 'text-amber-400 bg-amber-500/10 border-amber-400/20',
-    description: 'Emergency vehicle breakdown towing, fuel help, and clearance on NH-16, NH-65, NH-44, and NH-765.'
+    iconColor: 'text-[#E5C158] bg-white/[0.04] border-white/10',
+    description: 'Breakdown towing and aid along NH-16, NH-65, NH-44, and NH-765.'
   },
   {
     number: '1930',
-    title: 'Financial & Cyber Fraud Reporting',
-    subtitle: 'Immediate freeze for unauthorized card or UPI debits',
-    badge: 'Payment Safety',
-    badgeColor: 'bg-slate-500/20 text-slate-300 border-slate-500/30',
+    title: 'Cyber & UPI Fraud',
+    subtitle: 'Unauthorized Payment Freeze',
+    badge: 'Payments',
+    badgeColor: 'bg-white/[0.05] text-slate-300 border-white/10',
     icon: AlertTriangle,
-    iconColor: 'text-amber-400 bg-amber-500/10 border-amber-400/20',
-    description: 'Report accidental double payments, fraudulent vendor QR codes, or travel scam websites.'
+    iconColor: 'text-[#E5C158] bg-white/[0.04] border-white/10',
+    description: 'Report duplicate charges, fake QR codes, or booking scams.'
   }
 ];
 
@@ -127,11 +127,11 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
                   <ShieldCheck className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 id="tourist-safety-title" className="text-base sm:text-lg font-bold text-white font-sans-clean">
-                    Tourist Safety & Emergency Helplines
+                  <h3 id="tourist-safety-title" className="text-base font-semibold text-white font-sans-clean">
+                    Emergency Helplines
                   </h3>
                   <p className="text-xs text-slate-400 font-sans-clean">
-                    Official 24/7 Verified Contacts Across Andhra Pradesh & Telangana
+                    24/7 numbers for Andhra Pradesh & Telangana
                   </p>
                 </div>
               </div>
@@ -165,7 +165,7 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
                     return (
                       <div
                         key={item.number}
-                        className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-white/15 transition-all flex flex-col justify-between gap-3 group"
+                        className="p-4 rounded-2xl bg-[#0E121A] border border-white/[0.08] hover:border-white/15 transition-colors flex flex-col justify-between gap-3 group"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-start gap-3">
@@ -174,14 +174,14 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
                             </div>
                             <div>
                               <div className="flex items-center gap-2">
-                                <span className="text-base font-extrabold text-white font-mono tracking-tight">
+                                <span className="text-base font-semibold text-white font-mono tracking-tight">
                                   {item.number}
                                 </span>
-                                <span className={`text-[10px] px-2 py-0.5 rounded-full border font-semibold font-sans-clean ${item.badgeColor}`}>
+                                <span className={`text-[10px] px-2 py-0.5 rounded border font-medium font-sans-clean ${item.badgeColor}`}>
                                   {item.badge}
                                 </span>
                               </div>
-                              <h4 className="text-xs font-bold text-slate-200 mt-0.5 font-sans-clean">
+                              <h4 className="text-xs font-semibold text-slate-200 mt-0.5 font-sans-clean">
                                 {item.title}
                               </h4>
                             </div>
@@ -194,10 +194,10 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
 
                         <a
                           href={`tel:${item.number}`}
-                          className="w-full py-2 px-3 rounded-xl bg-white/[0.05] hover:bg-amber-400 hover:text-slate-950 text-amber-300 text-xs font-bold transition-all flex items-center justify-center gap-2 border border-white/10 group-hover:border-amber-400/50"
+                          className="w-full py-2 px-3 rounded-xl bg-white/[0.04] hover:bg-[#E5C158] hover:text-[#080A0F] text-[#E5C158] text-xs font-semibold transition-colors flex items-center justify-center gap-2 border border-white/10 group-hover:border-[#E5C158]/40"
                         >
                           <PhoneCall className="w-3.5 h-3.5" />
-                          <span>Call {item.number} Now</span>
+                          <span>Dial {item.number}</span>
                         </a>
                       </div>
                     );
@@ -207,8 +207,8 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
 
               {/* Corridor Safety Alerts */}
               <div className="space-y-3 pt-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 font-sans-clean">
-                  Key Corridor Travel Guidelines
+                <span className="text-xs font-semibold text-slate-300 font-sans-clean">
+                  Key Travel Advisories
                 </span>
 
                 <div className="space-y-2.5">
@@ -217,14 +217,14 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
                     return (
                       <div
                         key={tip.title}
-                        className="p-3.5 rounded-xl bg-amber-500/5 border border-amber-500/15 flex items-start gap-3"
+                        className="p-3.5 rounded-xl bg-[#0E121A] border border-white/[0.08] flex items-start gap-3"
                       >
-                        <TipIcon className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                        <TipIcon className="w-4 h-4 text-[#E5C158] shrink-0 mt-0.5" />
                         <div>
-                          <h5 className="text-xs font-bold text-amber-200 font-sans-clean">
+                          <h5 className="text-xs font-semibold text-white font-sans-clean">
                             {tip.title}
                           </h5>
-                          <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed font-sans-clean">
+                          <p className="text-[11px] text-slate-400 mt-0.5 leading-relaxed font-sans-clean">
                             {tip.text}
                           </p>
                         </div>
@@ -235,22 +235,22 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
               </div>
 
               {/* Regional Major Hospital Helpdesks */}
-              <div className="p-4 rounded-2xl bg-white/[0.02] border border-white/5 space-y-2">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-300 font-sans-clean">
-                  <HeartPulse className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Key Referral Hospitals Near Major Circuits</span>
+              <div className="p-4 rounded-2xl bg-[#0E121A] border border-white/[0.08] space-y-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-slate-200 font-sans-clean">
+                  <HeartPulse className="w-3.5 h-3.5 text-[#E5C158]" />
+                  <span>Nearest Major Hospitals</span>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-slate-400 font-sans-clean">
-                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5">
+                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06]">
                     <strong className="text-slate-200">Araku & Vizag:</strong> KGH Visakhapatnam & Area Hospital Araku
                   </div>
-                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5">
+                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06]">
                     <strong className="text-slate-200">Tirupati & Rayalaseema:</strong> SVIMS & Ruia Hospital Tirupati
                   </div>
-                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5">
+                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06]">
                     <strong className="text-slate-200">Hyderabad Metro:</strong> Osmania Hospital & Gandhi Hospital
                   </div>
-                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/5">
+                  <div className="p-2 rounded-lg bg-white/[0.02] border border-white/[0.06]">
                     <strong className="text-slate-200">Warangal & Ramappa:</strong> MGM Hospital Warangal
                   </div>
                 </div>
@@ -261,7 +261,7 @@ export default function TouristSafetyModal({ isOpen, onClose }) {
             {/* Modal Bottom Footer */}
             <div className="p-4 border-t border-white/10 bg-white/[0.01] flex items-center justify-between">
               <span className="text-[11px] text-slate-500 font-sans-clean">
-                Globetrotter Safety Sentinel • AP & TG Tourism
+                Emergency Assistance Directory
               </span>
               <button
                 onClick={onClose}

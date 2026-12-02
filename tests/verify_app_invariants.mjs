@@ -22,7 +22,7 @@ assert.equal(apSpots, 312, 'Expected 312 Andhra Pradesh spots');
 assert.equal(tgSpots, 334, 'Expected 334 Telangana spots');
 assert.equal(apSpots + tgSpots, 646, 'Expected 646 total places across 59 districts');
 
-// 2. Verify no hardcoded credentials, static OTP bypasses, or fake GSTIN remain
+// 2. Verify no hardcoded credentials, static OTP bypasses, or fake UI copy remain
 const bannedSecrets = [
   'agent@123',
   'GlobetrotterAdmin@2026',
@@ -30,6 +30,13 @@ const bannedSecrets = [
   'WelcomeExplorer@2026',
   '37AAAAA0000A1Z5',
   '9296050995',
+];
+
+const bannedFrontendCopy = [
+  'Razorpay Demo',
+  'Demo Mode',
+  'Direct UPI QR',
+  'Enter UPI Transaction ID',
 ];
 
 function walkFiles(dir, exts) {
@@ -46,9 +53,13 @@ function walkFiles(dir, exts) {
   return results;
 }
 
-const sourceFiles = [
+const frontendFiles = [
   ...walkFiles(path.join(root, 'frontend/src'), ['.js', '.jsx']),
   ...walkFiles(path.join(root, 'frontend/public'), ['.js', '.html']),
+];
+
+const sourceFiles = [
+  ...frontendFiles,
   ...walkFiles(path.join(root, 'backend/src/main'), ['.java', '.yml']),
 ];
 
@@ -59,9 +70,24 @@ for (const file of sourceFiles) {
   }
 }
 
+for (const file of frontendFiles) {
+  const text = fs.readFileSync(file, 'utf8');
+  for (const copy of bannedFrontendCopy) {
+    assert.ok(!text.includes(copy), `Deprecated UI copy "${copy}" found in ${file}`);
+  }
+}
+
 // 3. Verify _worker.js uses active Gemini models and avoids deprecated 1.5 models
 const workerText = fs.readFileSync(path.join(root, 'frontend/public/_worker.js'), 'utf8');
 assert.ok(!workerText.includes('gemini-1.5-flash'), '_worker.js must not reference deprecated gemini-1.5-flash');
 assert.ok(workerText.includes('gemini-2.5-flash'), '_worker.js should configure gemini-2.5-flash');
+
+// 4. Verify PaymentProcessingModal uses the 5-second pass checkout flow
+const paymentModalText = fs.readFileSync(
+  path.join(root, 'frontend/src/components/PaymentProcessingModal.jsx'),
+  'utf8',
+);
+assert.ok(paymentModalText.includes('secondsLeft'), 'PaymentProcessingModal must track 5-second countdown state');
+assert.ok(paymentModalText.includes('Payment Done'), 'PaymentProcessingModal must display Payment Done upon completion');
 
 console.log(`Invariants verified: ${ANDHRA_PRADESH_ATLAS.length + TELANGANA_ATLAS.length} districts, ${apSpots + tgSpots} places, 0 forbidden strings.`);

@@ -372,15 +372,12 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 12 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-md p-1.5 rounded-[2rem] bg-white/[0.05] border border-white/10 shadow-2xl text-slate-200"
+          className="relative w-full max-w-md rounded-2xl bg-[#0B0F17] border border-white/10 p-6 sm:p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)] text-slate-200 flex flex-col gap-5 overflow-hidden"
         >
-          {/* INNER CORE */}
-          <div className="w-full rounded-[calc(2rem-0.375rem)] bg-[#090D16] p-6 sm:p-7 flex flex-col gap-5 border border-white/5 relative overflow-hidden">
-            
             {/* Close Button */}
             <button
               onClick={onClose}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/[0.04] hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
               aria-label="Close dialog"
             >
               <X className="w-4 h-4" />
@@ -388,24 +385,22 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
 
             {/* Header */}
             <div className="flex flex-col gap-1.5 pt-1">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 w-fit text-slate-300">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                <span className="text-[11px] font-sans-clean font-medium text-slate-300">
-                  Secure tourist access
-                </span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans-clean">
+              <span className="text-[11px] font-medium text-[#E5C158] flex items-center gap-1.5">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Tourist Access</span>
+              </span>
+              <h3 className="text-xl sm:text-2xl font-semibold text-white tracking-tight font-display">
                 Sign In
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed font-sans-clean">
-                Save entry passes and routes across devices.
+                Save passes and routes across devices.
               </p>
             </div>
 
             {/* Context Intent Banner (e.g. Booking Required Login) */}
             {reason && (
-              <div className="p-3.5 rounded-2xl bg-amber-500/15 border border-amber-400/30 text-amber-200 text-xs font-sans-clean flex items-center gap-2.5 shadow-sm">
-                <Ticket className="w-4 h-4 text-amber-400 shrink-0" />
+              <div className="p-3 rounded-xl bg-white/[0.03] border border-[#E5C158]/30 text-slate-200 text-xs font-sans-clean flex items-center gap-2.5">
+                <Ticket className="w-4 h-4 text-[#E5C158] shrink-0" />
                 <span className="font-medium">{reason}</span>
               </div>
             )}
@@ -419,7 +414,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                   type="button"
                   onClick={handleGoogleSignInClick}
                   disabled={loading}
-                  className="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs flex items-center justify-center gap-3 transition-colors shadow-sm cursor-pointer disabled:opacity-50 font-sans-clean active:scale-[0.98]"
+                  className="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-xs flex items-center justify-center gap-3 transition-colors cursor-pointer disabled:opacity-50 font-sans-clean active:scale-[0.98]"
                 >
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -435,29 +430,29 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
             {/* DIVIDER */}
             <div className="relative my-0.5">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-white/10" />
+                <div className="w-full border-t border-white/[0.08]" />
               </div>
               <div className="relative flex justify-center text-xs font-sans-clean text-slate-500">
-                <span className="bg-[#090D16] px-2.5">or sign in with</span>
+                <span className="bg-[#0B0F17] px-2.5">or</span>
               </div>
             </div>
 
             {/* 3-TAB SELECTOR: OTP vs Password vs Neon Cloud Auth */}
-            <div className={`grid ${neonAuthClient ? 'grid-cols-3' : 'grid-cols-2'} p-1 rounded-xl bg-white/[0.03] border border-white/10 font-sans-clean text-xs gap-1`}>
+            <div className={`grid ${neonAuthClient ? 'grid-cols-3' : 'grid-cols-2'} p-1 rounded-xl bg-[#080A0F] border border-white/[0.08] font-sans-clean text-xs gap-1`}>
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab('otp');
                   setError(null);
                 }}
-                className={`py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                className={`py-2 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   activeTab === 'otp'
-                    ? 'bg-white/10 text-white shadow-sm border border-white/10'
+                    ? 'bg-white/[0.08] text-white border border-white/10'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <KeyRound className="w-3.5 h-3.5 text-amber-400" />
-                <span>OTP Code</span>
+                <KeyRound className="w-3.5 h-3.5 text-[#E5C158]" />
+                <span>OTP</span>
               </button>
 
               <button
@@ -466,13 +461,13 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                   setActiveTab('password');
                   setError(null);
                 }}
-                className={`py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                className={`py-2 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                   activeTab === 'password'
-                    ? 'bg-white/10 text-white shadow-sm border border-white/10'
+                    ? 'bg-white/[0.08] text-white border border-white/10'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <Lock className="w-3.5 h-3.5 text-amber-400" />
+                <Lock className="w-3.5 h-3.5 text-[#E5C158]" />
                 <span>Password</span>
               </button>
 
@@ -483,14 +478,14 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                     setActiveTab('neon');
                     setError(null);
                   }}
-                  className={`py-2 rounded-lg font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  className={`py-2 rounded-lg font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                     activeTab === 'neon'
-                      ? 'bg-emerald-500/15 text-emerald-200 shadow-sm border border-emerald-500/30'
+                      ? 'bg-white/[0.08] text-white border border-white/10'
                       : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  <Cloud className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>Neon Auth</span>
+                  <Cloud className="w-3.5 h-3.5 text-[#E5C158]" />
+                  <span>Cloud</span>
                 </button>
               )}
             </div>
@@ -513,7 +508,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
             {activeTab === 'otp' && (
               <div className="flex flex-col gap-4">
                 {/* OTP Sub-Toggle: Email Code vs Mobile SMS */}
-                <div className="flex items-center p-0.5 rounded-lg bg-white/[0.04] border border-white/5 text-[11px] font-sans-clean">
+                <div className="flex items-center p-0.5 rounded-lg bg-[#080A0F] border border-white/[0.06] text-[11px] font-sans-clean">
                   <button
                     type="button"
                     onClick={() => {
@@ -522,12 +517,12 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                     }}
                     className={`flex-1 py-1.5 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                       otpChannel === 'email'
-                        ? 'bg-amber-400/20 text-amber-300 font-semibold border border-amber-400/30'
+                        ? 'bg-[#E5C158]/15 text-[#E5C158] font-medium border border-[#E5C158]/30'
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    <Mail className="w-3 h-3 text-amber-400" />
-                    <span>Email Code</span>
+                    <Mail className="w-3 h-3" />
+                    <span>Email</span>
                   </button>
 
                   <button
@@ -538,11 +533,11 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                     }}
                     className={`flex-1 py-1.5 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                       otpChannel === 'mobile'
-                        ? 'bg-emerald-400/20 text-emerald-300 font-semibold border border-emerald-400/30'
+                        ? 'bg-[#E5C158]/15 text-[#E5C158] font-medium border border-[#E5C158]/30'
                         : 'text-slate-400 hover:text-white'
                     }`}
                   >
-                    <Phone className="w-3 h-3 text-emerald-400" />
+                    <Phone className="w-3 h-3" />
                     <span>Mobile SMS</span>
                   </button>
                 </div>
@@ -553,8 +548,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                     {emailOtpStep === 'input_email' ? (
                       <form onSubmit={handleSendEmailOtp} className="flex flex-col gap-3">
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-xs font-semibold text-slate-300 font-sans-clean">
-                            Your Email Address
+                          <label className="text-xs font-medium text-slate-300 font-sans-clean">
+                            Email Address
                           </label>
                           <div className="relative">
                             <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -564,24 +559,24 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                               value={emailForOtp}
                               onChange={(e) => setEmailForOtp(e.target.value)}
                               placeholder="name@example.com"
-                              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400 transition-colors font-sans-clean"
+                              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] transition-colors font-sans-clean"
                             />
                           </div>
-                          <p className="text-[11px] text-slate-400">
-                            We will send a 6-digit authentication code directly to your email.
+                          <p className="text-[11px] text-slate-500">
+                            We will email a 6-digit code.
                           </p>
                         </div>
 
                         <button
                           type="submit"
                           disabled={loading || !emailForOtp.includes('@')}
-                          className="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-40 cursor-pointer shadow-md font-sans-clean active:scale-[0.98]"
+                          className="w-full py-3 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer font-sans-clean active:scale-[0.98]"
                         >
                           {loading ? (
-                            <span>Sending Code...</span>
+                            <span>Sending...</span>
                           ) : (
                             <>
-                              <span>Send 6-Digit Verification Code</span>
+                              <span>Send Code</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </>
                           )}
@@ -591,13 +586,13 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                       <form onSubmit={handleVerifyEmailOtp} className="flex flex-col gap-4">
                         <div className="flex flex-col gap-1.5">
                           <div className="flex items-center justify-between text-xs font-sans-clean">
-                            <label className="text-slate-300 font-semibold">
-                              Enter 6-Digit Code
+                            <label className="text-slate-300 font-medium">
+                              6-Digit Code
                             </label>
                             <button
                               type="button"
                               onClick={() => setEmailOtpStep('input_email')}
-                              className="text-[11px] text-amber-400 hover:underline cursor-pointer"
+                              className="text-[11px] text-[#E5C158] hover:underline cursor-pointer"
                             >
                               Change {emailForOtp}
                             </button>
@@ -613,19 +608,19 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                               value={enteredEmailOtp}
                               onChange={(e) => setEnteredEmailOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                               placeholder="6-digit code"
-                              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-lg font-mono tracking-widest text-center focus:outline-none focus:border-amber-400 transition-colors"
+                              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-lg font-mono tracking-widest text-center focus:outline-none focus:border-[#E5C158] transition-colors"
                             />
                           </div>
                           <p className="text-[11px] text-slate-400 text-center">
-                            Check your inbox for the code sent to <strong className="text-slate-200">{emailForOtp}</strong>
+                            Sent to <strong className="text-slate-200">{emailForOtp}</strong>
                           </p>
                           {emailDevCode && (
                             <button
                               type="button"
                               onClick={() => setEnteredEmailOtp(emailDevCode)}
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-lg bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[11px] font-mono hover:bg-amber-400/20 transition-colors mx-auto cursor-pointer"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-lg bg-[#E5C158]/10 border border-[#E5C158]/25 text-[#E5C158] text-[11px] font-mono hover:bg-[#E5C158]/20 transition-colors mx-auto cursor-pointer"
                             >
-                              <span>One-Click Code: <strong>{emailDevCode}</strong> (Tap to fill)</span>
+                              <span>Code: <strong>{emailDevCode}</strong> (Tap to fill)</span>
                             </button>
                           )}
                         </div>
@@ -633,22 +628,22 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                         <button
                           type="submit"
                           disabled={loading || enteredEmailOtp.length !== 6}
-                          className="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer shadow-md font-sans-clean active:scale-[0.98]"
+                          className="w-full py-3 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer font-sans-clean active:scale-[0.98]"
                         >
-                          {loading ? <span>Verifying Code...</span> : <span>Verify & Sign In</span>}
+                          {loading ? <span>Verifying...</span> : <span>Verify & Sign In</span>}
                         </button>
 
                         <div className="flex items-center justify-center text-xs text-slate-400 font-sans-clean">
                           {emailResendTimer > 0 ? (
-                            <span>Resend code in <strong className="font-mono text-slate-200">{emailResendTimer}s</strong></span>
+                            <span>Resend in <strong className="font-mono text-slate-200">{emailResendTimer}s</strong></span>
                           ) : (
                             <button
                               type="button"
                               onClick={handleSendEmailOtp}
-                              className="flex items-center gap-1.5 text-amber-400 hover:underline cursor-pointer font-medium"
+                              className="flex items-center gap-1.5 text-[#E5C158] hover:underline cursor-pointer font-medium"
                             >
                               <RotateCcw className="w-3 h-3" />
-                              <span>Resend verification code</span>
+                              <span>Resend code</span>
                             </button>
                           )}
                         </div>
@@ -663,11 +658,11 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                     {phoneOtpStep === 'input_phone' ? (
                       <form onSubmit={handleSendPhoneOtp} className="flex flex-col gap-3">
                         <div className="flex flex-col gap-1.5">
-                          <label className="text-xs font-semibold text-slate-300 font-sans-clean">
-                            Indian Mobile Number
+                          <label className="text-xs font-medium text-slate-300 font-sans-clean">
+                            Mobile Number
                           </label>
                           <div className="flex items-center gap-2">
-                            <div className="px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300 text-xs font-mono">
+                            <div className="px-3 py-2.5 rounded-xl bg-[#080A0F] border border-white/10 text-slate-300 text-xs font-mono">
                               +91
                             </div>
                             <input
@@ -677,7 +672,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                               value={phoneNumber}
                               onChange={(e) => setPhoneNumber(e.target.value.replace(/\D/g, '').slice(0, 10))}
                               placeholder="9876543210"
-                              className="flex-1 px-3 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs font-mono focus:outline-none focus:border-emerald-400 transition-colors"
+                              className="flex-1 px-3 py-2.5 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs font-mono focus:outline-none focus:border-[#E5C158] transition-colors"
                             />
                           </div>
                         </div>
@@ -685,13 +680,13 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                         <button
                           type="submit"
                           disabled={loading || phoneNumber.length !== 10}
-                          className="w-full py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all disabled:opacity-40 cursor-pointer shadow-md font-sans-clean active:scale-[0.98]"
+                          className="w-full py-3 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer font-sans-clean active:scale-[0.98]"
                         >
                           {loading ? (
-                            <span>Sending SMS...</span>
+                            <span>Sending...</span>
                           ) : (
                             <>
-                              <span>Send Mobile OTP</span>
+                              <span>Send OTP</span>
                               <ArrowRight className="w-3.5 h-3.5" />
                             </>
                           )}
@@ -701,13 +696,13 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                       <form onSubmit={handleVerifyPhoneOtp} className="flex flex-col gap-4">
                         <div className="flex flex-col gap-1.5">
                           <div className="flex items-center justify-between text-xs font-sans-clean">
-                            <label className="text-slate-300 font-semibold">
-                              Enter Verification Code (4 or 6 digits)
+                            <label className="text-slate-300 font-medium">
+                              Verification Code
                             </label>
                             <button
                               type="button"
                               onClick={() => setPhoneOtpStep('input_phone')}
-                              className="text-[11px] text-emerald-400 hover:underline cursor-pointer"
+                              className="text-[11px] text-[#E5C158] hover:underline cursor-pointer"
                             >
                               Change +91 {phoneNumber}
                             </button>
@@ -723,7 +718,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                               value={enteredPhoneOtp}
                               onChange={(e) => setEnteredPhoneOtp(e.target.value.replace(/\D/g, '').slice(0, 6))}
                               placeholder="4 or 6-digit code"
-                              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-lg font-mono tracking-widest text-center focus:outline-none focus:border-emerald-400 transition-colors"
+                              className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-lg font-mono tracking-widest text-center focus:outline-none focus:border-[#E5C158] transition-colors"
                             />
                           </div>
 
@@ -734,9 +729,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                             <button
                               type="button"
                               onClick={() => setEnteredPhoneOtp(phoneDevCode)}
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-400/10 border border-emerald-400/20 text-emerald-300 text-[11px] font-mono hover:bg-emerald-400/20 transition-colors mx-auto cursor-pointer"
+                              className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-lg bg-[#E5C158]/10 border border-[#E5C158]/25 text-[#E5C158] text-[11px] font-mono hover:bg-[#E5C158]/20 transition-colors mx-auto cursor-pointer"
                             >
-                              <span>One-Click Code: <strong>{phoneDevCode}</strong> (Tap to fill)</span>
+                              <span>Code: <strong>{phoneDevCode}</strong> (Tap to fill)</span>
                             </button>
                           )}
                         </div>
@@ -744,22 +739,22 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                         <button
                           type="submit"
                           disabled={loading || enteredPhoneOtp.length < 4}
-                          className="w-full py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer shadow-md font-sans-clean active:scale-[0.98]"
+                          className="w-full py-3 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-40 cursor-pointer font-sans-clean active:scale-[0.98]"
                         >
-                          {loading ? <span>Verifying OTP...</span> : <span>Verify & Enter Gateway</span>}
+                          {loading ? <span>Verifying...</span> : <span>Verify & Sign In</span>}
                         </button>
 
                         <div className="flex items-center justify-center text-xs text-slate-400 font-sans-clean">
                           {phoneResendTimer > 0 ? (
-                            <span>Resend OTP in <strong className="font-mono text-slate-200">{phoneResendTimer}s</strong></span>
+                            <span>Resend in <strong className="font-mono text-slate-200">{phoneResendTimer}s</strong></span>
                           ) : (
                             <button
                               type="button"
                               onClick={handleSendPhoneOtp}
-                              className="flex items-center gap-1.5 text-emerald-400 hover:underline cursor-pointer font-medium"
+                              className="flex items-center gap-1.5 text-[#E5C158] hover:underline cursor-pointer font-medium"
                             >
                               <RotateCcw className="w-3 h-3" />
-                              <span>Resend verification code</span>
+                              <span>Resend code</span>
                             </button>
                           )}
                         </div>
@@ -785,8 +780,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                         required
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Your full name"
-                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400 font-sans-clean"
+                        placeholder="Your name"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] font-sans-clean"
                       />
                     </div>
                   </div>
@@ -794,7 +789,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
 
                 <div className="flex flex-col gap-1">
                   <label className="text-xs font-medium text-slate-300 font-sans-clean">
-                    Email Address
+                    Email
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -804,7 +799,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@example.com"
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400 font-sans-clean"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] font-sans-clean"
                     />
                   </div>
                 </div>
@@ -821,7 +816,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400 font-sans-clean"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] font-sans-clean"
                     />
                   </div>
                 </div>
@@ -829,9 +824,9 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-md font-sans-clean active:scale-[0.98] mt-1"
+                  className="w-full py-2.5 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer font-sans-clean active:scale-[0.98] mt-1"
                 >
-                  {loading ? <span>Authenticating...</span> : <span>{isRegister ? 'Create Account' : 'Sign In with Password'}</span>}
+                  {loading ? <span>Signing in...</span> : <span>{isRegister ? 'Create Account' : 'Sign In'}</span>}
                 </button>
 
                 <div className="text-center text-xs text-slate-400 font-sans-clean">
@@ -840,19 +835,19 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                       <button
                         type="button"
                         onClick={() => setIsRegister(false)}
-                        className="text-amber-400 hover:underline font-semibold cursor-pointer"
+                        className="text-[#E5C158] hover:underline font-medium cursor-pointer"
                       >
                         Sign in
                       </button>
                     </span>
                   ) : (
-                    <span>New explorer?{' '}
+                    <span>No account?{' '}
                       <button
                         type="button"
                         onClick={() => setIsRegister(true)}
-                        className="text-amber-400 hover:underline font-semibold cursor-pointer"
+                        className="text-[#E5C158] hover:underline font-medium cursor-pointer"
                       >
-                        Create an account
+                        Create one
                       </button>
                     </span>
                   )}
@@ -875,8 +870,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                         required
                         value={neonName}
                         onChange={(e) => setNeonName(e.target.value)}
-                        placeholder="Traveler Name"
-                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-400 font-sans-clean"
+                        placeholder="Your name"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] font-sans-clean"
                       />
                     </div>
                   </div>
@@ -884,7 +879,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
 
                 <div className="flex flex-col gap-1">
                   <label className="text-xs font-medium text-slate-300 font-sans-clean">
-                    Email Address
+                    Email
                   </label>
                   <div className="relative">
                     <Mail className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -893,8 +888,8 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                       required
                       value={neonEmail}
                       onChange={(e) => setNeonEmail(e.target.value)}
-                      placeholder="explorer@example.com"
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-400 font-sans-clean"
+                      placeholder="name@example.com"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] font-sans-clean"
                     />
                   </div>
                 </div>
@@ -912,7 +907,7 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                       value={neonPassword}
                       onChange={(e) => setNeonPassword(e.target.value)}
                       placeholder="At least 8 characters"
-                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-emerald-400 font-sans-clean"
+                      className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158] font-sans-clean"
                     />
                   </div>
                 </div>
@@ -920,31 +915,31 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer shadow-md font-sans-clean active:scale-[0.98] mt-1"
+                  className="w-full py-2.5 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer font-sans-clean active:scale-[0.98] mt-1"
                 >
                   <Cloud className="w-3.5 h-3.5" />
-                  <span>{loading ? 'Connecting to Neon Auth...' : neonIsRegister ? 'Create Neon Cloud Account' : 'Sign In with Neon Auth'}</span>
+                  <span>{loading ? 'Connecting...' : neonIsRegister ? 'Create Cloud Account' : 'Sign In'}</span>
                 </button>
 
                 <div className="text-center text-xs text-slate-400 font-sans-clean">
                   {neonIsRegister ? (
-                    <span>Already registered on Neon Auth?{' '}
+                    <span>Already registered?{' '}
                       <button
                         type="button"
                         onClick={() => setNeonIsRegister(false)}
-                        className="text-emerald-400 hover:underline font-semibold cursor-pointer"
+                        className="text-[#E5C158] hover:underline font-medium cursor-pointer"
                       >
                         Sign in
                       </button>
                     </span>
                   ) : (
-                    <span>New to Neon Auth?{' '}
+                    <span>No account?{' '}
                       <button
                         type="button"
                         onClick={() => setNeonIsRegister(true)}
-                        className="text-emerald-400 hover:underline font-semibold cursor-pointer"
+                        className="text-[#E5C158] hover:underline font-medium cursor-pointer"
                       >
-                        Create Neon account
+                        Create one
                       </button>
                     </span>
                   )}
@@ -953,19 +948,17 @@ export default function AuthModal({ isOpen, onClose, onAuthSuccess, reason = nul
             )}
 
             {/* ── FOOTER: INSTANT GUEST PASS ─────────────────────────────────── */}
-            <div className="pt-2 border-t border-white/5 flex items-center justify-between text-xs text-slate-400 font-sans-clean">
-              <span className="text-[11px] text-slate-500">Need instant access?</span>
+            <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs text-slate-400 font-sans-clean">
+              <span className="text-[11px] text-slate-500">Quick access</span>
               <button
                 type="button"
                 onClick={handleGuestSignIn}
-                className="text-amber-400 hover:text-amber-300 font-semibold flex items-center gap-1.5 cursor-pointer text-xs"
+                className="text-[#E5C158] hover:underline font-medium flex items-center gap-1.5 cursor-pointer text-xs"
               >
                 <Sparkles className="w-3.5 h-3.5" />
-                <span>Instant Explorer Guest Pass</span>
+                <span>Continue as Guest</span>
               </button>
             </div>
-
-          </div>
         </motion.div>
       </div>
     </AnimatePresence>

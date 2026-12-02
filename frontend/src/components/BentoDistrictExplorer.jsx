@@ -2,14 +2,12 @@ import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Search, 
-  MapPin, 
   ChevronRight, 
   Plus, 
   Check, 
   X, 
   ExternalLink, 
-  Utensils, 
-  AlertTriangle, 
+  Utensils,
   Navigation, 
   Landmark, 
   Trees, 
@@ -23,7 +21,6 @@ import {
   Award,
   Mountain,
   Waves,
-  ShieldCheck,
   LayoutGrid,
   Map as MapIcon,
   ArrowRight
@@ -541,10 +538,10 @@ export default function BentoDistrictExplorer({
               aria-label="Search district, spot, or temple"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search places, temples, food, or districts..."
+              placeholder="Search districts or places..."
               autoComplete="off"
               spellCheck={false}
-              className="w-full h-11 pl-11 pr-4 rounded-full bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400/50 transition-colors"
+              className="w-full h-11 pl-11 pr-4 rounded-xl bg-[#0E121A] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158]/50 transition-colors"
             />
             {searchQuery && (
               <button
@@ -571,10 +568,10 @@ export default function BentoDistrictExplorer({
                   onClick={() => handleStateChange(s.id)}
                   aria-pressed={isSelected}
                   role="tab"
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-colors duration-200 font-sans-clean cursor-pointer ${
+                  className={`px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors duration-200 font-sans-clean cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-400 text-slate-950 font-bold'
-                      : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:border-white/20 hover:text-white'
+                      ? 'bg-[#E5C158] text-[#080A0F] font-semibold'
+                      : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:border-white/20 hover:text-white font-medium'
                   }`}
                 >
                   {s.label}
@@ -589,23 +586,22 @@ export default function BentoDistrictExplorer({
               onClick={handleToggleNearMe}
               disabled={isLocating}
               aria-pressed={sortByDistance}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all duration-200 font-sans-clean flex items-center gap-1.5 cursor-pointer shrink-0 ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors duration-200 font-sans-clean flex items-center gap-1.5 cursor-pointer shrink-0 ${
                 sortByDistance
-                  ? 'bg-emerald-400 text-slate-950 font-bold shadow-md'
-                  : 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20'
+                  ? 'bg-[#E5C158] text-[#080A0F] font-semibold'
+                  : 'bg-white/[0.04] text-slate-300 border border-white/10 hover:border-white/20 hover:text-white'
               }`}
-              title="Sort 59 districts by distance to your current location"
+              title="Sort 59 districts by distance"
             >
               <Navigation className={`w-3.5 h-3.5 ${isLocating ? 'animate-spin' : ''}`} />
-              <span>{isLocating ? 'Detecting GPS...' : (sortByDistance ? 'Nearest to Me (Active)' : 'Sights Near Me')}</span>
+              <span>{isLocating ? 'Locating...' : (sortByDistance ? 'Nearest Active' : 'Near Me')}</span>
             </button>
           </div>
 
-          {/* GPS Proximity Status Banner */}
           {locationMessage && (
-            <div className="flex items-center justify-between p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-200 font-sans-clean">
+            <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/10 text-xs text-slate-300 font-sans-clean">
               <div className="flex items-center gap-2">
-                <Navigation className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                <Navigation className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
                 <span>{locationMessage}</span>
               </div>
               {sortByDistance && (
@@ -615,9 +611,9 @@ export default function BentoDistrictExplorer({
                     setSortByDistance(false);
                     setLocationMessage(null);
                   }}
-                  className="text-[11px] text-emerald-300 hover:text-white underline cursor-pointer"
+                  className="text-[11px] text-[#E5C158] hover:underline cursor-pointer"
                 >
-                  Clear GPS Sort
+                  Clear
                 </button>
               )}
             </div>
@@ -637,8 +633,8 @@ export default function BentoDistrictExplorer({
                     role="tab"
                     className={`px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-colors duration-150 font-sans-clean cursor-pointer ${
                       isSelected
-                        ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
-                        : 'bg-white/[0.02] text-slate-400 border border-white/5 hover:border-white/15 hover:text-slate-200'
+                        ? 'bg-[#E5C158]/12 text-[#E5C158] border border-[#E5C158]/35'
+                        : 'bg-white/[0.02] text-slate-400 border border-white/[0.06] hover:border-white/15 hover:text-slate-200'
                     }`}
                   >
                     {zone.label}
@@ -660,17 +656,17 @@ export default function BentoDistrictExplorer({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveTheme(theme.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer ${
                     isSelected
-                      ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30 shadow-sm'
-                      : 'bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] border border-white/5'
+                      ? 'bg-[#E5C158]/12 text-[#E5C158] border border-[#E5C158]/35'
+                      : 'bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.06]'
                   }`}
                 >
                   <ThemeIcon className="w-3.5 h-3.5" />
                   <span>{theme.label}</span>
                   {theme.count !== undefined && (
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
-                      isSelected ? 'bg-amber-400/20 text-amber-200' : 'bg-white/5 text-slate-400'
+                    <span className={`text-[10px] font-mono ${
+                      isSelected ? 'text-[#E5C158]' : 'text-slate-500'
                     }`}>
                       {theme.count}
                     </span>
@@ -685,46 +681,45 @@ export default function BentoDistrictExplorer({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400 font-sans-clean">
           <div className="flex items-center gap-2">
             <span>
-              Showing <strong className="text-white font-mono">{filteredDistricts.length}</strong> of 59 Districts
+              <strong className="text-white font-mono">{filteredDistricts.length}</strong> of 59 districts
             </span>
-            <span className="hidden sm:inline text-slate-500">• Click any district to view attractions & fees</span>
           </div>
 
-          <div className="flex items-center p-0.5 rounded-xl bg-white/[0.04] border border-white/10 text-[11px] self-start sm:self-auto">
+          <div className="flex items-center p-0.5 rounded-xl bg-[#0E121A] border border-white/10 text-[11px] self-start sm:self-auto">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               className={`px-3 py-1 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${
-                viewMode === 'grid' ? 'bg-amber-400 text-slate-950 font-bold shadow-sm' : 'text-slate-400 hover:text-white'
+                viewMode === 'grid' ? 'bg-[#E5C158] text-[#080A0F] font-semibold' : 'text-slate-400 hover:text-white'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span>Bento Grid</span>
+              <span>Grid</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('map')}
               className={`px-3 py-1 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer ${
-                viewMode === 'map' ? 'bg-amber-400 text-slate-950 font-bold shadow-sm' : 'text-slate-400 hover:text-white'
+                viewMode === 'map' ? 'bg-[#E5C158] text-[#080A0F] font-semibold' : 'text-slate-400 hover:text-white'
               }`}
             >
               <MapIcon className="w-3.5 h-3.5" />
-              <span>Interactive Map</span>
+              <span>Map</span>
             </button>
           </div>
         </div>
 
         {/* Zero Results Diagnostic Recovery */}
         {filteredDistricts.length === 0 ? (
-          <div className="w-full py-16 px-6 rounded-3xl bg-white/[0.02] border border-white/10 flex flex-col items-center text-center gap-4 my-6">
-            <div className="w-14 h-14 rounded-full bg-amber-500/10 border border-amber-400/20 flex items-center justify-center text-amber-400">
-              <Compass className="w-7 h-7" />
+          <div className="w-full py-16 px-6 rounded-2xl bg-[#0E121A] border border-white/[0.08] flex flex-col items-center text-center gap-3 my-6">
+            <div className="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158]">
+              <Compass className="w-6 h-6" />
             </div>
-            <h3 className="text-xl font-bold text-white font-sans-clean">
-              No Districts Match Your Active Filters
+            <h3 className="text-lg font-semibold text-white font-display">
+              No Districts Match
             </h3>
             <p className="text-xs text-slate-400 max-w-md leading-relaxed font-sans-clean">
-              We couldn't find any destinations matching your current combination. Try searching for popular hubs like Araku, Charminar, or Srisailam, or clear your filters.
+              Clear active filters or search for Araku, Charminar, or Srisailam.
             </p>
             <button
               type="button"
@@ -880,32 +875,32 @@ export default function BentoDistrictExplorer({
 
               {/* Floating Hover District Preview Card */}
               {hoveredMapDistrict && (
-                <div className="absolute bottom-4 right-4 max-w-xs p-4 rounded-2xl bg-black/90 backdrop-blur-xl border border-white/20 shadow-2xl text-left pointer-events-none">
+                <div className="absolute bottom-4 right-4 max-w-xs p-4 rounded-2xl bg-[#0B0F17]/95 backdrop-blur-xl border border-white/15 shadow-2xl text-left pointer-events-none">
                   <div className="flex items-center justify-between gap-2 mb-1.5">
-                    <span className="text-[10px] font-mono font-bold text-amber-300">
-                      {hoveredMapDistrict.state === 'Andhra Pradesh' ? 'AP' : 'TG'} • HQ: {hoveredMapDistrict.hq}
+                    <span className="text-[10px] font-mono font-semibold text-[#E5C158]">
+                      {hoveredMapDistrict.state === 'Andhra Pradesh' ? 'AP' : 'TG'} · HQ: {hoveredMapDistrict.hq}
                     </span>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-white">
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/[0.06] text-slate-300">
                       {hoveredMapDistrict.spots.length} Sights
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-white font-sans-clean">
+                  <h4 className="text-sm font-semibold text-white font-display">
                     {hoveredMapDistrict.name.replace(' District', '')}
                   </h4>
-                  <p className="text-xs text-amber-300/90 font-medium mt-1 truncate">
-                    ⭐ {hoveredMapDistrict.spots[0]?.name || 'Flagship Sight'}
+                  <p className="text-xs text-[#E5C158] font-medium mt-1 truncate">
+                    {hoveredMapDistrict.spots[0]?.name || 'Top Sight'}
                   </p>
                   <p className="text-[11px] text-slate-400 mt-1 line-clamp-2">
-                    {hoveredMapDistrict.spots[0]?.description || 'Historic monuments, scenic views, and cultural landmarks.'}
+                    {hoveredMapDistrict.spots[0]?.description || 'Historic monuments and local landmarks.'}
                   </p>
                   {hoveredMapDistrict.spots[0]?.culinarySpecialty && (
-                    <p className="text-[10px] text-amber-200/90 font-sans-clean mt-1.5 truncate flex items-center gap-1">
-                      <Utensils className="w-3 h-3 text-amber-400 flex-shrink-0" />
+                    <p className="text-[10px] text-slate-300 font-sans-clean mt-1.5 truncate flex items-center gap-1">
+                      <Utensils className="w-3 h-3 text-[#E5C158] flex-shrink-0" />
                       <span className="truncate">{hoveredMapDistrict.spots[0].culinarySpecialty}</span>
                     </p>
                   )}
-                  <div className="mt-2 text-[10px] text-emerald-400 font-mono">
-                    Tap district to view all sights & travel guide →
+                  <div className="mt-2 text-[10px] text-[#E5C158] font-mono">
+                    Open district guide →
                   </div>
                 </div>
               )}
@@ -939,199 +934,77 @@ export default function BentoDistrictExplorer({
                 <div
                   key={district.name}
                   onClick={() => setActiveDistrictModal(district)}
-                  className={`doppelrand group cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 ${isFlagship ? 'md:col-span-2 lg:col-span-2' : ''}`}
+                  className={`group rounded-2xl bg-[#0E121A] border border-white/8 hover:border-[#E5C158]/35 overflow-hidden flex flex-col justify-between cursor-pointer transition-colors duration-200 ${isFlagship ? 'md:col-span-2 lg:col-span-2' : ''}`}
                 >
-                  <div className="doppelrand-inner overflow-hidden flex flex-col h-full justify-between">
-                    
-                    {/* Visual Banner Header */}
-                    <div className={`relative ${isFlagship ? 'h-56' : 'h-48'} w-full overflow-hidden bg-slate-900`}>
-                      <img
-                        src={photoUrl || fallbackBanner}
-                        alt={activeSpot.name || district.name}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = fallbackBanner;
-                        }}
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F17] via-[#0B0F17]/40 to-transparent" />
+                  {/* Pure Monument Photo (zero floating badge spam) */}
+                  <div className={`relative ${isFlagship ? 'h-56' : 'h-48'} w-full overflow-hidden bg-[#080A0F]`}>
+                    <img
+                      src={photoUrl || fallbackBanner}
+                      alt={activeSpot.name || district.name}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = fallbackBanner;
+                      }}
+                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E121A] via-transparent to-transparent" />
+                  </div>
 
-                      {/* State & Spot Count Badge */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                        <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] font-bold text-amber-300 font-mono">
-                          {district.state === 'Andhra Pradesh' ? 'AP' : 'TG'} • HQ: {district.hq}
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                          {district.distanceFromUser != null && (
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-500/25 backdrop-blur-md border border-emerald-400/40 text-[10px] font-bold text-emerald-300 font-mono flex items-center gap-1 shadow-sm">
-                              <Navigation className="w-2.5 h-2.5 text-emerald-300" />
-                              <span>~{district.distanceFromUser} km</span>
-                            </span>
-                          )}
-                          {isFlagship && (
-                            <span className="px-2.5 py-1 rounded-full bg-amber-500/20 backdrop-blur-md border border-amber-400/30 text-[10px] font-bold text-amber-300 font-mono">
-                              Flagship Hub
-                            </span>
-                          )}
-                          <span className="px-2.5 py-1 rounded-full bg-white/[0.08] backdrop-blur-md border border-white/10 text-[10px] font-bold text-white font-mono">
-                            {district.spots.length} Sights
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Landmark Name on Banner */}
-                      <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-2">
-                        <div className="min-w-0">
-                          <span className="text-[10px] text-amber-300 font-sans-clean font-semibold block">
-                            {searchMatchedSpots.length > 0 ? 'Search Matched Sight' : 'Key Attraction'}
-                          </span>
-                          <h4 className="text-base font-bold text-white truncate drop-shadow-md">
-                            {activeSpot.name || 'Famous Attraction'}
-                          </h4>
-                        </div>
-                        {activeSpot.individualPrice !== undefined && (
-                          <span className="px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-semibold text-emerald-400 font-mono flex-shrink-0">
-                            {activeSpot.individualPrice === 0 ? 'Free Entry' : `₹${activeSpot.individualPrice}`}
-                          </span>
+                  {/* Clean Card Body */}
+                  <div className="p-5 sm:p-6 flex flex-col gap-3 flex-1 justify-between">
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400 font-mono">
+                        <span>{district.state === 'Andhra Pradesh' ? 'Andhra Pradesh' : 'Telangana'} · {district.spots.length} sites</span>
+                        {district.distanceFromUser != null && (
+                          <span className="text-[#E5C158]">~{district.distanceFromUser} km</span>
                         )}
                       </div>
+                      <h3 className="text-lg font-semibold text-white group-hover:text-[#E5C158] transition-colors">
+                        {district.name.replace(' District', '')}
+                      </h3>
+                      <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed">
+                        {activeSpot.name ? `${activeSpot.name} — ` : ''}{activeSpot.description || 'Temples, waterfalls, hills, and historic landmarks.'}
+                      </p>
                     </div>
 
-                    {/* Body Content */}
-                    <div className="p-5 flex flex-col gap-3.5 flex-1 justify-between">
-                      <div>
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <h3 className="text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
-                              {district.name.replace(' District', '')}
-                            </h3>
-                            {BIFURCATED_DISTRICT_NOTES[district.name.toLowerCase().replace(' district', '').trim()] && (
-                              <span className="text-[10px] text-amber-300/80 font-medium block mt-0.5">
-                                {BIFURCATED_DISTRICT_NOTES[district.name.toLowerCase().replace(' district', '').trim()]}
-                              </span>
-                            )}
-                          </div>
-                          <div className="flex items-center gap-1.5 flex-shrink-0">
-                            {/* Wishlist Heart Button */}
-                            <button
-                              type="button"
-                              onClick={(e) => toggleFavorite(activeSpot.name, e)}
-                              className={`p-1.5 rounded-full border transition-colors cursor-pointer flex-shrink-0 ${
-                                isFirstFavorited
-                                  ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
-                                  : 'bg-white/[0.05] text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 border-white/10'
-                              }`}
-                              title={isFirstFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
-                              aria-label={isFirstFavorited ? 'Remove from wishlist' : 'Save to wishlist'}
-                            >
-                              <Heart className={`w-3.5 h-3.5 ${isFirstFavorited ? 'fill-rose-400 text-rose-400' : ''}`} />
-                            </button>
-                            {/* 1-Click Quick Add Top Spot Button */}
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                onSelectPlaceForTrip(activeSpot, district.name);
-                              }}
-                              className={`px-2.5 py-1 rounded-full text-[10px] font-bold flex items-center gap-1 transition-colors flex-shrink-0 font-sans-clean cursor-pointer ${
-                                isFirstSelected
-                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                                  : 'bg-white/[0.05] text-slate-300 hover:bg-amber-400 hover:text-slate-950 border border-white/10'
-                              }`}
-                              title={isFirstSelected ? 'Already in tour plan' : `Add ${activeSpot.name} to plan`}
-                            >
-                              {isFirstSelected ? <Check className="w-3 h-3 text-emerald-400" /> : <Plus className="w-3 h-3" />}
-                              <span>{isFirstSelected ? 'In Plan' : 'Quick Add'}</span>
-                            </button>
-                          </div>
-                        </div>
-                        <p className="text-xs text-slate-400 line-clamp-2 mt-1 leading-relaxed">
-                          {activeSpot.description || 'Famous temples, waterfalls, hill views, and historic monuments.'}
-                        </p>
+                    {/* Quiet Single Action Row */}
+                    <div className="pt-3 border-t border-white/8 flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={(e) => toggleFavorite(activeSpot.name, e)}
+                          className={`p-1.5 rounded-full border transition-colors cursor-pointer ${
+                            isFirstFavorited
+                              ? 'bg-rose-500/15 text-rose-400 border-rose-500/30'
+                              : 'bg-white/[0.04] text-slate-400 hover:text-white border-white/10'
+                          }`}
+                          aria-label={isFirstFavorited ? 'Remove saved spot' : 'Save spot'}
+                        >
+                          <Heart className={`w-3.5 h-3.5 ${isFirstFavorited ? 'fill-rose-400 text-rose-400' : ''}`} />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onSelectPlaceForTrip(activeSpot, district.name);
+                          }}
+                          className={`px-3 py-1 rounded-full text-[11px] font-medium flex items-center gap-1 transition-colors cursor-pointer ${
+                            isFirstSelected
+                              ? 'bg-[#E5C158] text-[#080A0F] font-semibold'
+                              : 'bg-white/[0.05] text-slate-300 hover:bg-white/[0.1] border border-white/10'
+                          }`}
+                        >
+                          {isFirstSelected ? <Check className="w-3 h-3" /> : <Plus className="w-3 h-3" />}
+                          <span>{isFirstSelected ? 'Added' : 'Add Top Stop'}</span>
+                        </button>
                       </div>
 
-                      {/* Authentic Culinary Specialty Highlight */}
-                      {activeSpot.culinarySpecialty && (
-                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-500/[0.06] border border-amber-500/15 text-[11px] text-amber-200/90 font-sans-clean">
-                          <Utensils className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                          <span className="truncate">
-                            <strong className="text-amber-300 font-semibold">Specialty:</strong> {activeSpot.culinarySpecialty}
-                          </span>
-                        </div>
-                      )}
-
-                      {/* Prominent Sights Preview: Matched spots on search, or top sights on default view */}
-                      <div className="flex flex-col gap-1.5 p-2 rounded-xl bg-white/[0.02] border border-white/5 text-xs">
-                        <span className="text-[10px] text-amber-300 font-semibold uppercase tracking-wider flex items-center justify-between">
-                          <span>{searchQuery && searchMatchedSpots.length > 0 ? `Matched Sights (${searchMatchedSpots.length}):` : 'Top Attractions:'}</span>
-                          {searchQuery && searchMatchedSpots.length > 0 ? (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveDistrictModal(district);
-                              }}
-                              className="text-[10px] text-amber-400 hover:text-amber-300 font-mono underline cursor-pointer"
-                            >
-                              Explore all {district.spots.length}
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveDistrictModal(district);
-                              }}
-                              className="text-[10px] text-slate-400 hover:text-white font-mono cursor-pointer"
-                            >
-                              +{district.spots.length - 3} more
-                            </button>
-                          )}
-                        </span>
-                        <div className="flex flex-col gap-1">
-                          {(searchQuery && searchMatchedSpots.length > 0 ? searchMatchedSpots : orderedSpots.slice(0, 3)).map((s) => {
-                            const isSelected = isPlaceSelected(s.name);
-                            return (
-                              <div
-                                key={s.name}
-                                className="flex items-center justify-between gap-1 p-1 rounded-lg hover:bg-white/5 transition-colors text-xs font-sans-clean"
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                <span className="text-slate-300 truncate max-w-[180px]">{s.name}</span>
-                                <div className="flex items-center gap-1.5 flex-shrink-0">
-                                  <button
-                                    type="button"
-                                    onClick={() => onSelectPlaceForTrip(s, district.name)}
-                                    className={`px-2 py-0.5 rounded text-[10px] font-medium transition-colors cursor-pointer ${
-                                      isSelected
-                                        ? 'bg-emerald-500/20 text-emerald-300'
-                                        : 'bg-white/5 hover:bg-white/10 text-slate-300'
-                                    }`}
-                                  >
-                                    {isSelected ? '✓ Added' : '+ Add'}
-                                  </button>
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
+                      <div className="flex items-center gap-1 text-[#E5C158] text-xs font-medium group-hover:translate-x-0.5 transition-transform">
+                        <span>View</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
                       </div>
-
-                      {/* Highlights Row */}
-                      <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
-                        <div className="flex items-center gap-1.5 truncate max-w-[160px]">
-                          <MapPin className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                          <span className="truncate">{activeSpot.mandal || district.hq}</span>
-                        </div>
-                        <div className="flex items-center gap-1 text-amber-400 font-semibold group-hover:translate-x-1 transition-transform">
-                          <span>Explore All {district.spots.length} Places</span>
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </div>
-                      </div>
-
                     </div>
-
                   </div>
                 </div>
               );
@@ -1139,28 +1012,25 @@ export default function BentoDistrictExplorer({
 
             {/* Pagination Controls / Featured Switcher */}
             {isFeaturedOnly ? (
-              <div className="col-span-full flex flex-col items-center justify-center py-6 gap-3">
+              <div className="col-span-full flex flex-col items-center justify-center py-6 gap-2.5">
                 <button
                   type="button"
                   onClick={onViewAllDistricts}
-                  className="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-2 transition-all shadow-lg cursor-pointer active:scale-95 font-sans-clean"
+                  className="px-6 py-3 rounded-full bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center gap-2 transition-colors cursor-pointer active:scale-95 font-sans-clean"
                 >
-                  <span>Explore All 59 Districts & Map</span>
-                  <ChevronRight className="w-4 h-4 text-slate-950" />
+                  <span>Explore All 59 Districts</span>
+                  <ChevronRight className="w-4 h-4 text-[#080A0F]" />
                 </button>
-                <span className="text-[11px] text-slate-400 font-sans-clean">
-                  Top sights, transparent entry fees & authentic food guides across AP & TG
-                </span>
               </div>
             ) : displayLimit < filteredDistricts.length ? (
               <div className="col-span-full flex justify-center py-6">
                 <button
                   type="button"
                   onClick={() => setDisplayLimit((prev) => prev + 12)}
-                  className="px-6 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-bold text-xs flex items-center gap-2 transition-all cursor-pointer font-sans-clean active:scale-95"
+                  className="px-6 py-2.5 rounded-full bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-white font-medium text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean active:scale-95"
                 >
-                  <span>Load More Districts (Showing {Math.min(displayLimit, filteredDistricts.length)} of {filteredDistricts.length})</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Load More ({Math.min(displayLimit, filteredDistricts.length)} of {filteredDistricts.length})</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-[#E5C158]" />
                 </button>
               </div>
             ) : null}
@@ -1182,22 +1052,22 @@ export default function BentoDistrictExplorer({
               exit={{ opacity: 0, scale: 0.96, y: 30 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[92vh] md:max-h-[88vh] bg-[#0B0F17] border border-white/10 rounded-t-[2rem] md:rounded-[2rem] shadow-2xl flex flex-col overflow-hidden"
+              className="relative w-full max-w-4xl max-h-[92vh] md:max-h-[88vh] bg-[#0B0F17] border border-white/10 rounded-t-2xl md:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
             >
               {/* Mobile Swipe Grab Handle */}
               <div className="w-12 h-1.5 rounded-full bg-white/20 mx-auto mt-2.5 mb-1 md:hidden flex-shrink-0" />
               
               {/* Modal Header */}
-              <div className="p-5 md:p-6 border-b border-white/10 flex items-center justify-between bg-white/[0.02] flex-shrink-0">
+              <div className="p-5 md:p-6 border-b border-white/[0.08] flex items-center justify-between bg-white/[0.02] flex-shrink-0">
                 <div className="flex flex-col">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25 font-mono font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-[#E5C158]/10 text-[#E5C158] border border-[#E5C158]/30 font-mono font-medium">
                       {activeDistrictModal.state}
                     </span>
                     <span className="text-xs text-slate-400 font-mono">
-                      HQ: {activeDistrictModal.hq} • {activeDistrictModal.spots.length} Verified Destinations
+                      HQ: {activeDistrictModal.hq} · {activeDistrictModal.spots.length} Places
                       {activeDistrictModal.distanceFromUser != null && (
-                        <span className="text-emerald-400 ml-1.5 font-semibold">• ~{activeDistrictModal.distanceFromUser} km away</span>
+                        <span className="text-[#E5C158] ml-1.5">· ~{activeDistrictModal.distanceFromUser} km</span>
                       )}
                     </span>
                   </div>
@@ -1333,17 +1203,17 @@ export default function BentoDistrictExplorer({
                           <div className="flex flex-col justify-between flex-1 gap-2.5">
                             <div>
                               <div className="flex items-center justify-between gap-2 flex-wrap">
-                                <h4 className="text-base font-bold text-white">
+                                <h4 className="text-base font-semibold text-white font-display">
                                   {spot.name}
                                 </h4>
                                 <div className="flex items-center gap-1.5 flex-wrap">
-                                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/[0.05] text-amber-300 font-mono">
+                                  <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.05] text-[#E5C158] font-mono">
                                     {spot.category || 'Heritage'}
                                   </span>
                                   {spot.physicalDifficulty === 'EASY' && (
-                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-400/20 font-mono flex items-center gap-1">
-                                      <Accessibility className="w-3 h-3" aria-hidden="true" />
-                                      <span>Gentle Walking</span>
+                                    <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.04] text-slate-300 border border-white/10 font-mono flex items-center gap-1">
+                                      <Accessibility className="w-3 h-3 text-[#E5C158]" aria-hidden="true" />
+                                      <span>Gentle walk</span>
                                     </span>
                                   )}
                                 </div>
@@ -1353,85 +1223,48 @@ export default function BentoDistrictExplorer({
                               </p>
                             </div>
 
-                            {/* Ground Reality Badges */}
-                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/5 text-[10px] text-slate-300 font-mono">
+                            {/* Compact Facts */}
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-white/8 text-[11px] text-slate-300 font-mono">
                               <div>
-                                <span className="text-slate-500 block">Timings</span>
-                                <span className="truncate block font-medium">{spot.timings || 'Daytime Access'}</span>
+                                <span className="text-slate-500 block">Hours</span>
+                                <span className="truncate block">{spot.timings || 'Daytime'}</span>
                               </div>
                               <div>
-                                <span className="text-slate-500 block">Gate Ticket Mode</span>
-                                <span className={`block font-semibold truncate ${gateInfo.isFree ? 'text-emerald-400' : 'text-amber-300'}`}>
-                                  {gateInfo.isFree ? 'Free Public Entry' : (gateInfo.type === 'ASI_CENTRAL_GOVT' ? 'ASI Ticket Req.' : 'Counter Ticket')}
+                                <span className="text-slate-500 block">Entry</span>
+                                <span className="block text-[#E5C158] truncate">
+                                  {gateInfo.isFree ? 'Free' : (gateInfo.type === 'ASI_CENTRAL_GOVT' ? 'ASI Ticket' : 'Ticketed')}
                                 </span>
                               </div>
                               <div>
-                                <span className="text-slate-500 block">Elevation</span>
-                                <span>{spot.elevation || 'Normal Ground'}</span>
+                                <span className="text-slate-500 block">Terrain</span>
+                                <span>{spot.elevation || 'Level'}</span>
                               </div>
                               <div>
-                                <span className="text-slate-500 block">Mobile Signal</span>
-                                <span className={cellCoverage?.toLowerCase().includes('0') || cellCoverage?.toLowerCase().includes('dead') ? 'text-rose-400 block truncate font-bold' : 'text-emerald-400 block truncate'}>
-                                  {cellCoverage?.toLowerCase().includes('0') || cellCoverage?.toLowerCase().includes('dead') ? 'Zero Signal Area' : 'Active 4G'}
+                                <span className="text-slate-500 block">Signal</span>
+                                <span className={cellCoverage?.toLowerCase().includes('0') || cellCoverage?.toLowerCase().includes('dead') ? 'text-rose-300 block truncate' : 'text-slate-300 block truncate'}>
+                                  {cellCoverage?.toLowerCase().includes('0') || cellCoverage?.toLowerCase().includes('dead') ? 'Low / None' : '4G'}
                                 </span>
                               </div>
                             </div>
 
-                            {/* Critical Last-Mile Road Trap Alert */}
-                            {lastMileTrap && (
-                              <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25 flex items-start gap-2 text-[11px] text-rose-200 leading-tight">
-                                <AlertTriangle className="w-3.5 h-3.5 text-rose-400 flex-shrink-0 mt-0.5" />
-                                <div>
-                                  <strong className="text-rose-300">{lastMileTrap.title}: </strong>
-                                  <span>{lastMileTrap.description}</span>
-                                </div>
-                              </div>
-                            )}
-
-                            {/* Forest Checkpost Curfew Warning */}
-                            {curfewInfo && (
-                              <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-start gap-2 text-[11px] text-amber-200 leading-tight">
-                                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
-                                <div>
-                                  <strong className="text-amber-300">Forest Checkpost Curfew ({curfewInfo.lockTime}): </strong>
-                                  <span>{curfewInfo.warning}</span>
-                                </div>
-                              </div>
-                            )}
-
-                            {/* Water Seasonality Status */}
-                            {seasonInfo && (
-                              <div className="p-2 rounded-xl bg-sky-500/10 border border-sky-400/20 text-[11px] text-sky-200 leading-tight flex items-center gap-1.5">
-                                <span>💧 <strong>Best Season:</strong> {seasonInfo.bestMonths} • <strong>Summer:</strong> {seasonInfo.summerAlert}</span>
-                              </div>
-                            )}
-
-                            {/* Temple Dress Code Alert */}
-                            {dressCodeInfo && (
-                              <div className="p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-200 leading-tight">
-                                🛕 <strong>{dressCodeInfo.title}:</strong> {dressCodeInfo.dressCode}
-                              </div>
-                            )}
-
-                            {/* Authentic Culinary & Craft Highlights */}
-                            {(authenticFood || authenticCraft) && (
-                              <div className="p-2.5 rounded-xl bg-amber-500/5 border border-amber-500/15 flex items-start gap-2 text-[11px] text-amber-200/90 leading-tight">
-                                <Utensils className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
-                                <div>
-                                  <span className="font-semibold text-amber-300">Authentic Food & GI Purchases: </span>
-                                  <span>{authenticFood || authenticCraft}</span>
-                                </div>
-                              </div>
-                            )}
-
-                            {/* Honest Scam Alert & Traveler Tips */}
-                            {(scamAlert || rulesHazards) && (
-                              <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-start gap-2 text-[11px] text-slate-300 leading-tight">
-                                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
-                                <div>
-                                  <span className="font-semibold text-amber-300">Ground Reality Advisory: </span>
-                                  <span>{scamAlert || rulesHazards}</span>
-                                </div>
+                            {/* Single Concise Notes List */}
+                            {(lastMileTrap || curfewInfo || seasonInfo || dressCodeInfo || authenticFood || authenticCraft || scamAlert || rulesHazards) && (
+                              <div className="text-xs text-slate-400 space-y-1 border-t border-white/5 pt-2">
+                                {(authenticFood || authenticCraft) && (
+                                  <p><strong className="text-slate-200">Local specialty:</strong> {authenticFood || authenticCraft}</p>
+                                )}
+                                {(curfewInfo || lastMileTrap || scamAlert || rulesHazards) && (
+                                  <p className="text-slate-400">
+                                    <strong className="text-[#E5C158]">Note:</strong>{' '}
+                                    {curfewInfo?.warning || lastMileTrap?.description || scamAlert || rulesHazards}
+                                  </p>
+                                )}
+                                {(seasonInfo || dressCodeInfo) && (
+                                  <p className="text-slate-400">
+                                    {dressCodeInfo ? `${dressCodeInfo.dressCode} ` : ''}
+                                    {seasonInfo ? `Best months: ${seasonInfo.bestMonths}.` : ''}
+                                  </p>
+                                )}
                               </div>
                             )}
 
@@ -1468,21 +1301,21 @@ export default function BentoDistrictExplorer({
                                 <button
                                   type="button"
                                   onClick={() => onSelectPlaceForTrip(spot, activeDistrictModal.name)}
-                                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 font-sans-clean cursor-pointer active:scale-[0.98] ${
+                                  className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1.5 font-sans-clean cursor-pointer ${
                                     selected
-                                      ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300'
-                                      : 'bg-amber-400 text-slate-950 hover:bg-amber-300'
+                                      ? 'bg-white/10 border border-[#E5C158]/40 text-[#E5C158]'
+                                      : 'bg-[#E5C158] text-[#080A0F] hover:bg-[#edd074]'
                                   }`}
                                 >
                                   {selected ? (
                                     <>
                                       <Check className="w-3.5 h-3.5" />
-                                      <span>In Tour Plan</span>
+                                      <span>Added</span>
                                     </>
                                   ) : (
                                     <>
                                       <Plus className="w-3.5 h-3.5" />
-                                      <span>Add to My Tour Plan</span>
+                                      <span>Add to Plan</span>
                                     </>
                                   )}
                                 </button>
@@ -1497,14 +1330,14 @@ export default function BentoDistrictExplorer({
               </div>
 
               {/* Modal Footer with Honest Attribution */}
-              <div className="p-4 border-t border-white/10 bg-white/[0.02] flex items-center justify-between text-xs text-slate-400 font-sans-clean flex-shrink-0">
-                <span>Verified Regional District Travel Guide • Ground Timings & Rates</span>
+              <div className="p-4 border-t border-white/[0.08] bg-white/[0.02] flex items-center justify-between text-xs text-slate-400 font-sans-clean flex-shrink-0">
+                <span>59 Districts · Timings & Rates</span>
                 <button
                   type="button"
                   onClick={() => setActiveDistrictModal(null)}
                   className="px-4 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-white transition-colors"
                 >
-                  Close Guide
+                  Close
                 </button>
               </div>
 
@@ -1521,20 +1354,20 @@ export default function BentoDistrictExplorer({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 40 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg p-3 sm:p-3.5 rounded-2xl bg-[#090D16]/95 border border-amber-400/40 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3 text-slate-100 font-sans-clean"
+            className="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg p-3 sm:p-3.5 rounded-2xl bg-[#0B0F17]/95 border border-[#E5C158]/35 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3 text-slate-100 font-sans-clean"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-amber-300 font-bold font-mono text-xs shrink-0 shadow-sm">
+              <div className="w-9 h-9 rounded-xl bg-[#E5C158]/15 border border-[#E5C158]/30 flex items-center justify-center text-[#E5C158] font-semibold font-mono text-xs shrink-0">
                 {selectedPlaces.length}
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="text-xs font-bold text-white truncate">
-                  {selectedPlaces.length} {selectedPlaces.length === 1 ? 'Attraction' : 'Attractions'} Selected
+                <span className="text-xs font-semibold text-white truncate">
+                  {selectedPlaces.length} {selectedPlaces.length === 1 ? 'Place' : 'Places'} Selected
                 </span>
-                <span className="text-[11px] text-amber-300 font-mono truncate">
+                <span className="text-[11px] text-[#E5C158] font-mono truncate">
                   {(() => {
                     const total = selectedPlaces.reduce((sum, p) => sum + (typeof p.individualPrice === 'number' ? p.individualPrice : 0), 0);
-                    return total === 0 ? 'Free Public Entry (₹0)' : `Pass Fare: ₹${total}`;
+                    return total === 0 ? 'Free Entry (₹0)' : `Total: ₹${total}`;
                   })()}
                 </span>
               </div>
@@ -1542,9 +1375,9 @@ export default function BentoDistrictExplorer({
 
             <button
               onClick={() => onProceedToPlan && onProceedToPlan()}
-              className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-md cursor-pointer shrink-0 active:scale-[0.98]"
+              className="px-4 py-2.5 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 active:scale-[0.98]"
             >
-              <span>Build Tour Plan</span>
+              <span>Build Itinerary</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </motion.div>

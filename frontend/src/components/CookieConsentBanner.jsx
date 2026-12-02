@@ -70,7 +70,7 @@ export default function CookieConsentBanner() {
                 </button>
               </div>
               <p className="text-[11px] text-slate-300 mt-0.5 leading-snug">
-                We use essential cookies to store booked passes and offline gate verification. No ad trackers.
+                Essential storage only for saved passes and offline gate checks. Zero ad tracking.
               </p>
             </div>
           </div>
@@ -82,8 +82,8 @@ export default function CookieConsentBanner() {
                   <div className="font-semibold text-white">Essential Cookies</div>
                   <div className="text-[11px] text-slate-400">QR ticket verification & offline access</div>
                 </div>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-medium">
-                  Always Active
+                <span className="text-[10px] px-2 py-0.5 rounded bg-white/10 text-[#E5C158] font-medium">
+                  Required
                 </span>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-white/10">

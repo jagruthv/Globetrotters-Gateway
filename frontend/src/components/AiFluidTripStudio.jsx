@@ -4,15 +4,14 @@ import {
   Sparkles, 
   MapPin, 
   Trash2, 
-  AlertTriangle, 
+  AlertTriangle,
   Ticket, 
   MessageSquare, 
   Send, 
   Utensils, 
-  ShieldCheck, 
+  ShieldCheck,
   CornerDownRight,
   Compass,
-  CheckCircle2,
   Check,
   Search,
   Navigation,
@@ -566,19 +565,19 @@ export default function AiFluidTripStudio({
         const hazards = targetPlace.rules_and_hazards || targetPlace.rulesAndHazards || 'Modest attire recommended. Carry drinking water and sun protection.';
         const food = targetPlace.culinarySpecialty ? `Verified local specialty: ${targetPlace.culinarySpecialty}.` : '';
         
-        aiReply = `📍 **${targetPlace.name}** (${targetPlace.district || 'Regional Hub'}):\n• **Official Entry Fee:** ${feeText}\n• **Visiting Hours:** ${timing}\n• **Visitor Advice & Rules:** ${hazards}\n${food ? `• **Regional Cuisine:** ${food}\n` : ''}\n${targetPlace.description ? `*${targetPlace.description}*` : ''}`;
+        aiReply = `**${targetPlace.name}** (${targetPlace.district || 'Regional Hub'}):\n• **Entry Fee:** ${feeText}\n• **Hours:** ${timing}\n• **Notes:** ${hazards}\n${food ? `• **Local Food:** ${food}\n` : ''}\n${targetPlace.description ? `*${targetPlace.description}*` : ''}`;
       } else if (lower.includes('cost') || lower.includes('fee') || lower.includes('price') || lower.includes('budget') || lower.includes('ticket') || lower.includes('pass')) {
         // 2. Budget & Ticket Fees
         let totalPassCost = 0;
         const feeBreakdown = selectedPlaces.map((p) => {
           const price = typeof p.individualPrice === 'number' ? p.individualPrice : (parseFloat(p.price) || 0);
           totalPassCost += price;
-          return `• **${p.name}**: ${price === 0 ? 'Free Entry' : `₹${price}`}`;
+          return `• **${p.name}**: ${price === 0 ? 'Free' : `₹${price}`}`;
         });
 
-        aiReply = `🎫 **Estimated Monument & Attraction Entry Fees:**\n${
-          feeBreakdown.length > 0 ? feeBreakdown.join('\n') : 'No attractions selected yet.'
-        }\n\n**Total Estimated Entry Cost:** ${totalPassCost === 0 ? '₹0 (Free Public Sightseeing)' : `₹${totalPassCost} per adult`}.\n\n*Note: Globetrotter Gate Passes bundle verified admissions with zero convenience charges.*`;
+        aiReply = `**Entry Fees:**\n${
+          feeBreakdown.length > 0 ? feeBreakdown.join('\n') : 'No places selected.'
+        }\n\n**Total:** ${totalPassCost === 0 ? '₹0 (Free)' : `₹${totalPassCost} per adult`}.`;
       } else if (lower.includes('elevation') || lower.includes('ghat') || lower.includes('road') || lower.includes('drive') || lower.includes('hill') || lower.includes('altitude')) {
         // 3. Elevation, Ghat Roads & Driving Safety
         const highSpots = selectedPlaces.filter((p) => {
@@ -669,36 +668,29 @@ export default function AiFluidTripStudio({
       <div className="max-w-7xl mx-auto flex flex-col gap-10">
         
         {/* Studio Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
-          <div className="flex flex-col gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/20 w-max">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-amber-300 font-sans-clean font-semibold">
-                Smart Tour Planner
-              </span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white font-sans-clean">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/8 pb-6">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white font-sans-clean">
               Trip Planner
             </h2>
-            <p className="text-sm md:text-base text-slate-400 max-w-2xl leading-relaxed font-sans-clean">
-              Day-by-day plans ordered by opening hours, road time, and elevation.
+            <p className="text-sm text-slate-400 max-w-xl leading-relaxed font-sans-clean">
+              Day-by-day plans ordered by opening hours, drive time, and terrain.
             </p>
           </div>
 
-          {/* Quick Actions */}
           <div className="flex items-center gap-3">
             <button
               onClick={onExploreMore}
-              className="px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-semibold text-slate-300 flex items-center gap-2 transition-colors font-sans-clean cursor-pointer"
+              className="px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-slate-300 flex items-center gap-2 transition-colors font-sans-clean cursor-pointer"
             >
-              <Compass className="w-3.5 h-3.5 text-amber-400" />
-              <span>Browse All 59 Districts</span>
+              <Compass className="w-3.5 h-3.5 text-[#E5C158]" />
+              <span>59 Districts</span>
             </button>
             {selectedPlaces.length > 0 && (
               <button
                 onClick={onClearPlaces}
-                className="px-3.5 py-2.5 rounded-full bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-xs font-semibold text-rose-300 flex items-center gap-1.5 transition-colors font-sans-clean cursor-pointer"
-                title="Clear all selected places"
+                className="px-3.5 py-2 rounded-full bg-white/[0.04] hover:bg-rose-500/15 border border-white/10 text-xs text-slate-300 hover:text-rose-200 flex items-center gap-1.5 transition-colors font-sans-clean cursor-pointer"
+                title="Clear all places"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Clear</span>
@@ -714,21 +706,21 @@ export default function AiFluidTripStudio({
           <div className="lg:col-span-7 flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-slate-300 font-sans-clean">
-                  Selected Destinations
+                <span className="text-xs font-medium text-slate-300 font-sans-clean">
+                  Selected Places
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold font-mono">
+                <span className="px-2 py-0.5 rounded bg-[#E5C158]/15 text-[#E5C158] text-xs font-semibold font-mono">
                   {selectedPlaces.length}
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 font-sans-clean">
-                {selectedPlaces.length === 0 ? 'No attractions added yet' : 'Places included in your upcoming route'}
+                {selectedPlaces.length === 0 ? 'None added' : 'Included in route'}
               </span>
             </div>
 
             {/* INLINE QUICK-ADD DESTINATION SEARCH */}
             <div className="relative">
-              <div className="flex items-center gap-2 p-2 rounded-2xl bg-white/[0.04] border border-white/10 focus-within:border-amber-400/50 transition-colors">
+              <div className="flex items-center gap-2 p-2 rounded-xl bg-[#0E121A] border border-white/10 focus-within:border-[#E5C158]/50 transition-colors">
                 <Search className="w-4 h-4 text-slate-400 shrink-0 ml-2" />
                 <input
                   type="text"
@@ -765,19 +757,19 @@ export default function AiFluidTripStudio({
                         className="flex items-center justify-between p-2.5 rounded-xl hover:bg-white/[0.05] transition-colors gap-3"
                       >
                         <div className="flex flex-col min-w-0">
-                          <span className="text-xs font-bold text-white truncate font-sans-clean">{dest.name}</span>
-                          <span className="text-[10px] text-slate-400 truncate">{dest.district} • {dest.category}</span>
+                          <span className="text-xs font-semibold text-white truncate font-sans-clean">{dest.name}</span>
+                          <span className="text-[10px] text-slate-400 truncate">{dest.district} · {dest.category}</span>
                         </div>
                         <button
                           onClick={() => handleQuickAdd(dest)}
                           disabled={isAlreadyAdded}
-                          className={`px-3 py-1 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition-all ${
+                          className={`px-3 py-1 rounded-full text-xs font-medium shrink-0 cursor-pointer transition-colors ${
                             isAlreadyAdded
-                              ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 cursor-default'
-                              : 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-sm'
+                              ? 'bg-white/[0.06] text-[#E5C158] border border-[#E5C158]/30 cursor-default'
+                              : 'bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold'
                           }`}
                         >
-                          {isAlreadyAdded ? 'Added' : '+ Add to Trip'}
+                          {isAlreadyAdded ? 'Added' : '+ Add'}
                         </button>
                       </div>
                     );
@@ -788,29 +780,29 @@ export default function AiFluidTripStudio({
 
             {/* INSTANT PASS CHECKOUT CARD FOR SELECTED MONUMENTS */}
             {selectedPlaces.length > 0 && (
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-3.5 rounded-xl bg-[#0E121A] border border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-300 shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158] shrink-0">
                     <Ticket className="w-4 h-4" />
                   </div>
                   <div className="flex flex-col">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-semibold text-white font-sans-clean">
-                        Consolidated Gate Pass
+                        Consolidated Pass
                       </span>
                       <span className="text-[10px] text-slate-400 font-mono">
-                        {selectedPlaces.length} {selectedPlaces.length === 1 ? 'Attraction' : 'Attractions'}
+                        {selectedPlaces.length} {selectedPlaces.length === 1 ? 'Place' : 'Places'}
                       </span>
                     </div>
                     <span className="text-[11px] text-slate-400 font-sans-clean">
-                      Direct QR admission for selected attractions
+                      Direct QR entry for selected places
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-sans-clean">
-                    <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <div className="flex items-center gap-1.5 bg-[#080A0F] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-sans-clean">
+                    <Calendar className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
                     <input
                       type="date"
                       min={MODULE_TODAY_ISO}
@@ -825,10 +817,10 @@ export default function AiFluidTripStudio({
 
                   <button
                     onClick={() => handleBuyPass()}
-                    className="px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer font-sans-clean active:scale-[0.98] transition-colors shrink-0"
+                    className="px-4 py-2 rounded-lg bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer font-sans-clean active:scale-[0.98] transition-colors shrink-0"
                   >
-                    <Ticket className="w-3.5 h-3.5 text-slate-950" />
-                    <span>{stagedPassPrice === 0 ? 'Get Free Pass' : `Get Pass • ₹${stagedPassPrice}`}</span>
+                    <Ticket className="w-3.5 h-3.5 text-[#080A0F]" />
+                    <span>{stagedPassPrice === 0 ? 'Free Pass' : `Get Pass · ₹${stagedPassPrice}`}</span>
                   </button>
                 </div>
               </div>
@@ -836,55 +828,55 @@ export default function AiFluidTripStudio({
 
             {selectedPlaces.length === 0 ? (
               <div className="flex flex-col gap-5">
-                <div className="p-8 sm:p-10 rounded-3xl border border-dashed border-white/10 bg-white/[0.01] flex flex-col items-center justify-center text-center gap-4">
+                <div className="p-8 sm:p-10 rounded-2xl border border-dashed border-white/10 bg-[#0E121A]/50 flex flex-col items-center justify-center text-center gap-4">
                   <div className="w-12 h-12 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-slate-400">
                     <MapPin className="w-6 h-6" />
                   </div>
                   <div className="flex flex-col gap-1">
-                    <h4 className="text-base font-bold text-white font-sans-clean">No destinations selected yet</h4>
+                    <h4 className="text-base font-semibold text-white font-display">No destinations selected</h4>
                     <p className="text-xs text-slate-400 max-w-sm font-sans-clean">
-                      Select attractions from the 59 Districts Directory, or start instantly with one of our verified regional trips below.
+                      Pick stops from the 59 districts, or choose a starter route below.
                     </p>
                   </div>
                   <button
                     onClick={onExploreMore}
-                    className="px-6 py-2.5 rounded-full bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 transition-colors font-sans-clean cursor-pointer shadow-md"
+                    className="px-6 py-2.5 rounded-full bg-[#E5C158] text-[#080A0F] font-semibold text-xs hover:bg-[#edd078] transition-colors font-sans-clean cursor-pointer"
                   >
-                    Browse All 59 Districts
+                    Explore 59 Districts
                   </button>
                 </div>
 
                 {/* Popular 1-Click Starter Trips */}
                 <div className="flex flex-col gap-3">
-                  <span className="text-xs font-semibold text-slate-300 font-sans-clean">
-                    Or start instantly with verified regional trips:
+                  <span className="text-xs font-medium text-slate-300 font-sans-clean">
+                    Starter routes:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {STARTER_TRIPS.map((trip) => (
                       <div
                         key={trip.id}
                         onClick={() => handleLoadStarterTrip(trip)}
-                        className="p-4 rounded-2xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/10 hover:border-amber-400/40 transition-all cursor-pointer flex flex-col justify-between gap-3 group"
+                        className="p-4 rounded-2xl bg-[#0E121A] hover:bg-white/[0.04] border border-white/[0.08] hover:border-[#E5C158]/40 transition-colors cursor-pointer flex flex-col justify-between gap-3 group"
                       >
                         <div className="flex flex-col gap-1">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-400/20 font-bold">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] text-[#E5C158] border border-white/10 font-medium">
                               {trip.badge}
                             </span>
                             <span className="text-[10px] text-slate-400 font-mono">
-                              {trip.places.length} Sights
+                              {trip.places.length} Stops
                             </span>
                           </div>
-                          <h5 className="text-xs font-bold text-white group-hover:text-amber-300 transition-colors font-sans-clean mt-1">
+                          <h5 className="text-xs font-semibold text-white group-hover:text-[#E5C158] transition-colors font-sans-clean mt-1">
                             {trip.title}
                           </h5>
                           <span className="text-[11px] text-slate-400 leading-snug">
                             {trip.tag}
                           </span>
                         </div>
-                        <div className="flex items-center justify-end pt-2 border-t border-white/5 text-[11px] text-slate-300">
-                          <span className="text-amber-400 group-hover:translate-x-0.5 transition-transform font-medium text-xs">
-                            Select Itinerary →
+                        <div className="flex items-center justify-end pt-2 border-t border-white/[0.06] text-[11px] text-slate-300">
+                          <span className="text-[#E5C158] group-hover:translate-x-0.5 transition-transform font-medium text-xs">
+                            Use route →
                           </span>
                         </div>
                       </div>
@@ -897,10 +889,10 @@ export default function AiFluidTripStudio({
                 {selectedPlaces.map((place, idx) => (
                   <div
                     key={place.name}
-                    className="p-3.5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-colors flex items-center justify-between gap-3 group"
+                    className="p-3.5 rounded-2xl bg-[#0E121A] border border-white/[0.08] hover:border-white/15 transition-colors flex items-center justify-between gap-3 group"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-6 h-6 rounded-lg bg-amber-400/20 text-amber-300 font-bold text-xs flex items-center justify-center font-mono flex-shrink-0">
+                      <span className="w-6 h-6 rounded-lg bg-[#E5C158]/15 text-[#E5C158] font-semibold text-xs flex items-center justify-center font-mono flex-shrink-0">
                         {idx + 1}
                       </span>
                       <div className="flex flex-col min-w-0">
@@ -928,58 +920,58 @@ export default function AiFluidTripStudio({
 
           {/* Intelligent Optimizer Controls Card */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <div className="p-6 rounded-3xl bg-[#0E121A]/95 border border-white/10 backdrop-blur-2xl flex flex-col gap-5 shadow-2xl">
+            <div className="p-6 rounded-2xl bg-[#0E121A] border border-white/[0.08] flex flex-col gap-5">
               
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="text-xs font-semibold text-slate-300 font-sans-clean">
+              <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+                <span className="text-xs font-semibold text-slate-200 font-sans-clean">
                   Trip Preferences
                 </span>
-                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-sans-clean font-semibold">
-                  Verified Road Routes
+                <span className="text-[10px] font-mono text-slate-400">
+                  Road Route
                 </span>
               </div>
 
               {/* Smart Day Planning */}
-              <div className="flex flex-col gap-2.5 p-4 rounded-2xl bg-white/[0.02] border border-white/10 font-sans-clean">
+              <div className="flex flex-col gap-2.5 p-4 rounded-xl bg-[#080A0F] border border-white/[0.06] font-sans-clean">
                 <div className="flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-400" />
-                    <span className="text-slate-200 font-bold tracking-wide">Smart Day Planning</span>
+                    <span className="w-2 h-2 rounded-full bg-[#E5C158]" />
+                    <span className="text-slate-200 font-medium">Day Sequencing</span>
                   </div>
-                  <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-400/20 font-medium font-sans-clean flex items-center gap-1">
-                    <span>Auto-Schedule</span>
+                  <span className="text-[10px] text-[#E5C158] font-mono">
+                    Auto
                   </span>
                 </div>
                 
-                <p className="text-[11px] text-slate-300 leading-relaxed">
-                  We automatically organize your stops into balanced days with comfortable drive times, daylight mountain travel, and meal breaks.
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  Orders stops by distance, opening gates, and daylight mountain travel.
                 </p>
 
-                <div className="flex items-center justify-between pt-2 border-t border-white/5 text-[11px]">
-                  <span className="text-slate-400">Selected Attractions:</span>
-                  <span className="font-bold text-amber-300 font-mono">
-                    {selectedPlaces.length} {selectedPlaces.length === 1 ? 'Destination' : 'Destinations'} 
-                    {selectedPlaces.length > 0 ? ` (Auto-sequenced across ~${recommendedDays} ${recommendedDays === 1 ? 'Day' : 'Days'})` : ''}
+                <div className="flex items-center justify-between pt-2 border-t border-white/[0.06] text-[11px]">
+                  <span className="text-slate-400">Selected:</span>
+                  <span className="font-semibold text-[#E5C158] font-mono">
+                    {selectedPlaces.length} {selectedPlaces.length === 1 ? 'Place' : 'Places'} 
+                    {selectedPlaces.length > 0 ? ` (~${recommendedDays}d)` : ''}
                   </span>
                 </div>
               </div>
 
               {/* Pace Profile Selector */}
               <div className="flex flex-col gap-2 font-sans-clean">
-                <span className="text-xs text-slate-300 font-semibold">Travel Style</span>
+                <span className="text-xs text-slate-300 font-medium">Pace</span>
                 <div className="grid grid-cols-3 gap-2">
                   {[
-                    { id: 'RELAXED', label: 'Relaxed', desc: 'Leisurely pace' },
-                    { id: 'BALANCED', label: 'Balanced', desc: 'Classic route' },
-                    { id: 'ACTIVE', label: 'Explorer', desc: 'See it all' }
+                    { id: 'RELAXED', label: 'Relaxed' },
+                    { id: 'BALANCED', label: 'Balanced' },
+                    { id: 'ACTIVE', label: 'Active' }
                   ].map((p) => (
                     <button
                       key={p.id}
                       onClick={() => setTravelPace(p.id)}
-                      className={`py-2.5 px-3 rounded-xl border text-xs font-semibold flex flex-col items-center gap-0.5 transition-colors font-sans-clean cursor-pointer ${
+                      className={`py-2.5 px-3 rounded-xl border text-xs font-medium flex flex-col items-center gap-0.5 transition-colors font-sans-clean cursor-pointer ${
                         travelPace === p.id
-                          ? 'bg-amber-500/15 border-amber-400/40 text-amber-300 shadow-sm'
-                          : 'bg-white/[0.02] border-white/5 text-slate-400 hover:border-white/15'
+                          ? 'bg-[#E5C158]/15 border-[#E5C158]/40 text-[#E5C158]'
+                          : 'bg-[#080A0F] border-white/[0.06] text-slate-400 hover:border-white/15'
                       }`}
                     >
                       <span>{p.label}</span>
@@ -998,30 +990,30 @@ export default function AiFluidTripStudio({
                 )}
 
                 {planResult && !isPlanInSync && (
-                  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs flex items-center gap-2 font-sans-clean">
-                    <Sparkles className="w-4 h-4 flex-shrink-0 text-amber-400" />
-                    <span>Destination selection updated. Click below to regenerate your day-by-day itinerary.</span>
+                  <div className="p-3 rounded-xl bg-white/[0.03] border border-[#E5C158]/30 text-[#E5C158] text-xs flex items-center gap-2 font-sans-clean">
+                    <Sparkles className="w-4 h-4 flex-shrink-0" />
+                    <span>Stops changed. Update itinerary below.</span>
                   </div>
                 )}
 
                 <button
                   disabled={selectedPlaces.length === 0 || isGenerating}
                   onClick={() => handleGeneratePlan()}
-                  className={`w-full py-4 rounded-full font-bold text-xs flex items-center justify-center gap-2 transition-all font-sans-clean cursor-pointer active:scale-[0.98] ${
+                  className={`w-full py-3.5 rounded-full font-semibold text-xs flex items-center justify-center gap-2 transition-colors font-sans-clean cursor-pointer active:scale-[0.98] ${
                     selectedPlaces.length === 0
                       ? 'bg-white/[0.05] text-slate-500 cursor-not-allowed'
-                      : 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-md'
+                      : 'bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F]'
                   }`}
                 >
                   {isGenerating ? (
                     <>
-                      <span className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                      <span>Creating Your Day-by-Day Tour Plan...</span>
+                      <span className="w-4 h-4 border-2 border-[#080A0F] border-t-transparent rounded-full animate-spin" />
+                      <span>Building route...</span>
                     </>
                   ) : (
                     <>
                       <Compass className="w-4 h-4" />
-                      <span>Create My Tour Plan</span>
+                      <span>Create Itinerary</span>
                     </>
                   )}
                 </button>
@@ -1039,42 +1031,33 @@ export default function AiFluidTripStudio({
             animate={{ opacity: 1, y: 0 }}
             className="w-full flex flex-col gap-8 pt-6"
           >
-            <div className="p-6 md:p-8 rounded-3xl bg-[#0E121A]/95 border border-white/10 backdrop-blur-3xl flex flex-col gap-8 shadow-2xl">
+            <div className="p-6 md:p-8 rounded-2xl bg-[#0E121A] border border-white/[0.08] flex flex-col gap-8">
               
               {/* Plan Header & Verified Status Badges */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-6">
                 <div className="flex flex-col gap-1.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-sans-clean font-semibold flex items-center gap-1">
-                      <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                      <span>{planResult.isOfflineFallback ? 'Offline Mode Active' : 'Verified Regional Tour Route'}</span>
-                    </span>
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25 font-sans-clean font-semibold flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-amber-400" />
-                      <span>Optimized Tour Route</span>
-                    </span>
-                    <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 border border-white/10 font-sans-clean font-medium">
-                      Gate Timings & Rest Breaks Verified
-                    </span>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 font-mono">
+                    <span>{planResult.isOfflineFallback ? 'Offline Route' : 'Route Plan'}</span>
                     {planResult.totalRoadKm && (
-                      <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-slate-300 font-sans-clean">
-                        {planResult.totalRoadKm} km Scenic Road Trip
-                      </span>
+                      <>
+                        <span>·</span>
+                        <span className="text-[#E5C158]">{planResult.totalRoadKm} km</span>
+                      </>
                     )}
                   </div>
-                  <h3 className="text-2xl md:text-3xl font-bold text-white mt-1 font-sans-clean tracking-tight">
-                    Your Day-by-Day Tour Plan
+                  <h3 className="text-2xl font-semibold text-white font-display tracking-tight">
+                    Itinerary
                   </h3>
-                  <p className="text-xs md:text-sm text-slate-300 max-w-2xl font-sans-clean leading-relaxed">
+                  <p className="text-xs sm:text-sm text-slate-400 max-w-2xl font-sans-clean leading-relaxed">
                     {planResult.summary}
                   </p>
                 </div>
 
                 {/* Audio Guide & Pass Issue Actions */}
                 <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
-                  <div className="flex items-center gap-1.5 bg-white/5 border border-white/10 rounded-full px-3 py-2 text-xs font-sans-clean">
-                    <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span className="text-[11px] text-slate-400">Start Date:</span>
+                  <div className="flex items-center gap-1.5 bg-[#080A0F] border border-white/10 rounded-full px-3 py-2 text-xs font-sans-clean">
+                    <Calendar className="w-3.5 h-3.5 text-[#E5C158] shrink-0" />
+                    <span className="text-[11px] text-slate-400">Start:</span>
                     <input
                       type="date"
                       min={MODULE_TODAY_ISO}
@@ -1089,41 +1072,41 @@ export default function AiFluidTripStudio({
 
                   <button
                     onClick={() => handleBuyPass(planResult)}
-                    className="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-md font-sans-clean cursor-pointer active:scale-[0.98]"
+                    className="px-5 py-2.5 rounded-full bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-xs flex items-center gap-1.5 transition-colors font-sans-clean cursor-pointer active:scale-[0.98]"
                   >
-                    <Ticket className="w-4 h-4 text-slate-950" />
+                    <Ticket className="w-4 h-4 text-[#080A0F]" />
                     <span>
                       {(typeof planResult.packagePrice === 'number' ? planResult.packagePrice : stagedPassPrice) === 0
                         ? 'Get Free Pass'
-                        : `Book Pass • ₹${typeof planResult.packagePrice === 'number' ? planResult.packagePrice : stagedPassPrice}`}
+                        : `Book Pass · ₹${typeof planResult.packagePrice === 'number' ? planResult.packagePrice : stagedPassPrice}`}
                     </span>
                   </button>
 
                   <button
                     onClick={() => setIsPocketDossierOpen(true)}
-                    className="px-4 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/20 text-white font-medium text-xs flex items-center gap-1.5 transition-all cursor-pointer font-sans-clean shadow-sm"
-                    title="Print or save 1-page pocket travel guide for your road trip"
+                    className="px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white font-medium text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-sans-clean"
+                    title="Print or save 1-page pocket guide"
                   >
-                    <Printer className="w-3.5 h-3.5 text-amber-400" />
+                    <Printer className="w-3.5 h-3.5 text-[#E5C158]" />
                     <span>Print PDF</span>
                   </button>
 
                   <button
                     onClick={handleScrollToConcierge}
-                    className="px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/15 text-white font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer font-sans-clean"
-                    title="Discuss with AI guide, swap spots, or tune pace"
+                    className="px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white font-medium text-xs flex items-center gap-2 transition-colors cursor-pointer font-sans-clean"
+                    title="Discuss itinerary with assistant"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Customize Itinerary</span>
+                    <Sparkles className="w-3.5 h-3.5 text-[#E5C158]" />
+                    <span>Customize</span>
                   </button>
 
                   {onOpenAssistant && (
                     <button
                       onClick={onOpenAssistant}
-                      className="px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-2 transition-colors font-sans-clean cursor-pointer"
+                      className="px-4 py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-medium text-slate-300 hover:text-white flex items-center gap-2 transition-colors font-sans-clean cursor-pointer"
                     >
-                      <MessageSquare className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Travel Concierge</span>
+                      <MessageSquare className="w-3.5 h-3.5 text-[#E5C158]" />
+                      <span>Assistant</span>
                     </button>
                   )}
                 </div>
@@ -1131,61 +1114,61 @@ export default function AiFluidTripStudio({
 
               {/* Smart Terrain & Weather Packing Checklist */}
               {packingChecklist.length > 0 && (
-                <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col gap-3 font-sans-clean">
+                <div className="p-4 sm:p-5 rounded-xl bg-[#080A0F] border border-white/[0.06] flex flex-col gap-3 font-sans-clean">
                   <div 
                     onClick={() => setShowPackingList(!showPackingList)}
                     className="flex items-center justify-between cursor-pointer select-none"
                   >
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                      <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158]">
                         <CheckSquare className="w-4 h-4" />
                       </div>
                       <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
-                          <span>Terrain & Weather Packing Checklist</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/25 font-mono">
-                            {Object.values(checkedPackingItems).filter(Boolean).length} / {packingChecklist.length} Packed
+                        <h4 className="text-xs sm:text-sm font-semibold text-white flex items-center gap-2">
+                          <span>Packing Checklist</span>
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.05] text-[#E5C158] border border-white/10 font-mono">
+                            {Object.values(checkedPackingItems).filter(Boolean).length}/{packingChecklist.length}
                           </span>
                         </h4>
                         <p className="text-[11px] text-slate-400">
-                          Tailored for your route's elevations, forest checkposts, and cave humidity
+                          Essentials for hills, caves, and temple gates
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs text-amber-300 font-semibold">
-                      <span>{showPackingList ? 'Hide Checklist' : 'Review Checklist'}</span>
+                    <div className="flex items-center gap-1.5 text-xs text-[#E5C158] font-medium">
+                      <span>{showPackingList ? 'Hide' : 'Open'}</span>
                       {showPackingList ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </div>
                   </div>
 
                   {showPackingList && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-3 border-t border-white/10 animate-in fade-in duration-200">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-3 border-t border-white/[0.06]">
                       {packingChecklist.map((item) => {
                         const isChecked = Boolean(checkedPackingItems[item.id]);
                         return (
                           <div
                             key={item.id}
                             onClick={() => setCheckedPackingItems(prev => ({ ...prev, [item.id]: !prev[item.id] }))}
-                            className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-all ${
+                            className={`p-3 rounded-xl border flex items-start gap-3 cursor-pointer transition-colors ${
                               isChecked
-                                ? 'bg-emerald-500/10 border-emerald-500/25 text-slate-300'
-                                : 'bg-white/[0.02] border-white/5 hover:border-white/15 text-slate-200'
+                                ? 'bg-[#E5C158]/10 border-[#E5C158]/30 text-slate-300'
+                                : 'bg-[#0E121A] border-white/[0.06] hover:border-white/15 text-slate-200'
                             }`}
                           >
                             <div className="pt-0.5 shrink-0">
                               {isChecked ? (
-                                <CheckSquare className="w-4 h-4 text-emerald-400" />
+                                <CheckSquare className="w-4 h-4 text-[#E5C158]" />
                               ) : (
                                 <Square className="w-4 h-4 text-slate-500" />
                               )}
                             </div>
                             <div className="flex flex-col min-w-0">
                               <div className="flex items-center gap-2">
-                                <span className={`text-xs font-bold font-sans-clean ${isChecked ? 'line-through text-slate-400' : 'text-white'}`}>
+                                <span className={`text-xs font-medium font-sans-clean ${isChecked ? 'line-through text-slate-500' : 'text-white'}`}>
                                   {item.label}
                                 </span>
-                                <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/5 border border-white/10 text-amber-300/80 font-mono">
+                                <span className="text-[9px] text-[#E5C158]/80 font-mono">
                                   {item.category}
                                 </span>
                               </div>
@@ -1214,23 +1197,23 @@ export default function AiFluidTripStudio({
                   return (
                     <div
                       key={dayPlan.dayNumber || dayPlan.day}
-                      className="p-5 md:p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col gap-4 shadow-xl"
+                      className="p-5 md:p-6 rounded-2xl bg-[#080A0F] border border-white/[0.08] flex flex-col gap-4"
                     >
-                      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                        <span className="text-sm font-bold text-amber-300 font-mono tracking-wide">
+                      <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
+                        <span className="text-sm font-semibold text-[#E5C158] font-mono tracking-wide">
                           Day {dayPlan.dayNumber || dayPlan.day}
                         </span>
                         <span className="text-xs text-slate-400 font-mono">
-                          {dayPlan.estimatedDistance || `${dayPlan.dayKm || dayPlan.totalKm || 80} km`} • {dayPlan.estimatedDuration || dayPlan.estimatedDriveTime || '3.5 hrs'}
+                          {dayPlan.estimatedDistance || `${dayPlan.dayKm || dayPlan.totalKm || 80} km`} · {dayPlan.estimatedDuration || dayPlan.estimatedDriveTime || '3.5 hrs'}
                         </span>
                       </div>
 
-                      <h4 className="text-base font-bold text-white font-sans-clean leading-snug">
-                        {dayPlan.theme || dayPlan.title || `Day ${dayPlan.dayNumber || dayPlan.day} Exploration`}
+                      <h4 className="text-base font-semibold text-white font-display leading-snug">
+                        {dayPlan.theme || dayPlan.title || `Day ${dayPlan.dayNumber || dayPlan.day}`}
                       </h4>
 
-                      <p className="text-xs text-slate-300 italic leading-relaxed">
-                        {dayPlan.daySummary || dayPlan.summary || 'Scenic highway travel & sightseeing stops.'}
+                      <p className="text-xs text-slate-400 leading-relaxed">
+                        {dayPlan.daySummary || dayPlan.summary || 'Road travel and sightseeing stops.'}
                       </p>
 
                       {/* Stops List */}
@@ -1246,30 +1229,30 @@ export default function AiFluidTripStudio({
                             return (
                               <div
                                 key={`meal-${sIdx}-${stopName}`}
-                                className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex flex-col gap-2"
+                                className="p-3.5 rounded-xl bg-[#0E121A] border border-[#E5C158]/25 flex flex-col gap-2"
                               >
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-2 min-w-0">
-                                    <span className="w-5 h-5 rounded-full bg-amber-400/20 text-amber-300 font-bold text-[10px] flex items-center justify-center font-mono flex-shrink-0">
-                                      <Utensils className="w-3 h-3 text-amber-300" aria-hidden="true" />
+                                    <span className="w-5 h-5 rounded-full bg-[#E5C158]/15 text-[#E5C158] font-semibold text-[10px] flex items-center justify-center font-mono flex-shrink-0">
+                                      <Utensils className="w-3 h-3 text-[#E5C158]" aria-hidden="true" />
                                     </span>
-                                    <span className="text-xs font-bold text-amber-200 truncate font-sans-clean">
+                                    <span className="text-xs font-semibold text-white truncate font-sans-clean">
                                       {stopName}
                                     </span>
                                   </div>
                                   <div className="flex items-center gap-2 flex-shrink-0">
-                                    <span className="text-[10px] text-amber-300 font-mono">
+                                    <span className="text-[10px] text-[#E5C158] font-mono">
                                       {stop.timeSlot || `${stop.arrivalTime || '01:00 PM'} – ${stop.departureTime || '01:45 PM'}`}
                                     </span>
                                   </div>
                                 </div>
-                                <div className="flex items-center justify-between text-[11px] text-amber-300/80 font-sans-clean pl-7">
-                                  <span>{stop.dwellMinutes || 45} mins Lunch & Refreshment Halt</span>
-                                  <span className="text-amber-400 font-semibold font-sans-clean">À la carte dining</span>
+                                <div className="flex items-center justify-between text-[11px] text-slate-400 font-sans-clean pl-7">
+                                  <span>{stop.dwellMinutes || 45} min lunch stop</span>
+                                  <span className="text-[#E5C158] font-medium font-sans-clean">Meal break</span>
                                 </div>
                                 {stop.foodTip && (
-                                  <div className="pl-7 text-[11px] text-amber-200 flex items-center gap-1.5 font-sans-clean">
-                                    <Utensils className="w-3 h-3 text-amber-400 flex-shrink-0" />
+                                  <div className="pl-7 text-[11px] text-slate-300 flex items-center gap-1.5 font-sans-clean">
+                                    <Utensils className="w-3 h-3 text-[#E5C158] flex-shrink-0" />
                                     <span>{stop.foodTip}</span>
                                   </div>
                                 )}
@@ -1278,10 +1261,10 @@ export default function AiFluidTripStudio({
                                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stopName + ' restaurant ' + (stop.district || ''))}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-400 hover:text-slate-950 text-amber-200 text-[11px] font-semibold transition-all border border-amber-500/30"
+                                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#E5C158] hover:text-[#080A0F] text-[#E5C158] text-[11px] font-medium transition-colors border border-white/10"
                                   >
-                                    <Navigation className="w-3 h-3 text-amber-400" />
-                                    <span>Open in Google Maps</span>
+                                    <Navigation className="w-3 h-3" />
+                                    <span>Open Map</span>
                                   </a>
                                 </div>
                               </div>
@@ -1293,8 +1276,8 @@ export default function AiFluidTripStudio({
                           const displayTimeWindow = stop.timeSlot || `${displayArrival} – ${displayDeparture}`;
 
                           const displayFee = (stop.individualPrice != null && stop.individualPrice > 0)
-                            ? `₹${stop.individualPrice} Entry`
-                            : (stop.feesDescription || stop.fees || matchedPlace?.feesDescription || matchedPlace?.fees || 'Free Entry');
+                            ? `₹${stop.individualPrice}`
+                            : (stop.feesDescription || stop.fees || matchedPlace?.feesDescription || matchedPlace?.fees || 'Free');
                           const foodHighlight = stop.culinaryTip || stop.foodTip || matchedPlace?.culinarySpecialty || matchedPlace?.foodSpecialty;
 
                           const lastMileTrap = getLastMileTrapWarning(stopName, stop.district || matchedPlace?.district);
@@ -1306,28 +1289,28 @@ export default function AiFluidTripStudio({
                           return (
                             <div
                               key={`${stopName}-${sIdx}`}
-                              className="p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col gap-2.5 transition-all hover:border-white/20"
+                              className="p-4 rounded-xl bg-[#0E121A] border border-white/[0.08] flex flex-col gap-2.5 transition-colors hover:border-white/15"
                             >
                               {/* Top Row: Spot Number + Full Destination Title + Weather Badge */}
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                                  <span className="w-6 h-6 rounded-full bg-amber-400/20 text-amber-300 font-bold text-xs flex items-center justify-center font-mono flex-shrink-0 mt-0.5">
+                                  <span className="w-6 h-6 rounded-full bg-white/[0.06] text-[#E5C158] font-semibold text-xs flex items-center justify-center font-mono flex-shrink-0 mt-0.5">
                                     {sIdx + 1}
                                   </span>
                                   <div className="flex flex-col min-w-0">
-                                    <h5 className="text-sm font-bold text-white font-sans-clean leading-snug break-words">
+                                    <h5 className="text-sm font-semibold text-white font-sans-clean leading-snug break-words">
                                       {stopName}
                                     </h5>
                                     <div className="flex items-center gap-2 text-[11px] text-slate-400 font-sans-clean mt-1 flex-wrap">
                                       <span className="text-slate-300 font-medium">{stop.district || matchedPlace?.district || 'Regional'}</span>
-                                      <span>•</span>
-                                      <span className="text-amber-300 font-mono font-medium">
+                                      <span>·</span>
+                                      <span className="text-[#E5C158] font-mono">
                                         {displayTimeWindow}
                                       </span>
-                                      <span>•</span>
-                                      <span className="text-emerald-400 font-semibold">{displayFee}</span>
-                                      <span>•</span>
-                                      <span className="text-[10px] text-slate-300 font-mono">{gateInfo.isFree ? 'Free Public Entry' : (gateInfo.type === 'ASI_CENTRAL_GOVT' ? 'ASI Ticket Req.' : 'Counter Ticket')}</span>
+                                      <span>·</span>
+                                      <span className="text-slate-200 font-medium">{displayFee}</span>
+                                      <span>·</span>
+                                      <span className="text-[10px] text-slate-400 font-mono">{gateInfo.isFree ? 'Free entry' : (gateInfo.type === 'ASI_CENTRAL_GOVT' ? 'ASI ticket' : 'Gate ticket')}</span>
                                     </div>
                                   </div>
                                 </div>
@@ -1335,7 +1318,7 @@ export default function AiFluidTripStudio({
                                 <div className="flex flex-col items-end gap-1 flex-shrink-0">
                                   <LiveWeatherBadge latitude={stopLat} longitude={stopLng} compact={true} />
                                   {stop.bestTimeToVisit && (
-                                    <span className="text-[9.5px] text-amber-300/80 font-mono">
+                                    <span className="text-[9.5px] text-slate-400 font-mono">
                                       Best: {stop.bestTimeToVisit}
                                     </span>
                                   )}
@@ -1344,49 +1327,33 @@ export default function AiFluidTripStudio({
 
                               {/* AI Scheduling Rationale */}
                               {stop.whyThisTime && (
-                                <div className="pl-8 text-[11px] text-slate-300 font-sans-clean italic bg-white/[0.02] p-2 rounded-lg border border-white/5 leading-relaxed">
-                                  "{stop.whyThisTime}"
-                                </div>
+                                <p className="pl-8 text-[11px] text-slate-400 font-sans-clean leading-relaxed">
+                                  {stop.whyThisTime}
+                                </p>
                               )}
 
                               {/* Local Taste & Culinary Highlight */}
                               {foodHighlight && (
-                                <div className="pl-8 text-xs text-amber-200/90 flex items-center gap-2 font-sans-clean">
-                                  <Utensils className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
-                                  <span>Local Taste: <strong className="text-amber-100">{foodHighlight}</strong></span>
+                                <div className="pl-8 text-xs text-slate-300 flex items-center gap-2 font-sans-clean">
+                                  <Utensils className="w-3.5 h-3.5 text-[#E5C158] flex-shrink-0" />
+                                  <span>Food: <strong className="text-white font-medium">{foodHighlight}</strong></span>
                                 </div>
                               )}
 
-                              {/* Ground Reality Warnings */}
-                              {lastMileTrap && (
-                                <div className="ml-8 p-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-200 text-[11px] flex items-start gap-2 leading-tight">
-                                  <AlertTriangle className="w-3.5 h-3.5 text-rose-400 flex-shrink-0 mt-0.5" />
-                                  <div>
-                                    <strong className="text-rose-300">{lastMileTrap.title}: </strong>
-                                    <span>{lastMileTrap.description}</span>
-                                  </div>
-                                </div>
-                              )}
-
-                              {curfewInfo && (
-                                <div className="ml-8 p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-[11px] flex items-start gap-2 leading-tight">
-                                  <AlertTriangle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
-                                  <div>
-                                    <strong className="text-amber-300">Forest Checkpost Curfew ({curfewInfo.lockTime}): </strong>
-                                    <span>{curfewInfo.warning}</span>
-                                  </div>
-                                </div>
-                              )}
-
-                              {seasonInfo && (
-                                <div className="ml-8 p-2 rounded-xl bg-sky-500/10 border border-sky-400/20 text-[11px] text-sky-200 leading-tight">
-                                  💧 <strong>Best Season:</strong> {seasonInfo.bestMonths} • <strong>Summer:</strong> {seasonInfo.summerAlert}
-                                </div>
-                              )}
-
-                              {dressCodeInfo && (
-                                <div className="ml-8 p-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-200 leading-tight">
-                                  🛕 <strong>{dressCodeInfo.title}:</strong> {dressCodeInfo.dressCode}
+                              {/* Concise Stop Notes */}
+                              {(lastMileTrap || curfewInfo || seasonInfo || dressCodeInfo) && (
+                                <div className="pl-8 text-[11px] text-slate-400 space-y-1">
+                                  {(lastMileTrap || curfewInfo) && (
+                                    <p className="text-[#E5C158]">
+                                      Note: {curfewInfo?.warning || lastMileTrap?.description}
+                                    </p>
+                                  )}
+                                  {seasonInfo && (
+                                    <p>Season: {seasonInfo.bestMonths}. {seasonInfo.summerAlert}</p>
+                                  )}
+                                  {dressCodeInfo && (
+                                    <p>{dressCodeInfo.dressCode}</p>
+                                  )}
                                 </div>
                               )}
 
@@ -1396,15 +1363,15 @@ export default function AiFluidTripStudio({
                                   href={matchedPlace?.googleMapsUri || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stopName + ' ' + (stop.district || ''))}`}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400/10 hover:bg-amber-400 text-amber-300 hover:text-slate-950 text-xs font-semibold transition-colors border border-amber-400/25"
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#E5C158] text-[#E5C158] hover:text-[#080A0F] text-xs font-medium transition-colors border border-white/10"
                                 >
                                   <Navigation className="w-3.5 h-3.5" />
-                                  <span>Open in Google Maps</span>
+                                  <span>Open Map</span>
                                 </a>
 
                                 {stop.emergencyMedicalDistance && (
                                   <div className="text-[10px] text-slate-400 flex items-center gap-1 font-sans-clean">
-                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                                    <ShieldCheck className="w-3.5 h-3.5 text-[#E5C158] flex-shrink-0" />
                                     <span>{stop.emergencyMedicalDistance}</span>
                                   </div>
                                 )}
@@ -1416,8 +1383,8 @@ export default function AiFluidTripStudio({
 
                       {/* Checkpost & Sunset Advisory */}
                       {dayPlan.curfewAdvisory && (
-                        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-200 font-sans-clean flex items-start gap-2 mt-auto leading-relaxed">
-                          <AlertTriangle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0 mt-0.5" />
+                        <div className="p-3 rounded-xl bg-white/[0.03] border border-[#E5C158]/25 text-[11px] text-slate-300 font-sans-clean flex items-start gap-2 mt-auto leading-relaxed">
+                          <AlertTriangle className="w-3.5 h-3.5 text-[#E5C158] flex-shrink-0 mt-0.5" />
                           <span>{dayPlan.curfewAdvisory}</span>
                         </div>
                       )}
@@ -1430,19 +1397,19 @@ export default function AiFluidTripStudio({
                   PERSONAL TRAVEL CONCIERGE CHAT CONSOLE
                   Enables tourist discussion, questions, trade-offs, and re-design
                   ───────────────────────────────────────────────────────────────── */}
-              <div id="trip-concierge-console" className="pt-6 border-t border-white/10 flex flex-col gap-4 font-sans-clean scroll-mt-24">
+              <div id="trip-concierge-console" className="pt-6 border-t border-white/[0.08] flex flex-col gap-4 font-sans-clean scroll-mt-24">
                 
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-400/30 flex items-center justify-center text-amber-300">
+                    <div className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#E5C158]">
                       <MessageSquare className="w-4 h-4" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-white font-sans-clean">
-                        AI Travel Guide & Plan Assistant
+                      <h4 className="text-sm font-semibold text-white font-display">
+                        Route Assistant
                       </h4>
                       <p className="text-[11px] text-slate-400 font-sans-clean">
-                        Ask why this schedule was chosen, swap places, find famous local food, or make the tour relaxed for elders and family.
+                        Swap places, adjust pace, or ask for local food spots.
                       </p>
                     </div>
                   </div>
@@ -1450,27 +1417,22 @@ export default function AiFluidTripStudio({
                     {onOpenAssistant && (
                       <button
                         onClick={() => onOpenAssistant("Help me plan and optimize my itinerary")}
-                        className="text-[11px] px-3 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/30 font-sans-clean font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                        className="text-[11px] px-3 py-1.5 rounded-full bg-[#E5C158]/15 hover:bg-[#E5C158]/25 text-[#E5C158] border border-[#E5C158]/30 font-sans-clean font-medium flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
-                        <Sparkles className="w-3 h-3 text-amber-400" />
-                        <span>Open in AI Assistant</span>
+                        <Sparkles className="w-3 h-3" />
+                        <span>Open Concierge</span>
                       </button>
                     )}
-                    <span className="text-[10px] px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-sans-clean font-semibold flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                      <span>Verified Local Knowledge</span>
-                    </span>
                   </div>
                 </div>
 
                 {/* Pre-set Quick Suggestion Chips */}
                 <div className="flex flex-wrap gap-2 pt-1 font-sans-clean">
                   {[
-                    "Why did you arrange the spots in this order?",
-                    "Can we make this more relaxed for senior citizens?",
-                    "Where should we eat authentic local food?",
-                    "Can we expand this to more days to reduce driving?",
-                    "Are there any scenic viewpoints or waterfalls nearby?"
+                    "Why this order?",
+                    "Make relaxed for seniors",
+                    "Local food nearby",
+                    "Split across more days"
                   ].map((chip) => (
                     <button
                       key={chip}
@@ -1481,16 +1443,16 @@ export default function AiFluidTripStudio({
                           handleSendChatMessage(chip);
                         }
                       }}
-                      className="px-3 py-1.5 rounded-full bg-white/[0.03] hover:bg-white/[0.07] border border-white/10 text-[11px] text-slate-300 transition-colors flex items-center gap-1.5 font-sans-clean cursor-pointer"
+                      className="px-3 py-1.5 rounded-full bg-[#080A0F] hover:bg-white/[0.06] border border-white/10 text-[11px] text-slate-300 transition-colors flex items-center gap-1.5 font-sans-clean cursor-pointer"
                     >
-                      <Sparkles className="w-3 h-3 text-amber-400" />
+                      <Sparkles className="w-3 h-3 text-[#E5C158]" />
                       <span>{chip}</span>
                     </button>
                   ))}
                 </div>
 
                 {/* Chat Conversation Thread */}
-                <div className="p-4 rounded-2xl bg-[#080A0F]/90 border border-white/10 flex flex-col gap-3 max-h-[360px] overflow-y-auto font-sans-clean text-xs">
+                <div className="p-4 rounded-xl bg-[#080A0F] border border-white/[0.08] flex flex-col gap-3 max-h-[360px] overflow-y-auto font-sans-clean text-xs">
                   {chatMessages.filter(m => m.text && m.text.trim()).map((msg) => (
                     <div
                       key={msg.id}
@@ -1501,8 +1463,8 @@ export default function AiFluidTripStudio({
                       <div
                         className={`p-3.5 rounded-2xl ${
                           msg.sender === 'user'
-                            ? 'bg-amber-500/20 border border-amber-400/30 text-white rounded-br-none'
-                            : 'bg-white/[0.04] border border-white/10 text-slate-200 rounded-bl-none leading-relaxed'
+                            ? 'bg-[#E5C158] text-[#080A0F] font-medium rounded-br-none'
+                            : 'bg-[#0E121A] border border-white/[0.08] text-slate-200 rounded-bl-none leading-relaxed'
                         }`}
                       >
                         <p className="whitespace-pre-line">{msg.text}</p>
@@ -1512,7 +1474,7 @@ export default function AiFluidTripStudio({
                           <div className="mt-3 pt-2.5 border-t border-white/10">
                             <button
                               onClick={msg.action.action}
-                              className="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 shadow-sm transition-colors font-sans-clean cursor-pointer"
+                              className="px-3 py-1.5 rounded-xl bg-[#E5C158] hover:bg-[#edd078] text-[#080A0F] font-semibold text-[11px] flex items-center gap-1.5 transition-colors font-sans-clean cursor-pointer"
                             >
                               <Check className="w-3 h-3" />
                               <span>{msg.action.label}</span>
@@ -1522,7 +1484,7 @@ export default function AiFluidTripStudio({
 
                         {/* Interactive Suggestion Chips Offered by AI */}
                         {msg.suggestions && msg.suggestions.length > 0 && (
-                          <div className="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap gap-1.5">
+                          <div className="mt-3 pt-2.5 border-t border-white/[0.08] flex flex-wrap gap-1.5">
                             {msg.suggestions.map((sug, sIdx) => (
                               <button
                                 key={sIdx}
@@ -1533,9 +1495,9 @@ export default function AiFluidTripStudio({
                                     handleSendChatMessage(sug);
                                   }
                                 }}
-                                className="px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-amber-500/15 text-amber-300 border border-white/10 text-[10px] flex items-center gap-1 transition-colors text-left font-sans-clean cursor-pointer"
+                                className="px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-[#E5C158]/15 text-[#E5C158] border border-white/10 text-[10px] flex items-center gap-1 transition-colors text-left font-sans-clean cursor-pointer"
                               >
-                                <CornerDownRight className="w-2.5 h-2.5 text-amber-400 flex-shrink-0" />
+                                <CornerDownRight className="w-2.5 h-2.5 flex-shrink-0" />
                                 <span>{sug}</span>
                               </button>
                             ))}
@@ -1549,9 +1511,9 @@ export default function AiFluidTripStudio({
                   ))}
 
                   {isChatThinking && (
-                    <div className="mr-auto flex items-center gap-2 p-3 rounded-2xl bg-white/[0.03] border border-white/10 text-slate-300 text-xs font-sans-clean">
-                      <span className="w-3 h-3 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
-                      <span>Reviewing road timings, gate hours & dining options...</span>
+                    <div className="mr-auto flex items-center gap-2 p-3 rounded-xl bg-[#0E121A] border border-white/[0.08] text-slate-300 text-xs font-sans-clean">
+                      <span className="w-3 h-3 border-2 border-[#E5C158] border-t-transparent rounded-full animate-spin" />
+                      <span>Checking route details...</span>
                     </div>
                   )}
                 </div>
@@ -1574,10 +1536,10 @@ export default function AiFluidTripStudio({
                         }
                       }
                     }}
-                    placeholder="Ask a question about your trip, swap a destination, or find authentic food..."
+                    placeholder="Ask about this itinerary..."
                     autoComplete="off"
                     spellCheck={false}
-                    className="flex-1 h-11 px-4 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-amber-400/50 transition-colors font-sans-clean"
+                    className="flex-1 h-11 px-4 rounded-xl bg-[#080A0F] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-[#E5C158]/50 transition-colors font-sans-clean"
                   />
                   <button
                     onClick={() => {
@@ -1589,7 +1551,7 @@ export default function AiFluidTripStudio({
                       }
                     }}
                     disabled={!inputQuery.trim() || isChatThinking}
-                    className="h-11 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:bg-white/[0.05] disabled:text-slate-600 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md flex-shrink-0 font-sans-clean cursor-pointer"
+                    className="h-11 px-5 rounded-xl bg-[#E5C158] hover:bg-[#edd078] disabled:bg-white/[0.05] disabled:text-slate-600 text-[#080A0F] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors flex-shrink-0 font-sans-clean cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Send</span>
